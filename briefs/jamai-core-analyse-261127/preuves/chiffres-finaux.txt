@@ -1,0 +1,22 @@
+## 1. jamai-measure, old (main) vs new, on the real take (stereo WAV, 44.1 kHz, 139.99 s)
+   old: duration 279.98 s, tempo 64.6 BPM
+   new: duration 139.992 s, tempo 129.38 BPM, 301 beats, key profile ['E minor', 0.719]
+## 2. chord roots against A1's adjudicated chart (lyrics_chart.CH + bars.json), 1 s windows (old) / beats (new)
+   mix old: windows scored 130 · root right 39 (30 %) · root+quality right 32 (25 %)  key: ré majeur +0.785
+   mix new: windows scored 280 · root right 190 (68 %) · root+quality right 184 (66 %)  key: E minor / E minor
+   mix grid: 75 bars, A1 anchors on a bar line ±0.15 s: 2/35
+   A1-stem old: windows scored 130 · root right 50 (38 %) · root+quality right 50 (38 %)  key: ré majeur +0.756
+   A1-stem new: windows scored 278 · root right 204 (73 %) · root+quality right 204 (73 %)  key: E minor / E minor
+   A1-stem grid: 75 bars, A1 anchors on a bar line ±0.15 s: 17/35
+   jamai-separe-stem old: windows scored 130 · root right 49 (38 %) · root+quality right 49 (38 %)  key: ré majeur +0.758
+   jamai-separe-stem new: windows scored 278 · root right 203 (73 %) · root+quality right 203 (73 %)  key: E minor / E minor
+   jamai-separe-stem grid: 75 bars, A1 anchors on a bar line ±0.15 s: 20/35
+   session beatchroma (librosa) on A1 stem: windows scored 279 · root right 163 (58 %) · root+quality right 152 (54 %)
+## 3. the selftest fixture (stereo render, 120 BPM, E minor, 16 known bars), old vs new
+xargs: unmatched single quote; by default quotes are special to xargs unless you use the -0 option
+   old measure: durée : 75.05 s sr=44100 échantillons=3309696 · pic à 0.998 s → 60.1 BPM (force 0.670) intervalle médian 0.186 s → 323.0 BPM si
+   new measure: duration 37.525 s · tempo 120.01
+   old chords-audio: 52/64 windows on the right root (81 %)
+   new chords-audio: 63 of 63 beats on the right root
+   old key: si mineur    +0.773
+   new key: E minor / E minor

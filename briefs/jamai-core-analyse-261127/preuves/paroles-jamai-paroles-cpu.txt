@@ -1,0 +1,24 @@
+# /tmp/claude-1000/-home-gmusic--agents-briefs/0b23696a-65b0-4eb5-a3ae-75d71c7d91ec/scratchpad/e2e/live/voix.wav · langue fr (1.00) imposée · large-v3 · cpu · phrases indépendantes
+[ 21.80– 25.94] lp=-0.31 ns=0.34  C'est facile à dire
+[ 25.94– 29.76] lp=-0.30 ns=0.53  Que la vie est facile
+[ 30.54– 37.92] lp=-0.30 ns=0.53  Mais regardez avec un autre oeil
+[ 37.92– 45.78] lp=-0.30 ns=0.53  Et vous verrez les côtés sombres
+[ 46.80– 48.80] lp=-0.30 ns=0.53  De ce monde libre
+[ 48.80– 52.72] lp=-0.30 ns=0.53  Celui dans lequel nous vivons
+[ 54.24– 64.28] lp=-0.55 ns=0.66  Aussi dégradant soit-il, chaque personne sur la terre a ses qualités et des formes.
+[ 68.72– 75.96] lp=-0.61 ns=0.63  Comme mon amour, notre mon amour
+[ 78.22– 82.82] lp=-0.61 ns=0.63  Aidez-moi à changer ce monde
+[ 82.82– 86.52] lp=-0.61 ns=0.63  Change ce monde, il m'en va
+[ 86.52– 90.06] lp=-0.61 ns=0.63  J'ai que personne sur la terre
+[ 90.06– 93.58] lp=-0.60 ns=0.46  A ce qui a été et est beau
+[ 97.96–100.94] lp=-0.60 ns=0.46  Comme notre monde est mort
+[100.94–104.76] lp=-0.60 ns=0.46  Notre monde est mort
+[107.72–112.22] lp=-0.60 ns=0.46  Au lieu de s'apitoyer ce bonsoir
+[115.88–120.06] lp=-0.40 ns=0.71  Levez-vous et aidez-nous à changer ce monde
+[121.04–123.22] lp=-0.40 ns=0.71  Changer ce monde des morts
+[123.22–126.82] lp=-0.40 ns=0.71  Salle des gouttières et des pignards
+[126.82–130.18] lp=-0.40 ns=0.71  Ce monde est dégueulasse
+[134.70–137.52] lp=-0.40 ns=0.71  Comme notre monde est mort
+[137.52–139.96] lp=-0.40 ns=0.71  Notre monde est mort
+
+  → /tmp/claude-1000/-home-gmusic--agents-briefs/0b23696a-65b0-4eb5-a3ae-75d71c7d91ec/scratchpad/e2e/paroles-voix.json

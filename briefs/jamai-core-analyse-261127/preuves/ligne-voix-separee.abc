@@ -1,0 +1,185 @@
+% Partition écrite par jamai-grille.py — la grille a été MESURÉE avant
+% d'écrire, jamais devinée. Le tableau des grilles candidates est dans
+% la sortie de l'outil ; celle-ci a été retenue sur le nombre de valeurs
+% distinctes à erreur acceptable.
+% grille retenue : 4/4 · croche · pouls 0.46s · unité 0.232 s · erreur médiane 54 ms · 5 valeurs distinctes
+% levée : 0 unités
+% tonalité : mi mineur harm.
+X:1
+T:Monde immonde (essai)
+C:Jerry ⚡ la prise · JamAI 🎸 le relevé
+M:4/4
+L:1/8
+Q:1/4=130
+%%measurenb 1
+K:Em
+V:1 name="Sa ligne" sname="Mél" clef=treble
+%%MIDI gchordoff
+%%MIDI program 74
+%%MIDI control 91 0
+%%MIDI control 93 0
+%
+[V:1] F,z G,z z4 |
+%
+[V:1] z8 |
+%
+[V:1] z2 zF, z4 |
+%
+[V:1] z4 G,z z2 |
+%
+[V:1] z8 |
+%
+[V:1] z8 |
+%
+[V:1] z4 A,z A,A, |
+%
+[V:1] z8 |
+%
+[V:1] zB, B,E z4 |
+%
+[V:1] z4 z2 dz |
+%
+[V:1] z8 |
+%
+[V:1] z8 |
+%
+[V:1] DE zG zG z2 |
+%
+[V:1] z2 zF Fz z2 |
+%
+[V:1] GG GG zF FF |
+%
+[V:1] DD D2 DD DD |
+%
+[V:1] D2 z2 z4 |
+%
+[V:1] z2 A,A, EE EE |
+%
+[V:1] zF Gz z2 zG- |
+%
+[V:1] GG AA FG GF |
+%
+[V:1] F4 FF Fz |
+%
+[V:1] z8 |
+%
+[V:1] zE ED EE FF |
+%
+[V:1] z2 zA Gz zA |
+%
+[V:1] FG GF zF3- |
+%
+[V:1] F2 z2 zB, DD |
+%
+[V:1] D,E, E,z Cz z2 |
+%
+[V:1] z2 zA, EG GG |
+%
+[V:1] GG GG AA FG |
+%
+[V:1] FF4-F z2 |
+%
+[V:1] zE DD EC, EE |
+%
+[V:1] Ez Dz zE2z |
+%
+[V:1] zA zB BB BA |
+%
+[V:1] AF AA AA A2 |
+%
+[V:1] AA Az z2 A,A |
+%
+[V:1] A2 AA AA Bz |
+%
+[V:1] B,,D2z fz z2 |
+%
+[V:1] AB BB BB AA |
+%
+[V:1] AF FF GA AA |
+%
+[V:1] AA AA2z zE |
+%
+[V:1] zC, C,z z4 |
+%
+[V:1] z4 BB BB |
+%
+[V:1] B2 BF FF zF |
+%
+[V:1] FB BB2B B2 |
+%
+[V:1] Bc cz B,z z2 |
+%
+[V:1] z4 EE E2- |
+%
+[V:1] EE zG z4 |
+%
+[V:1] AA zF F2 FF |
+%
+[V:1] FF F2 Fz zD |
+%
+[V:1] Dz Dz E,E z2 |
+%
+[V:1] z4 zA BB |
+%
+[V:1] BB zA AF AA |
+%
+[V:1] AA2A zA2z |
+%
+[V:1] zA A2 Az AA |
+%
+[V:1] Az DE B,F FE |
+%
+[V:1] z2 AB BB BB |
+%
+[V:1] z2 FF GA AA |
+%
+[V:1] AA2A2z z2 |
+%
+[V:1] DC, D,z zd z2 |
+%
+[V:1] z4 zB2B |
+%
+[V:1] BB fF Fz BB |
+%
+[V:1] BB BB zB BB |
+%
+[V:1] cc zB, z4 |
+%
+[V:1] z2 EE EE E2 |
+%
+[V:1] F,z G,G, F,G, GA |
+%
+[V:1] G,F, F,F, F,F FF |
+%
+[V:1] FF FF2z z2 |
+%
+[V:1] z4 z2 zD |
+%
+[V:1] zE, E,G F,F, GG |
+%
+[V:1] F,G AG F,F, zF- |
+%
+[V:1] F3F Fz dz |
+%
+[V:1] zE, E,E, E,z E,E, |
+%
+[V:1] z4 z2 AB |
+%
+[V:1] BB2B AA FA |
+%
+[V:1] AA z2 A2 Az |
+%
+[V:1] zA AA AA AA |
+%
+[V:1] Cz zE Dz z2 |
+%
+[V:1] z2 BB BB2z |
+%
+[V:1] A2 F2 GA AA |
+%
+[V:1] AA A2 z2 Dz |
+%
+[V:1] cD, E,E, E,E, z2 |
+%
+[V:1] z2 z2 z4 |]
+%

@@ -1,0 +1,39 @@
+# ligne1.mid — 344 notes tenues (MIDI, lu note pour note)
+
+## justesse
+  écart médian au tempérament égal : 0 cents   (0/344 au-delà de 35)
+
+## pouls
+  imposé : 0.464 s (129.4 BPM)
+  15 phrases : 2 · 1 · 1 · 3 · 3 · 1 · 21 · 20 · 97 · 20 · 20 · 45 · 19 · 24 · 67 notes
+
+## tonalité — l'outil PROPOSE, il ne tranche pas
+  mi mineur harm.         91.3 %   tonique entendue 46 fois
+  mi mineur               83.1 %   tonique entendue 46 fois
+  sol majeur              83.1 %   tonique entendue 38 fois
+  si mineur               81.7 %   tonique entendue 50 fois
+  → retenue : mi mineur harm.  (proposée — ton oreille peut la contredire)
+
+## les grilles, AVANT d'écrire
+  grille                   unité  err.méd  sil.int  valeurs  sur 1 unité
+  4/4 · double-croche · pouls 0.46s  0.116s      28ms    33.3%        9          56%
+  4/4 · croche · pouls 0.46s  0.232s      54ms    25.4%        5          90% ←
+  6/8 · croche · pouls 0.46s  0.155s      38ms    31.3%        7          75%
+  12/8 · croche · pouls 0.46s  0.155s      38ms    31.3%        7          75%
+  3/4 · croche · pouls 0.46s  0.232s      54ms    25.4%        5          90%
+  2/4 · double-croche · pouls 0.46s  0.116s      28ms    33.3%        9          56%
+
+## levée — « commencer sur le troisième ou quatrième temps ? »
+  levée 0 : 182/344 attaques sur un temps fort  ←
+  levée 1 : 162/344 attaques sur un temps fort
+  levée 2 : 182/344 attaques sur un temps fort
+  levée 3 : 162/344 attaques sur un temps fort
+  levée 4 : 182/344 attaques sur un temps fort
+  levée 5 : 162/344 attaques sur un temps fort
+  levée 6 : 182/344 attaques sur un temps fort
+  levée 7 : 162/344 attaques sur un temps fort
+
+  recalage sur mi mineur harm. : 30/344 notes deplacees
+
+  → ligne1.abc · 82 mesures
+    Regarde l'image avant de livrer : abcm2ps -g -O s.svg puis rsvg-convert.
