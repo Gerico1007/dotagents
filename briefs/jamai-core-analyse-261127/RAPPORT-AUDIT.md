@@ -257,3 +257,26 @@ prise (wav, m4a, mp4)
 L'invariant : un outil d'écoute dit ce qu'il n'entend pas, et ce qu'il affirme a été mesuré
 sur une prise réelle. Chaque docstring porte sa mesure, et le selftest retrouve tempo,
 accords, grille et tonalité sur une prise de vérité connue à chaque changement.
+
+## 11. Exécution de H1, H2, H3 (2026-11-27, sur l'accord de Gérico)
+
+- **H1 fait.** `28ea194` fusionne `listen-analyse-261127` dans `main` (`--no-ff`), `cdd4ee7`
+  passe la version à 0.5.0 aux mêmes six endroits que 0.4.4 et date l'entrée du CHANGELOG.
+  `git push origin main` : `4826b74..cdd4ee7`, `main` = `origin/main`. L'agent de
+  documentation a reçu la poussée (`hook.log` : 202, `pipeline.log` : « agent step for
+  cdd4ee7 (0.5.0) »). Pas d'étiquette ni de release GitHub : le dépôt apt sert encore 0.4.4.
+- **H2 fait.** `jamai.md.apres-fusion` copié vers `~/.claude/agents/jamai.md`, après
+  vérification que le fichier en place était encore celui sauvé sous `jamai.md.avant-261127`.
+  Les six outils LISTEN sont dans `tools:` et dans le texte.
+- **H3.** `~/.local/share/jamai/listen-venv` reste. `jamai_doctor` (MCP du checkout) : les
+  sept lignes `listen` et `listen+` sont `ok`.
+- **Vérifications.** Le MCP du checkout répond `jamai-core 0.5.0`, 22 outils dont les six
+  LISTEN, et `jamai_measure` rend 139,99 s, 129,4 BPM, 301 temps sur la prise.
+  Selftest sur le checkout `main` : 129 passés, 8 échoués, les 7 MuseScore (F9) et « no house
+  value », causé par le seul fichier non suivi `workshop/REGISTRY-outside-mcp.md` (F9).
+  Sur une copie propre de `main` (worktree détaché) : 130 passés, 7 échoués (MuseScore).
+
+**F10 — `tests/test_suno.py` écoute sur un port fixe, 41798**, dans la plage des ports
+éphémères (32768–60999). Une connexion sortante d'un autre processus vers
+`red.tail3b11eb.ts.net` l'occupait pendant un passage : « Address already in use ». Le test
+passe une fois le port libre. Défaut présent depuis 0.4.4 (`d102e97`), non corrigé ici.
