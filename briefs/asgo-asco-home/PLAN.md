@@ -3,11 +3,20 @@
 Session `A4-asgo-asco-home-261129` (Nyro, team A4), 2026-11-29. Mission primer:
 `~/.miadi/primers/A4-asgo-asco-home-261129-20261129181023.md`.
 
+**Revision 2, same day.** Gérico's steering, relayed by Sugi, set the
+direction: consume the published mct package and never fork it, pin the tested
+version, upgrade only after a test session, keep what is Assembly-specific in
+our own layer beside mct, and offer what is generally useful upstream. This
+revision folds that in, adds findings F6 to F9, steps S8 and S9, and updates
+D1 and D2.
+
 Nothing was moved, no repo was created, `~/.bashrc` was not changed. Every
-`mct new` below ran with `--dry-run`.
+`mct new` below ran with `--dry-run`. One probe installed mct 0.28.0 into this
+session's scratchpad to test the pin, and nothing else.
 
 Codes used here: `F` findings, `M` MCT functions, `S` plan steps (not `A`,
-which would collide with team ids A1 to A5), `R` risks, `D` decisions.
+which would collide with team ids A1 to A5), `U` upstream proposals, `R` risks,
+`D` decisions.
 
 ## 1. Where ASGO and ASCO live on eury today
 
@@ -25,12 +34,15 @@ None of it is in git. The only history is `.bak` files.
 | state | `~/.miadi/session-registry.jsonl` (91 lines: 83 watcher-seed, 4 asco, 3 asgo, 1 test), `asgo-outbox.jsonl` (empty), `asgo-notify.log`, `primers/`, `.asgo-watch-*-seeded` | runtime records |
 | page | `~/salix/production/ngrok-mux/static/assembly-teams/index.html`, served at https://gmusicassembly.com/assembly-teams/ | the 2026-11-07 proposal |
 
-The engine is `mct` from `@miadi/chronicle-tui` 0.28.0 (npm global), the same
-version as its source in `/usr/local/src/mightyeagle/packages/chronicle-tui`
-(last change `95d31b1d`, 2026-11-25). William's wrappers in
-`/usr/local/src/mightyeagle/scripts/fn_miadi.sh` (`mctgo`, `mctgocm`, `mctsh`,
-`mctshcm`, `mctdraft`) are already defined in Jerry's interactive shell, and
-they set `MIADI_TEAM_LAUNCH=miadia2`, `MIADI_TEAM_LAUNCHES=claudeyolochronicle,claude`.
+### What ASGO and ASCO stand on
+
+| dependency | where | version today | pinned? |
+|---|---|---|---|
+| mct | `@miadi/chronicle-tui`, published on npm, built from `packages/chronicle-tui` in jgwill/Miadi (its `package.json` `repository` field). Installed globally: `~/.npm-global/bin/mct`, the only mct on PATH (`type -a mct`) | 0.28.0, the npm `latest` | no |
+| mct source on eury | `/usr/local/src/mightyeagle/packages/chronicle-tui` (account mia), last change `95d31b1d` 2026-11-25 | 0.28.0 | not used by asgo |
+| William's wrappers | `/usr/local/src/mightyeagle/scripts/fn_miadi.sh`, loaded in Jerry's interactive shell (`mctgo`, `mctgocm`, `mctsh`, `mctshcm`, `mctdraft`). They set `MIADI_TEAM_LAUNCH=miadia2`, `MIADI_TEAM_LAUNCHES=claudeyolochronicle,claude` | follows that checkout | no |
+| Codex | `~/.local/bin/codex` → `~/.codex/packages/standalone/current`, the daemon runs from the same release | `codex-cli 0.172.0`, current since 2026-11-23 19:26 | no |
+| Node | `/usr/local/bin/node` | v24.15.0 (mct needs 22 or later) | no |
 
 ## 2. Findings
 
@@ -63,11 +75,44 @@ would send the mail.
 name_patterns. An `agent` field can be added to each team without changing
 what mct does. This is what lets one file serve mct and the Assembly scripts.
 
+### F6. mct moves under asgo without a test
+
+npm published 14 versions of `@miadi/chronicle-tui` from 0.20.0 (2026-10-31)
+to 0.28.0 (2026-11-25), about one every two days. The global install moved to
+0.28.0 today at 11:18 (`~/.npm/_logs/2026-11-29T16_18_40_233Z-debug-0.log`:
+`npm install --global @miadi/chronicle-tui@0.28.0`). The session that ran it
+is `A5-search-miadi-package-tui-261129` (`65ee0186`), answering Jerry's prompt
+"be sure we have the last version of the tui". So the upgrade was asked for in
+words, but no test session ran before asgo used it, and nothing records which
+version asgo was tested on. The proposal page records a dry run on 0.22.0
+(2026-11-07). The 0.26.0 record Sugi mentions is not in this account's briefs,
+memory or page.
+
+### F7. `mct --version` does not exist
+
+`mct --version` answers `No team "--version". Teams: T1, …, T9`: it reads the
+flag as a team id, and without `MIADI_TEAMS_FILE` it lists William's kit teams.
+The installed version can only be read from the package's `package.json`.
+
+### F8. jgwill/Miadi is out of reach from both of Jerry's accounts
+
+`gh` (Gerico1007) and `ghm` (gmusic1007) both get 404 on `jgwill/Miadi`, so
+issues or PRs on mct's code cannot be filed from here today.
+`jgwill/miadi-orchestration-kit`, which owns `teams/teams.json`, its README and
+step P5 (plugins per team), is public with issues open.
+
+### F9. Codex is not pinned either, and asco speaks an experimental API
+
+`asco-launch` opens the daemon with `capabilities: {experimentalApi: true}`.
+The standalone installer keeps 22 releases and switches `current` itself
+(`selection-history`: 0.171.0 then 0.172.0). asco was written on 2026-11-28 on
+0.172.0, and `asco-launch --list-threads` still answers today (71 threads).
+
 ## 3. MCT functions ASGO does not use yet
 
 Source: `mct --help`, the package README, `dist/teams.js`, and
-`fn_miadi.sh`. "passes" means the flag already reaches mct through `"$@"` but
-the help does not name it.
+`fn_miadi.sh`, all at 0.28.0. "passes" means the flag already reaches mct
+through `"$@"` but the help does not name it.
 
 | code | MCT function | what it gives | ASGO today |
 |---|---|---|---|
@@ -88,50 +133,85 @@ the help does not name it.
 `--mission` (F4) is already in the help and stays deferred until `miadi-run`
 exists on eury.
 
-## 4. Repo structure (draft)
+## 4. Two layers
+
+| layer | who owns it | how the home holds it |
+|---|---|---|
+| mct (`@miadi/chronicle-tui`) | William, jgwill/Miadi | consumed from npm at an exact version. Never copied, never patched |
+| the Assembly layer | Jerry | our code: the A-teams table and texts, `asgo` and `asco`, the bell (`asgo-notify`), the watcher, `asco-launch` for Codex, the tests, the pin |
+
+The Assembly layer calls mct only through the flags `mct --help` documents.
+A function we need that mct lacks is built in our layer first, and offered
+upstream once it has run here (S9).
+
+## 5. Repo structure (draft)
 
 Location `~/salix/repos/<name>`, under Gerico1007: the account rule in
 `~/.claude/CLAUDE.md` puts everything outside the musical atelier there.
 
 ```
 <name>/
-  README.md                what asgo and asco are, install, rollback
+  README.md                what asgo and asco are, the two layers, install, rollback
+  package.json             one dependency, exact: "@miadi/chronicle-tui": "0.28.0"
+  package-lock.json        the tested tree (51 packages for 0.28.0)
+  TESTED.md                the tested versions and the session that tested them:
+                           mct 0.28.0, codex-cli 0.172.0, node v24.15.0
+  UPGRADING.md             the upgrade procedure (S8) and its log
+  UPSTREAM.md              what we offer upstream, where, and its state (S9)
   teams/
     teams.json             the one team table: mct's fields + "agent" per team (F5)
     README.md              "## A1 · Atelier" sections with a "- **Desired outcome**" line (M11)
   shell/
-    asgo.sh                asgo() and asco(), sourced from ~/.bashrc by one line;
-                           help built from teams/ (M13)
+    asgo.sh                asgo() and asco(), sourced from ~/.bashrc by one line.
+                           Both call the pinned mct, never the one on PATH.
+                           Help built from teams/ (M13)
   bin/
     asgo-teams             the one reader of teams/teams.json: `asgo-teams agent A1`,
                            `asgo-teams home A1` (folders[0]), `asgo-teams ids`
+    asgo-mct               runs node_modules/.bin/mct of this repo
     asco-launch            moved unchanged
     asgo-notify            moved, plus an optional session id field (M8)
     asgo-watch             reads asgo-teams instead of TEAM_AGENT
   systemd/
     asgo-watch.service
     asgo-watch.timer
-  install.sh               symlinks bin/ to ~/.local/bin, teams/ to ~/.config/assembly,
-                           units to ~/.config/systemd/user; --check reports without changing
+  install.sh               npm ci, then symlinks bin/ to ~/.local/bin, teams/ to
+                           ~/.config/assembly, units to ~/.config/systemd/user.
+                           --check reports links, the pinned mct, the global mct
+                           and the Codex release, without changing anything
   tests/
     test_teams.sh          each team has an agent file and an existing home
     test_dry_run.sh        asgo … --dry-run prints the plan and adds no registry line
+    test_mct_flags.sh      every flag asgo passes appears in the pinned `mct --help`
+    test_plans.sh          the five `mct new … --dry-run --json` plans match the recorded ones
+    test_codex.sh          asco-launch --list-threads answers (read-only)
 ```
+
+Why a local pin and not a pinned global: the global `mct` stays free for
+Jerry's own `mct A1` and the chronicle browser, and any `npm i -g` by any
+session no longer reaches asgo. mct's primer helper runs from the same install
+(`spawnPrimer` resolves `./mct.js` from its own `import.meta.url`), so the pin
+covers the primer paste too. Probe in the scratchpad: `npm install
+--save-exact @miadi/chronicle-tui@0.28.0` added 51 packages, and its
+`mct new A4 … --dry-run --json` answered `ready` with the same launch as the
+global.
 
 Stays out of the repo: `~/.miadi/` (runtime state), `~/.msmtprc` (mail
 credentials), `~/.claude/agents/*.md` (the agents are the Assembly's, not the
 launcher's; they can join later in an `agents/` folder).
 
-The invariant: **a team is written once.** asgo, asco, asgo-watch, the help
-and mct all read `teams/teams.json`. The second rule, kept from today: a
-notification never blocks or fails a launch.
+The invariant: **a team is written once, and mct runs at the version that was
+tested.** asgo, asco, asgo-watch, the help and mct all read
+`teams/teams.json`, and asgo calls only the mct that `package-lock.json` names.
+Kept from today: a notification never blocks or fails a launch.
 
-## 5. Integration plan
+## 6. Integration plan
 
-### S1. Repo with today's files, unchanged
+### S1. Repo with today's files, unchanged, and the pin
 
-Copy the five files and two units as they run now into a first commit, so the
-history starts from working code. Verify: `diff` against the live copies.
+Copy the five files and two units as they run now into a first commit, with
+`package.json`, `package-lock.json` and `TESTED.md` at mct 0.28.0. Verify:
+`diff` against the live copies, `npm ci` succeeds.
 
 ### S2. One team table
 
@@ -147,10 +227,12 @@ section.
 
 ### S4. Switch the install (the bashrc change)
 
-`install.sh` makes the symlinks. Lines 195 to 356 of `~/.bashrc` become one
-`source` line, after a dated backup. Verify: a new shell runs `asgo`, `asco`,
-`type asgo`, and `systemctl --user start asgo-watch.service` writes to
-`asgo-notify.log`. Rollback: restore the backup block and remove the symlinks.
+`install.sh` runs `npm ci` and makes the symlinks. Lines 195 to 356 of
+`~/.bashrc` become one `source` line, after a dated backup. `asgo` now calls
+the pinned mct. Verify: a new shell runs `asgo`, `asco`, `type asgo`, a test
+session `asgo A5 asgo-home-test-<stamp> "Réponds READY."`, and
+`systemctl --user start asgo-watch.service` writes to `asgo-notify.log`.
+Rollback: restore the backup block and remove the symlinks.
 
 ### S5. Fix F3
 
@@ -158,6 +240,9 @@ Skip `asgo-notify` when `--dry-run` is among the words. Verify with
 `tests/test_dry_run.sh`.
 
 ### S6. Bring the MCT functions in, in this order
+
+All of them come from the pinned version. A function that arrives in a later
+mct reaches asgo only through S8.
 
 1. M5, M1, M2: name `--prompt-file`, `--model`, `--env` in the help. No code change.
 2. M8: asgo chooses the session id, passes it through `MIADI_DRAFT_SESSION_ID`, and `asgo-notify` records it.
@@ -171,12 +256,42 @@ Each item is one commit with its test.
 
 ### S7. ASCO
 
-mct has nothing for the Codex app-server daemon, so `asco-launch` stays the
-route. ASCO gains S2 (the table) and the registry fields of S6.2. mct could
-start the Codex CLI in tmux (`--launch codex --no-name`), but that thread would
-not appear in the ChatGPT app, which is what ASCO is for.
+mct has nothing for the Codex app-server daemon, so `asco-launch` stays in our
+layer. ASCO gains S2 (the table) and the registry fields of S6.2. `TESTED.md`
+records the Codex release it was tested on, and `tests/test_codex.sh` runs in
+every upgrade test. mct could start the Codex CLI in tmux (`--launch codex
+--no-name`), but that thread would not appear in the ChatGPT app, which is
+what ASCO is for.
 
-## 6. Risks
+### S8. Upgrading mct, on purpose
+
+1. `npm view @miadi/chronicle-tui version` shows a newer version. Read what changed: `git log --oneline -- packages/chronicle-tui` in `/usr/local/src/mightyeagle`, whose subjects name each version (`chronicle-tui 0.28.0: …`).
+2. On a branch, set the exact new version, `npm install`, commit the lock.
+3. Run `tests/`: flags, the five recorded plans, the dry-run rule, Codex.
+4. One live test session per changed behaviour, named `asgo-upgrade-test-<yymmddHHmm>`, started with the branch's `asgo`.
+5. Write the version, the date, the test session and its result in `UPGRADING.md` and `TESTED.md`.
+6. Merge only on Gérico's yes. Until then asgo keeps the old version.
+
+No session runs `npm i -g` for asgo's sake. A global upgrade for the browser
+changes nothing for asgo, and `install.sh --check` shows both versions side by
+side. Codex follows the same procedure when its release changes, with
+`tests/test_codex.sh` as the gate.
+
+### S9. Upstream proposals
+
+Each is offered only after it has run in our layer, as an issue that stands on
+its own text, with no link into our private code.
+
+| code | proposal | where | why it is general |
+|---|---|---|---|
+| U1 | a team's default launch in `teams.json` (`"launch": "claude --agent jamai"`), used by `mct new` when `--launch` is absent | jgwill/miadi-orchestration-kit, under step P5 | the kit says every team starts with the same launcher, and asgo already needs one launcher per team |
+| U2 | `mct --version` | the kit, for William to carry to jgwill/Miadi (F8) | today the flag is read as a team id (F7), and pinning needs a way to read the version |
+| U3 | a hook that runs after a real start of `mct new`, given the `--json` answer | the kit, same route | a bell like `asgo-notify` could attach without a wrapper and could never fire on `--dry-run` (F3) |
+
+ASCO's Codex client stays ours. It can be offered later if the factory wants
+Codex threads from mct.
+
+## 7. Risks
 
 ### R1. The watcher timer through a symlink
 
@@ -192,31 +307,49 @@ The `source` line names the repo path. `install.sh --check` reports it.
 
 Whether `tide agents restore` relaunches `claude --agent nyro` with its agent
 flag was not checked. It decides whether an Assembly seat comes back as the
-same agent after a reboot.
+same agent after a reboot. S4's test session can check it.
 
 ### R4. A public repo would expose Sugi's mail address and host paths
 
 `asgo-notify` holds `gmusicassembly@muse.ai`. See D2.
 
-### R5. An mct upgrade can change a flag asgo relies on
+### R5. The pin lags behind William's fixes
 
-`tests/` greps `mct --help` for every flag asgo passes.
+A pinned asgo gets mct's fixes only at the next S8. A fix asgo needs urgently
+still goes through one test session, which takes minutes.
 
-## 7. Decisions for Gerico
+### R6. Codex changes its release by itself
+
+The installer switches `current` without a test (F9). The pin cannot stop
+that. `asgo-watch` runs `asco-launch --list-threads` every minute, so a break
+shows in `asgo-notify.log` as missing Codex rows, and `install.sh --check`
+names the release against `TESTED.md`.
+
+### R7. Two mct versions on one host
+
+Jerry's `mct A1` (global) and `asgo` (pinned) can differ. `install.sh --check`
+and the `asgo` help print the pinned version, so a difference is visible.
+
+## 8. Decisions for Gérico
 
 ### D1. Repo name
 
-`assembly-teams` matches the page path and `~/.config/assembly`, and holds
-both launchers and the table. `asgo` is shorter but names one of the two.
-Nyro recommends `assembly-teams`.
+`assembly-teams`. The repo is the Assembly layer beside mct: the A-teams
+table, both launchers, the bell, the pin. The name says that, matches the page
+path and `~/.config/assembly`, and does not read as an mct wrapper or fork.
+`asgo` names one of the two launchers.
 
 ### D2. Visibility
 
-Private, because of R4. Public needs the address moved to a config file first.
+Private. There is no forked code to share, the repo is small and holds Sugi's
+address and host paths (R4). Upstream proposals go out as self-contained
+issues (S9), so they need no public code. If William should read the repo,
+adding him as a collaborator is reversible. Going public needs the address
+moved to a config file first.
 
-## 8. Four-perspective check
+## 9. Four-perspective check
 
-- ♠️ Nyro: the plan removes the five copies of the team table before adding any function, so each later step edits one place.
-- 🌿 Aureon: Jerry keeps typing the same `asgo A1 …` and `asco A1 …`. New functions arrive as options, and the help stays in French.
+- ♠️ Nyro: the plan removes the five copies of the team table before adding any function, and makes mct's version a recorded fact, so each later step edits one place and runs on known ground.
+- 🌿 Aureon: Jerry keeps typing the same `asgo A1 …` and `asco A1 …`. New functions arrive as options, the help stays in French, and an upgrade never surprises a seat he opens.
 - 🎸 JamAI: A1 gains `--model` and the session id first, which lets an atelier seat be found again after a long take.
-- 🧵 Synth: every step has a dry-run or diff check, and S4 has a written rollback. Mail and registry stay fail-silent.
+- 🧵 Synth: every step has a dry-run, diff or test, S4 has a written rollback, S8 gates every upgrade. Mail and registry stay fail-silent.
