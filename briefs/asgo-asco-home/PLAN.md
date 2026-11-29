@@ -504,3 +504,11 @@ moved to a config file first.
 - 🌿 Aureon: Jerry keeps typing the same `asgo A1 …` and `asco A1 …`. New functions arrive as options, the help stays in French, and an upgrade never surprises a seat he opens.
 - 🎸 JamAI: A1 gains `--model` and the session id first, which lets an atelier seat be found again after a long take.
 - 🧵 Synth: every step has a dry-run, diff or test, S4 has a written rollback, S8 gates every upgrade. Mail and registry stay fail-silent.
+
+## 10. 2026-11-29, 14:15: the package goes to collaborators
+
+- Gérico asked for a Deep Diver that explains the repo, a collaborator added, and an email to Sugi with the package's information for Iggy and Cosmos.
+- No collaborator was added: the repo is public, so anyone can clone or fork it. Gérico's own words: "if it's public, cancel that".
+- The Deep Diver's source is the handoff `docs/handoffs/261129-assembly-teams-state.md` in the repo (`e880a50`): what exists by commit, what runs from the repo, what still runs from the host, the known limits, the rest of the plan, the Deep Diver path and three open inquiries.
+- Email to Sugi at 14:15:51, `[notify] done — assembly-teams e880a50`, Message-ID `<179597975161.1747130.4114842392415574894@eury>`, `smtpstatus=250`. Five links (repo, README, handoff, skill, TESTED) and the instruction to pass them on to Iggy and Cosmos.
+- Deep Diver blocked at its runtime floor: `/usr/bin/deepdiver chrome status` answers exit 1, "No Chrome answers on http://127.0.0.1:9222. A GNOME keyring prompt is open on the desktop (gcr-prompter, pid 1527897) … only a person can unlock it". `deepdiver` on `PATH` is an obsolete pipx 0.1.0 without `chrome`. The APT one is `/usr/bin/deepdiver`.
