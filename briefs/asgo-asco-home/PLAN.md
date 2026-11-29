@@ -220,6 +220,27 @@ Copy the five files and two units as they run now into a first commit, with
 `package.json`, `package-lock.json` and `TESTED.md` at mct 0.28.0. Verify:
 `diff` against the live copies, `npm ci` succeeds.
 
+**Done 2026-11-29, 13:44.** https://github.com/Gerico1007/assembly-teams,
+public, `main` at `2faa551`, 13 files, author and committer the GitHub
+noreply address of Gerico1007.
+
+- Personal values moved out of the code: the recipient and the host label are
+  in `~/.config/assembly/config` (mode 600, outside the repo, `config` also in
+  `.gitignore`). The repo has `config.example` with a placeholder.
+- Names and host paths scrubbed from comments, help and docstrings.
+  `teams/teams.json` writes folders as `~/…` and the human lead as
+  `Gerico1007`. The live `~/.config/assembly/teams.json` is unchanged.
+- Live switch: `~/.local/bin/asgo-notify` is a link to the repo copy. The
+  original is in `~/.local/share/assembly-teams/backup-261129/`. Tested: the
+  session `asgo-config-test-2611291340` was registered and its email sent, and
+  with no config the payload waited in the outbox. The watcher's 13:41:55 run
+  succeeded through the link.
+- Not changed: `~/.bashrc`, `asco-launch` and `asgo-watch` in `~/.local/bin`,
+  the units in `~/.config/systemd/user`.
+- Scan before the push: no address but the placeholder, no absolute path, no
+  token. Kept on purpose: William and `jgwill/Miadi` in the README (condition
+  3), and the device names in the A2 help, which the public page already shows.
+
 ### S2. One team table
 
 Add `"agent"` to each team in `teams/teams.json`. Write `bin/asgo-teams`.
