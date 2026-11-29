@@ -10,6 +10,9 @@ our own layer beside mct, and offer what is generally useful upstream. This
 revision folds that in, adds findings F6 to F9, steps S8 and S9, and updates
 D1 and D2.
 
+**Revision 3, 2026-11-29 13:27.** Gérico decided D1: the repo is
+`Gerico1007/assembly-teams`, and it holds both asgo and asco. D2 stays open.
+
 Nothing was moved, no repo was created, `~/.bashrc` was not changed. Every
 `mct new` below ran with `--dry-run`. One probe installed mct 0.28.0 into this
 session's scratchpad to test the pin, and nothing else.
@@ -146,11 +149,12 @@ upstream once it has run here (S9).
 
 ## 5. Repo structure (draft)
 
-Location `~/salix/repos/<name>`, under Gerico1007: the account rule in
-`~/.claude/CLAUDE.md` puts everything outside the musical atelier there.
+Location `~/salix/repos/assembly-teams`, repo `Gerico1007/assembly-teams`
+(D1, decided). The account rule in `~/.claude/CLAUDE.md` puts everything
+outside the musical atelier under Gerico1007.
 
 ```
-<name>/
+assembly-teams/
   README.md                what asgo and asco are, the two layers, install, rollback
   package.json             one dependency, exact: "@miadi/chronicle-tui": "0.28.0"
   package-lock.json        the tested tree (51 packages for 0.28.0)
@@ -332,16 +336,26 @@ and the `asgo` help print the pinned version, so a difference is visible.
 
 ## 8. Decisions for Gérico
 
-### D1. Repo name
+### D1. Repo name: decided
 
-`assembly-teams`. The repo is the Assembly layer beside mct: the A-teams
-table, both launchers, the bell, the pin. The name says that, matches the page
-path and `~/.config/assembly`, and does not read as an mct wrapper or fork.
-`asgo` names one of the two launchers.
+**Decided by Gérico on 2026-11-29 at 13:27:** the repo is
+`Gerico1007/assembly-teams`, checked out at `~/salix/repos/assembly-teams`.
 
-### D2. Visibility
+It holds both launchers, as Gérico asked to confirm:
 
-Private. There is no forked code to share, the repo is small and holds Sugi's
+- `shell/asgo.sh`: `asgo()` (Claude seats) and `asco()` (Codex threads).
+- `bin/`: `asco-launch`, `asgo-notify`, `asgo-watch`, plus `asgo-teams` and `asgo-mct`.
+- `teams/teams.json`: the single team table both launchers and the watcher read.
+
+The reason recorded with the recommendation: the repo is the Assembly layer
+beside mct, the name matches the page path and `~/.config/assembly`, and it
+does not read as an mct wrapper or fork.
+
+Not yet done: the repo is not created, nothing is pushed, no code has moved.
+
+### D2. Visibility: not decided yet
+
+Nyro recommends private. There is no forked code to share, the repo is small and holds Sugi's
 address and host paths (R4). Upstream proposals go out as self-contained
 issues (S9), so they need no public code. If William should read the repo,
 adding him as a collaborator is reversible. Going public needs the address
