@@ -11,7 +11,10 @@ revision folds that in, adds findings F6 to F9, steps S8 and S9, and updates
 D1 and D2.
 
 **Revision 3, 2026-11-29 13:27.** Gérico decided D1: the repo is
-`Gerico1007/assembly-teams`, and it holds both asgo and asco. D2 stays open.
+`Gerico1007/assembly-teams`, and it holds both asgo and asco.
+
+**Revision 4, 2026-11-29 13:35.** Gérico decided D2: public, once the config
+condition is met, and gave the go-ahead for S1 and the push.
 
 Nothing was moved, no repo was created, `~/.bashrc` was not changed. Every
 `mct new` below ran with `--dry-run`. One probe installed mct 0.28.0 into this
@@ -353,9 +356,27 @@ does not read as an mct wrapper or fork.
 
 Not yet done: the repo is not created, nothing is pushed, no code has moved.
 
-### D2. Visibility: not decided yet
+### D2. Visibility: decided
 
-Nyro recommends private. There is no forked code to share, the repo is small and holds Sugi's
+**Decided by Gérico on 2026-11-29 at 13:35:** public, on one condition met
+before any push.
+
+1. Sugi's mail address and the host details leave the code for a local config
+   file that is never committed. The repo commits only `config.example` with
+   placeholders. The live `asgo-notify` reads the real config, and that is
+   tested.
+2. Every file going into the repo, and the commit metadata, is scanned for
+   personal information (email addresses, `/home/` paths, real names,
+   jgwill and muse.ai addresses, tokens). The push happens only on a clean
+   scan. Anything that cannot be scrubbed stops the push and is reported.
+3. The README credits the collaboration with William and links mct
+   (`@miadi/chronicle-tui`, github.com/jgwill/Miadi, `packages/chronicle-tui`):
+   ASGO builds beside mct and is not a fork.
+
+The same message was the go-ahead to create the repo, run S1 with the
+config-based files, verify, and push on a clean scan.
+
+What Nyro recommended before the decision: private. There is no forked code to share, the repo is small and holds Sugi's
 address and host paths (R4). Upstream proposals go out as self-contained
 issues (S9), so they need no public code. If William should read the repo,
 adding him as a collaborator is reversible. Going public needs the address
