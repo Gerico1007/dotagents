@@ -319,6 +319,56 @@ its own text, with no link into our private code.
 ASCO's Codex client stays ours. It can be offered later if the factory wants
 Codex threads from mct.
 
+### S10. The agent → Sugi bridge (`sugi-notify`)
+
+**Asked by Gérico on 2026-11-29.** Alongside the launch bell (`asgo-notify`), a
+general bridge any agent seat, Claude or Codex, calls when it FINISHES a
+piece of work.
+
+| part | rule |
+|---|---|
+| command | `bin/sugi-notify`, linked at `~/.local/bin/sugi-notify` |
+| call | `sugi-notify --type release --project jamai-core --version 0.5.0 --summary "…" --link URL` |
+| types | `release` (published), `done` (finished), `alert` (needs Gérico). No other |
+| subject | `[notify] <type> — <project> <version>` |
+| body | strict JSON, exactly `{type, project, version, summary, links[], session, agent, host, at}` |
+| bounds | project and version are names, summary at most 500 characters on one line, at most 5 http(s) links, `release` requires a version. Anything else is refused with exit 2 |
+| transport | msmtp, as `asgo-notify`. Sender from `~/.msmtprc` (`gmusic@jgwill.com`), recipient from `ASSEMBLY_NOTIFY_TO` in the local config. No address in the code (D2) |
+| failure | exit 1, payload kept in `~/.miadi/sugi-outbox.jsonl`, `--flush-outbox` sends it again |
+| record | each sent payload in `~/.miadi/sugi-notify.jsonl`, one log line with its Message-ID in `~/.miadi/sugi-notify.log` |
+
+The schema is the safety limit: an agent can report only these bounded facts,
+never a free instruction. Sugi's side checks the fact before acting (for a
+release, that the tag or the repo serves the version) and then announces to
+the development team.
+
+**Built 2026-11-29.** Commit `094ea06` in Gerico1007/assembly-teams, tests in
+`tests/test_sugi_notify.sh` (13 checks, no send), record in `TESTED.md`
+(`6fe35e2`). First real send at 13:59:44: `[notify] done — assembly-teams
+094ea06`, Message-ID `<179597878450.1645954.1573606343992412878@eury>`,
+accepted by Gmail SMTP (`smtpstatus=250`, `EX_OK`). That it reached Sugi
+needs Sugi's own confirmation: this host sees only the SMTP acceptance.
+
+**First real use: jamai-core 0.5.0.** Checked on 2026-11-29: the code is at
+`cdd4ee7` ("0.5.0: listen/ hears a recording", 2026-11-27) in
+gmusic1007/jamai-core, and the last tag is `v0.4.4`. Sugi reports that the
+apt repo still serves 0.4.4. When the agent that publishes 0.5.0 finishes, it
+runs:
+
+```bash
+sugi-notify --type release --project jamai-core --version 0.5.0 \
+  --summary "jamai-core 0.5.0 publié : étiquette v0.5.0 et dépôt apt à jour." \
+  --link https://github.com/gmusic1007/jamai-core/releases/tag/v0.5.0
+```
+
+Sugi then announces "published, launched" to the team, noting that the
+documentation site refreshes on Monday around 9:00 (`jamai-docs-net.timer`,
+next run 2026-11-30 09:03).
+
+Follow-up for S2: `asgo-notify` and `sugi-notify` each carry the same
+20-line config reader. S2 moves it into one shared module when the team table
+gets its single reader.
+
 ## 7. Risks
 
 ### R1. The watcher timer through a symlink
