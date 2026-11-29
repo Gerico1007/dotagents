@@ -369,6 +369,51 @@ Follow-up for S2: `asgo-notify` and `sugi-notify` each carry the same
 20-line config reader. S2 moves it into one shared module when the team table
 gets its single reader.
 
+#### S10, extended by Gérico at 14:01: a skill, its install, an instruction field
+
+1. **The skill.** `skills/sugi-notify/SKILL.md` in the repo teaches what the
+   bridge is, when to notify (`done`, `release`, `alert`) and when not, the
+   command and the JSON schema, four complete examples, how to read the exit
+   code, and the etiquette (a short summary, links that prove the fact, one
+   notification per finished piece of work, no spam, no secrets). It is in
+   French, and names the human lead `Gerico1007` because the repo is public.
+2. **The `instruction` field.** Gérico allowed any agent on eury to pass an
+   instruction to Sugi through this channel. `--instruction` is optional, one
+   line, at most 500 characters. The JSON now has ten keys, always present,
+   `instruction` last and `null` when absent. On Sugi's side the discipline
+   stays: check the facts before acting, do only routine actions this schema
+   bounds, and take anything new or consequential to Gérico first. This
+   changes what the schema allows: before 14:01 no field carried an
+   instruction.
+3. **Install method, measured on eury.**
+
+| seat | where it reads skills | what was done | proof |
+|---|---|---|---|
+| Claude, every account seat | `~/.claude/skills/` | link `~/.claude/skills/sugi-notify` → the repo's `skills/sugi-notify` | listed in this session after the link |
+| A4 Nyro | same | nothing more: `nyro.md` has no `tools:` list, so it has every tool | same |
+| A1 JamAI, A2 Salix, A3 Aureon, A5 Synth | same, but only through the `Skill` tool | `, Skill` added to the `tools:` line of `~/.claude/agents/{jamai,salix,aureon,synth}.md`, backups `*.md.bak-sugi-261129`, the rest of each file unchanged | probe: a tools-limited agent saw the skill only with `Skill`. The `skills:` frontmatter field had no effect. The real `synth` then answered YES |
+| Codex threads (asco) | `~/.codex/skills/` (`$CODEX_HOME/skills`) | link `~/.codex/skills/sugi-notify` → the repo's `skills/sugi-notify` | app-server `skills/list`: `sugi-notify`, scope `user`, enabled |
+
+   Links, not copies, so every push of the repo reaches every seat. Seats
+   already running read skills when they start, so they see it after a
+   restart. Adding `Skill` gives those four agents every skill in
+   `~/.claude/skills`, not only this one. Their own tools still limit what
+   they can do: A3 Aureon has no `Bash`, so it can learn the skill but not
+   send, and the skill tells it to write the command for a seat with a shell.
+
+**Built and pushed:** `0995e9d` (skill, `--instruction`, tests, README),
+`7f6216b` (`TESTED.md`). Scan before the push: the only names left are the
+README credits to William. Real send at 14:06:48, `[notify] done —
+assembly-teams 0995e9d`, Message-ID
+`<179597920889.1697027.17736818123212354125@eury>`, `smtpstatus=250`. Its
+instruction asks Sugi to confirm receipt to Gérico, quoting the subject and
+the `at` field (`2026-11-29T14:06:48-05:00`): that confirmation is the proof
+from Sugi's side.
+
+**Seen while testing:** every headless `claude -p` on this account prints
+"this sign-in ends between 2026-12-03 and 2026-12-06". Every asgo seat runs on
+this sign-in, so it needs `claude auth login` before then.
+
 ## 7. Risks
 
 ### R1. The watcher timer through a symlink
