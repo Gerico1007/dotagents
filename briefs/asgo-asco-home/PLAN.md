@@ -545,3 +545,12 @@ moved to a config file first.
 - Gérico: people put Markdown agent files in the `agents/` folder; Claude loads the agent file, Codex receives it as an argument, "so we don't have to put many agent everywhere".
 - Codex already worked that way (§13). For Claude, `--agents` takes a file only with `--print`; an interactive seat would need the agent as JSON on its command line, which puts the persona and the A3 token in the process list and in the binding line. So the file stays in `~/.claude/agents/`, written by `asgo` at each launch from `agents/` (`asgo-agents install`), never kept by hand. A copy edited by hand since the last install stops the launch (exit 3) and is kept.
 - `75de0e1`. Tests: 64 checks in four files, in a throwaway home. On eury, installing the five changed no live file (same sha256) and recorded the baseline in `~/.local/state/assembly-teams/agents/`.
+
+## 15. 2026-11-29, 22:10: `asdraft` and `asxdraft` (M9), the session id at launch (M8)
+
+- Gérico named them: first "asgodraft or ascodraft", then "asdraft and asxdraft" (the X marks Codex, as in `A1X-` thread titles).
+- `asdraft [-d]`: tmux session `asdraft-<minute>`, `asgo A` typed with `-<minute>` after the cursor, not sent, `MIADI_DRAFT_SESSION_ID` set in the session. `asxdraft [-d]`: `asxdraft-<minute>`, `asco A…`, no Claude id. Same shape as William's `mctdraft`. The typed prefix is what the table's ids have in common.
+- M8: every `asgo` launch chooses the Claude session id (the draft's, else a new one; an id already used is replaced), mct passes it as `--session-id`, `asgo-notify --claude-session-id` writes `claude_session_id` in the registry.
+- `ee819af`. Tests: 73 checks in four files. Real run on eury: `asdraft-2611292211` and `asxdraft-2611292211`, lines typed, cursor after `A` (column 28), `tide drafts list` shows both parked. Both sessions are left for Gérico to see.
+- Before S4 the shell inside a draft session loads `~/.bashrc`, so Enter there runs the old `asgo`/`asco`. mct still reads the draft's session id from that session, so the seat starts with it. Only the registry field waits for S4.
+- Found on the way: Gérico's parked draft `mctgo-2611291226` (`mctgo T8-draft-jerry-asgodraft-2611291226 " asgo`) would fail on Enter: no space between team and name, and T8 is William's team.
