@@ -523,3 +523,11 @@ moved to a config file first.
 - **Handoff updated** (`7aaaf5a`) so Sugi's notebook reads the state after S2, S3, S5.
 - **Live on the host, unchanged:** `~/.bashrc` (`asgo`, `asco` still the old copies, with the `--dry-run` bell), `~/.local/bin/asgo-watch` and `asco-launch` (host copies), `~/.config/assembly/teams.json` (still says "Jerry", folders absolute). All of this is S4, which waits for Gérico.
 - **Next without S4:** S6 items 1 to 5 in the repo (help names `--prompt-file`, `--model`, `--env`; session id chosen before the start; `--code`; `--shell`; help ends with `mct list`), and the shared config reader for `asgo-notify` and `sugi-notify`.
+
+## 12. 2026-11-29, 21:20: `sugi-notify` renamed `email-notify`
+
+- Gérico: "the sugi-notify could be change for email-notify? dont you thing sugi is the name of my agent". Sugi is the agent that receives, and the config chooses the receiver, so the tool is named for what it does.
+- Repo (`9966564`): `bin/email-notify`, `skills/email-notify/SKILL.md`, `tests/test_email_notify.sh`, README, handoff, `config.example`. Payload, subject and config unchanged. TESTED.md keeps the old name in the entries written before, as it was then. 39 test checks pass. Scan clean.
+- On eury: `~/.local/bin/email-notify`, `~/.claude/skills/email-notify`, `~/.codex/skills/email-notify` link to the repo. Codex `skills/list` shows `email-notify` and no `sugi-notify`. `~/.miadi/` files renamed `email-notify.jsonl`, `email-notify.log`.
+- Why an alias stays on eury, outside the repo: three A1 sends (`A1-test-hotel-261127` at 14:12, `A1-studio-capture-261129` at 15:00 and 18:07) show seats already using the old name, and a running seat keeps the skill list it started with. `~/.local/bin/sugi-notify` now links to `email-notify`. Remove it once those seats have restarted.
+- Sugi told at 21:23:05 with `email-notify` itself (`250`): the rename, and the skill's new link for the Deep Diver (the old one answers 404).
