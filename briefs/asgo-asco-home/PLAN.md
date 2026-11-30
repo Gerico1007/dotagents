@@ -554,3 +554,4 @@ moved to a config file first.
 - `ee819af`. Tests: 73 checks in four files. Real run on eury: `asdraft-2611292211` and `asxdraft-2611292211`, lines typed, cursor after `A` (column 28), `tide drafts list` shows both parked. Both sessions are left for Gérico to see.
 - Before S4 the shell inside a draft session loads `~/.bashrc`, so Enter there runs the old `asgo`/`asco`. mct still reads the draft's session id from that session, so the seat starts with it. Only the registry field waits for S4.
 - Found on the way: Gérico's parked draft `mctgo-2611291226` (`mctgo T8-draft-jerry-asgodraft-2611291226 " asgo`) would fail on Enter: no space between team and name, and T8 is William's team.
+- 22:20: `asdraft A1` / `asxdraft A1` take the team (Gérico: "asdraft need the argument A* ??"). `asdraft A1` types `asgo A1 A1-`, matching how the A-sessions are named; `asxdraft A1` types `asco A1 `. Pushed after a clean scan.
