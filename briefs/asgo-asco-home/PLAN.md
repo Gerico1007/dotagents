@@ -539,3 +539,9 @@ moved to a config file first.
 - Codex: `asco` gives the thread the team agent's persona (`asgo-agents body`, header left out) as `developerInstructions`, and the table's `"codex": {"sandbox": …}` as its sandbox (A3: `read-only`). `asco-launch` gained `--instructions-file`, `--sandbox`, `--dry-run`. The repo's `asco` calls the repo's `asco-launch`. Real thread `A3X-persona-test-2611292142` (`01a22a55-0bca-78d0-a3f6-bdaab7fa1fc9`): its record holds the Aureon persona and `read-only`, and it answered "Je suis 🌿 Aureon…".
 - Tests: 54 checks in four files, none starts a session or sends mail.
 - Live, unchanged: `~/.claude/agents/*.md` (identical to the render), `~/.bashrc`'s `asco` (no persona yet), `~/.local/bin/asco-launch` (host copy). The S4 switch writes the rendered agents and points `asco` at the repo. After S4, an agent is edited in `agents/`, and `asgo-agents check` shows any edit made to a rendered copy instead.
+
+## 14. 2026-11-29, 22:00: `agents/` is the one place an agent is written
+
+- Gérico: people put Markdown agent files in the `agents/` folder; Claude loads the agent file, Codex receives it as an argument, "so we don't have to put many agent everywhere".
+- Codex already worked that way (§13). For Claude, `--agents` takes a file only with `--print`; an interactive seat would need the agent as JSON on its command line, which puts the persona and the A3 token in the process list and in the binding line. So the file stays in `~/.claude/agents/`, written by `asgo` at each launch from `agents/` (`asgo-agents install`), never kept by hand. A copy edited by hand since the last install stops the launch (exit 3) and is kept.
+- `75de0e1`. Tests: 64 checks in four files, in a throwaway home. On eury, installing the five changed no live file (same sha256) and recorded the baseline in `~/.local/state/assembly-teams/agents/`.
