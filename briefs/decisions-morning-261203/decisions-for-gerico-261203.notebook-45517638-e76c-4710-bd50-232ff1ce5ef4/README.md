@@ -37,9 +37,23 @@ The four open inquiries of the source document, asked whole:
 | Report, « Opening the JamAI Door and Securing G.Music Accounts: The Morning Decision Guide » | `Opening-the-JamAI-Door-…-20261203T004507.md` and `.html` | yes. It holds no media: its media tiles stand for the files above |
 | Theme, « Deux portes, une clé », by 🎸 JamAI | `../deux-portes-une-cle.abc`, https://gmusicassembly.com/jamai/melody/deux-portes-une-cle-261203.mp3 | A the workshop, B the keys, C D1 |
 
-The French audio that follows the brief is owed. At 00:50 Gemini Notebook answered « You have
-reached your daily Audio Overview limit. Nothing was generated; try again tomorrow ». A retry runs at
-03:50, 05:50 and 07:20 EST and lands its file in `keep/`.
+The French audio that follows the brief was not made. At 00:50 Gemini Notebook answered « You have
+reached your daily Audio Overview limit. Nothing was generated; try again tomorrow ». After the limit
+reset, three attempts (03:50, 05:50, 07:20 EST) each ended on « ❌ Could not find customization
+dialog », with no card created and no slot used. The cause is DeepDiver's path to the Customize
+dialog, not the limit.
+
+To make it by hand in the notebook: Studio, Audio Overview, Customize, Deep Dive, then paste:
+
+> Parlez uniquement en français, du début à la fin. Pour Gérico, qui écoute et décide ce matin.
+> Racontez l'histoire comme à un enfant curieux, avec des images de musique : JamAI est l'atelier de
+> musique qui vit sur Eury, l'ordinateur de la maison ; la porte JamAI laissera ChatGPT jouer dans
+> l'atelier depuis n'importe où ; G.Music Accounts est le trousseau de clés de la maison, construit
+> cette nuit, avec une copie chiffrée gardée hors de la maison. Dites clairement ce qui existe déjà et
+> ce qui est seulement prévu (rien n'est construit pour la porte JamAI). Puis parcourez chaque
+> décision avec ses choix, la réponse recommandée et ce qu'elle débloque : d'abord D1 et D2, qui
+> retiennent la construction, puis D3 à D7, puis AC1, AC2 et AC3. D8 est déjà décidée. Aucune autre
+> décision n'est prise : ne dites jamais qu'elle l'est. Gardez les codes D1, AC1, etc. tels quels.
 
 Audio files stay on Eury and out of git (26 MB in a repository that is public on GitHub). Git keeps
 the text, the infographics and this README.
@@ -54,5 +68,7 @@ the text, the infographics and this README.
   texte en français » into the focus gave the French one.
 - `studio download --keep` (00:53) exited 1 on « no transcript: no transcriber » for each audio. Every
   file landed (`manifest.json`: 7 downloads, 0 failed).
+
+- `studio generate audio_overview` (03:50, 05:50, 07:20): « ❌ Could not find customization dialog », after « Found Customize button: [aria-label*="Customize"] ».
 
 These are DeepDiver findings for `miadisabelle/deepdiver`, not fixed tonight.
