@@ -1,0 +1,16 @@
+X:1
+T:Deux portes, une clé
+T:Two Doors, One Key
+C:JamAI, G.Music Assembly, 2026-12-03
+M:6/8
+L:1/8
+Q:3/8=84
+K:D
+% A : l'atelier JamAI sur Eury (the music workshop)
+|: D2F A2d | c2A B2G | F2A d2f | e3 e2z |
+d2B A2F | G2E F2D | E2F G2A | D3 D2z :|
+% B : le trousseau G.Music Accounts (the keys of the house)
+|: a2f g2e | f2d e2c | d2B c2A | B3 A2z |
+G2B A2c | B2d c2e | d2f e2c | d3 d2z :|
+% C : D1, qui frappe a la porte ? (who is knocking?)
+A2A B2B | c2c d3 | f2e d2c | d6 |]

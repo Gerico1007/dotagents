@@ -1,0 +1,141 @@
+{
+  "notebook_id": "45517638-e76c-4710-bd50-232ff1ce5ef4",
+  "created_at": "2026-12-03T00:45:06.825000",
+  "downloads": [
+    {
+      "title": "Opening the JamAI Door and Securing G.Music Accounts: The Morning Decision Guide",
+      "family_label": "Reports",
+      "artifact_id": "79fd7adf-9288-4d26-bebc-42e9175eb51b",
+      "path": "/home/gmusic/.agents/briefs/decisions-morning-261203/decisions-for-gerico-261203.notebook-45517638-e76c-4710-bd50-232ff1ce5ef4/Opening-the-JamAI-Door-and-Securing-G-Music-Accounts--The-Morning-Decision-Guide-20261203T004507.md",
+      "html_path": "/home/gmusic/.agents/briefs/decisions-morning-261203/decisions-for-gerico-261203.notebook-45517638-e76c-4710-bd50-232ff1ce5ef4/Opening-the-JamAI-Door-and-Securing-G-Music-Accounts--The-Morning-Decision-Guide-20261203T004507.html",
+      "size": 10248,
+      "sha256": "1a9674abf2462275aa38333a6d8450333bf2f6215c10cc4f87dcab47e2888b27",
+      "downloaded_at": "2026-12-03T00:45:10.738068",
+      "kept": {
+        "path": "Opening-the-JamAI-Door-and-Securing-G-Music-Accounts--The-Morning-Decision-Guide-20261203T004507.md",
+        "size": 10248,
+        "sha256": "1a9674abf2462275aa38333a6d8450333bf2f6215c10cc4f87dcab47e2888b27",
+        "how": "as downloaded"
+      }
+    },
+    {
+      "title": "Morning Decision Map Infographic",
+      "family_label": "Infographic",
+      "artifact_id": "598025de-f029-46f8-aecc-27b0883c11a4",
+      "path": "/home/gmusic/.agents/briefs/decisions-morning-261203/decisions-for-gerico-261203.notebook-45517638-e76c-4710-bd50-232ff1ce5ef4/Morning-Decision-Map-Infographic-20261203T004510.png",
+      "size": 5818430,
+      "sha256": "c48bd735fdf8326634b3de2520fb9bb79f86b5e29b939f5a460284b8d85b262d",
+      "downloaded_at": "2026-12-03T00:45:13.241959",
+      "media": {
+        "duration_seconds": null,
+        "codec": "png"
+      },
+      "kept": {
+        "path": "Morning-Decision-Map-Infographic-20261203T004510.webp",
+        "size": 532276,
+        "sha256": "6bd447050ef9177ba27df7016351899c84f226d476e6d14bd6081f95fc348bb8",
+        "how": "WebP, quality 90, no metadata (ffmpeg libwebp)"
+      }
+    },
+    {
+      "title": "Connecting ChatGPT to Local Hardware",
+      "family_label": "Audio Overview",
+      "artifact_id": "1f72e66c-fa59-42a0-a5c4-12c5ee0a0e73",
+      "path": "/home/gmusic/.agents/briefs/decisions-morning-261203/decisions-for-gerico-261203.notebook-45517638-e76c-4710-bd50-232ff1ce5ef4/Connecting-ChatGPT-to-Local-Hardware-20261203T004513.m4a",
+      "size": 12568339,
+      "sha256": "ce00b29ab6a06cfdf42540f3f13bb633879d3ce410b8d40445423e50e799634c",
+      "downloaded_at": "2026-12-03T00:45:14.896875",
+      "media": {
+        "duration_seconds": 1030.408707,
+        "codec": "aac"
+      },
+      "kept": {
+        "path": "keep/Connecting-ChatGPT-to-Local-Hardware-20261203T004513.m4a",
+        "size": 8646213,
+        "sha256": "b75d7d7b75f0545538e7e9a76135598ef6b009f9b328f308d4f7cbe324363240",
+        "how": "AAC 64 kb/s, faststart, no metadata (ffmpeg)",
+        "transcript_error": "no transcriber: set DEEPDIVER_TRANSCRIBER_PYTHON to a Python with faster-whisper, or make /home/gmusic/.local/share/deepdiver/transcribe-venv (python3 -m venv; pip install faster-whisper numpy)"
+      }
+    },
+    {
+      "title": "G.Music Ecosystem Architecture Overview",
+      "family_label": "Infographic",
+      "artifact_id": "aca7f9ff-3b4d-4a37-8b71-064cde29084c",
+      "path": "/home/gmusic/.agents/briefs/decisions-morning-261203/decisions-for-gerico-261203.notebook-45517638-e76c-4710-bd50-232ff1ce5ef4/G-Music-Ecosystem-Architecture-Overview-20261203T004514.png",
+      "size": 5634196,
+      "sha256": "3a76bc3ba5f3aefbc5471acd98649a32bf9120be25ef094c30093214fc5bde16",
+      "downloaded_at": "2026-12-03T00:45:17.600934",
+      "media": {
+        "duration_seconds": null,
+        "codec": "png"
+      },
+      "kept": {
+        "path": "G-Music-Ecosystem-Architecture-Overview-20261203T004514.webp",
+        "size": 582474,
+        "sha256": "42a7d2b6b2aa24ba26b9ec632c9d31195d85d4612f6e986c3282ff8bb8cc0868",
+        "how": "WebP, quality 90, no metadata (ffmpeg libwebp)"
+      }
+    },
+    {
+      "title": "Securing Remote Access to Local AI",
+      "family_label": "Audio Overview",
+      "artifact_id": "3c2b1320-b366-4507-9953-99eebcb58bad",
+      "path": "/home/gmusic/.agents/briefs/decisions-morning-261203/decisions-for-gerico-261203.notebook-45517638-e76c-4710-bd50-232ff1ce5ef4/Securing-Remote-Access-to-Local-AI-20261203T004517.m4a",
+      "size": 17000557,
+      "sha256": "aa83b8627135ee656f0ad2e6912e08eec1561aa190b38ae18fdd25eca8bc91d6",
+      "downloaded_at": "2026-12-03T00:45:19.077334",
+      "media": {
+        "duration_seconds": 1394.288617,
+        "codec": "aac"
+      },
+      "kept": {
+        "path": "keep/Securing-Remote-Access-to-Local-AI-20261203T004517.m4a",
+        "size": 11701441,
+        "sha256": "418ddb4e51ec7234e694a537180583e05c4137f66d19932870223188fb302287",
+        "how": "AAC 64 kb/s, faststart, no metadata (ffmpeg)",
+        "transcript_error": "no transcriber: set DEEPDIVER_TRANSCRIBER_PYTHON to a Python with faster-whisper, or make /home/gmusic/.local/share/deepdiver/transcribe-venv (python3 -m venv; pip install faster-whisper numpy)"
+      }
+    },
+    {
+      "title": "Verrouiller l'accès local de ChatGPT",
+      "family_label": "Audio Overview",
+      "artifact_id": "0e97db84-303e-4f1c-ab34-cca2f0680242",
+      "path": "/home/gmusic/.agents/briefs/decisions-morning-261203/decisions-for-gerico-261203.notebook-45517638-e76c-4710-bd50-232ff1ce5ef4/Verrouiller-l-accès-local-de-ChatGPT-20261203T004519.m4a",
+      "size": 13377511,
+      "sha256": "3bdcc1fc7abe957eaa11c8e0178efd574c25106fedad735521c117b834832018",
+      "downloaded_at": "2026-12-03T00:45:20.100663",
+      "media": {
+        "duration_seconds": 1096.840998,
+        "codec": "aac"
+      },
+      "kept": {
+        "path": "keep/Verrouiller-l-accès-local-de-ChatGPT-20261203T004519.m4a",
+        "size": 9158637,
+        "sha256": "a5862a787f5d3473dd1a381ea47dc3d6631a228ab48f333a9f190edbbb256176",
+        "how": "AAC 64 kb/s, faststart, no metadata (ffmpeg)",
+        "transcript_error": "no transcriber: set DEEPDIVER_TRANSCRIBER_PYTHON to a Python with faster-whisper, or make /home/gmusic/.local/share/deepdiver/transcribe-venv (python3 -m venv; pip install faster-whisper numpy)"
+      }
+    },
+    {
+      "title": "L'aventure musicale de Gérico",
+      "family_label": "Infographic",
+      "artifact_id": "6a3daa47-faf3-418e-acc1-93c0bb4742f1",
+      "path": "/home/gmusic/.agents/briefs/decisions-morning-261203/decisions-for-gerico-261203.notebook-45517638-e76c-4710-bd50-232ff1ce5ef4/L-aventure-musicale-de-Gérico-20261203T005322.png",
+      "size": 6560478,
+      "sha256": "26b08c9c403d9aa55c11649580306dfc7a7709171af004009acd2cb86f4507c9",
+      "downloaded_at": "2026-12-03T00:53:30.519272",
+      "media": {
+        "duration_seconds": null,
+        "codec": "png"
+      },
+      "kept": {
+        "path": "L-aventure-musicale-de-Gérico-20261203T005322.webp",
+        "size": 730000,
+        "sha256": "7bc2d8edf9e168646475ebb63b7c8e96eb280bada70e0dfa5e0f84852cf597ae",
+        "how": "WebP, quality 90, no metadata (ffmpeg libwebp)"
+      }
+    }
+  ],
+  "skipped": [],
+  "failed": []
+}
