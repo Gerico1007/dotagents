@@ -1,0 +1,122 @@
+{
+  "notebook_id": "566aecfd-f7f2-48db-b454-dfaafd980996",
+  "created_at": "2026-12-04T12:46:06.965906",
+  "downloads": [
+    {
+      "title": "Producer notes v1: MCT Assembly Layers Architecture",
+      "family_label": "Outline",
+      "outline_of": "6788b8de-bb6e-4b04-9cb2-d3ff9ae8efb1",
+      "outline_version": 1,
+      "outline_family": "Video Overview",
+      "plan_sha256": "e525ef4d664f5ef9c5df302da12bca316d6f4fe53e368bfcd72eafba2163bbd9",
+      "item_count": 8,
+      "path": "/home/gmusic/.agents/briefs/mct-assembly-layers-261204/mct-assembly-layers-261204.notebook-566aecfd-f7f2-48db-b454-dfaafd980996/outline-01-6788b8de.md",
+      "size": 1428,
+      "saved_at": "2026-12-04T12:46:06",
+      "kept": {
+        "path": "outline-01-6788b8de.md",
+        "size": 1428,
+        "sha256": "4a7c686e87ee3be61620039987caf8a9b37dfea85c37e462e935716826a980ef",
+        "how": "read from the Studio review panel, before Proceed"
+      },
+      "proceeded_at": "2026-12-04T12:46:22",
+      "feedback_sent": true,
+      "rendered_as": {
+        "artifact_id": "6788b8de-bb6e-4b04-9cb2-d3ff9ae8efb1",
+        "title": "Tale of Two Paths"
+      }
+    },
+    {
+      "title": "Feedback on plan v1",
+      "family_label": "Outline feedback",
+      "outline_of": "6788b8de-bb6e-4b04-9cb2-d3ff9ae8efb1",
+      "feedback_on_version": 1,
+      "path": "/home/gmusic/.agents/briefs/mct-assembly-layers-261204/mct-assembly-layers-261204.notebook-566aecfd-f7f2-48db-b454-dfaafd980996/outline-01-6788b8de.feedback.md",
+      "size": 533,
+      "saved_at": "2026-12-04T12:46:20",
+      "kept": {
+        "path": "outline-01-6788b8de.feedback.md",
+        "size": 533,
+        "sha256": "808cd4473daf257405916fe5b6bd983d024e6f5319a5ecda4b6b07a4d3ad428c",
+        "how": "the exact feedback sent to Studio; Studio keeps no copy of it"
+      }
+    },
+    {
+      "title": "Bridging Automated Factory Runs and Multi-Layer Team Architectures",
+      "family_label": "Reports",
+      "artifact_id": "b8f4e6ae-39b7-4658-a211-c0fc650f83a7",
+      "path": "/home/gmusic/.agents/briefs/mct-assembly-layers-261204/mct-assembly-layers-261204.notebook-566aecfd-f7f2-48db-b454-dfaafd980996/Bridging-Automated-Factory-Runs-and-Multi-Layer-Team-Architectures-20261204T131004.md",
+      "html_path": "/home/gmusic/.agents/briefs/mct-assembly-layers-261204/mct-assembly-layers-261204.notebook-566aecfd-f7f2-48db-b454-dfaafd980996/Bridging-Automated-Factory-Runs-and-Multi-Layer-Team-Architectures-20261204T131004.html",
+      "size": 8796,
+      "sha256": "4b866ce084a4585ea6a0a02e532d5cde24351113a13f9c1096fb01331b47f6e8",
+      "downloaded_at": "2026-12-04T13:10:08.181275",
+      "kept": {
+        "path": "Bridging-Automated-Factory-Runs-and-Multi-Layer-Team-Architectures-20261204T131004.md",
+        "size": 8796,
+        "sha256": "4b866ce084a4585ea6a0a02e532d5cde24351113a13f9c1096fb01331b47f6e8",
+        "how": "as downloaded"
+      }
+    },
+    {
+      "title": "Miadi Session Architecture Diagram",
+      "family_label": "Infographic",
+      "artifact_id": "d1f937ed-022c-427d-b422-397b86b1e169",
+      "path": "/home/gmusic/.agents/briefs/mct-assembly-layers-261204/mct-assembly-layers-261204.notebook-566aecfd-f7f2-48db-b454-dfaafd980996/Miadi-Session-Architecture-Diagram-20261204T131008.png",
+      "size": 4317028,
+      "sha256": "d9863a46f8d5b57fe138177638107ff38d611549363b908732d92c60396cddcf",
+      "downloaded_at": "2026-12-04T13:10:19.464573",
+      "media": {
+        "duration_seconds": null,
+        "codec": "png"
+      },
+      "kept": {
+        "path": "Miadi-Session-Architecture-Diagram-20261204T131008.webp",
+        "size": 332224,
+        "sha256": "a7e251cba24d47e14309fbe1ccb2e1e5d5fa8a31d8e712d4f8096f649e68796e",
+        "how": "WebP, quality 90, no metadata (ffmpeg libwebp)"
+      }
+    },
+    {
+      "title": "Fixing Amnesiac Agents in AI Architectures",
+      "family_label": "Audio Overview",
+      "artifact_id": "f16eda7b-9c2a-44cf-be0c-d5d2f4f7a883",
+      "path": "/home/gmusic/.agents/briefs/mct-assembly-layers-261204/mct-assembly-layers-261204.notebook-566aecfd-f7f2-48db-b454-dfaafd980996/Fixing-Amnesiac-Agents-in-AI-Architectures-20261204T131019.m4a",
+      "size": 15869158,
+      "sha256": "72752ff186cf7f68d1e3a1d5e8bb177c785d2f6da55856d140ca73ef591433f2",
+      "downloaded_at": "2026-12-04T13:10:25.169808",
+      "media": {
+        "duration_seconds": 1301.408798,
+        "codec": "aac"
+      },
+      "kept": {
+        "path": "keep/Fixing-Amnesiac-Agents-in-AI-Architectures-20261204T131019.m4a",
+        "size": 10935816,
+        "sha256": "e3d75031aa46669312967cf01647256e8b165fc4b30dca5bccf7905f1a4d44f5",
+        "how": "AAC 64 kb/s, faststart, no metadata (ffmpeg)",
+        "transcript_error": "no transcriber: set DEEPDIVER_TRANSCRIBER_PYTHON to a Python with faster-whisper, or make /home/gmusic/.local/share/deepdiver/transcribe-venv (python3 -m venv; pip install faster-whisper numpy)"
+      }
+    },
+    {
+      "title": "Tale of Two Paths",
+      "family_label": "Video Overview",
+      "artifact_id": "6788b8de-bb6e-4b04-9cb2-d3ff9ae8efb1",
+      "path": "/home/gmusic/.agents/briefs/mct-assembly-layers-261204/mct-assembly-layers-261204.notebook-566aecfd-f7f2-48db-b454-dfaafd980996/Tale-of-Two-Paths-20261204T131025.mp4",
+      "size": 28686623,
+      "sha256": "69ceac5cc21eb2d15f756cf6be0d65938aa3f43280d1ee0519e43c7a1aff98dc",
+      "downloaded_at": "2026-12-04T13:10:26.437117",
+      "media": {
+        "duration_seconds": 350.644535,
+        "codec": "h264"
+      },
+      "kept": {
+        "path": "keep/Tale-of-Two-Paths-20261204T131025.mp4",
+        "size": 6040330,
+        "sha256": "5bb534f4821687adee889f2ac2e3c32c586d821e795a5f652c20bf8b29c97bc8",
+        "how": "H.264 CRF 30 preset slow tune stillimage, AAC 64 kb/s, faststart, no metadata (ffmpeg)",
+        "transcript_error": "no transcriber: set DEEPDIVER_TRANSCRIBER_PYTHON to a Python with faster-whisper, or make /home/gmusic/.local/share/deepdiver/transcribe-venv (python3 -m venv; pip install faster-whisper numpy)"
+      }
+    }
+  ],
+  "skipped": [],
+  "failed": []
+}

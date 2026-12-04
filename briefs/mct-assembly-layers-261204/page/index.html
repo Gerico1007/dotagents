@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assemblée sur mct</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering explainer for the person who leads the Assembly
+   IDEA a two-line route map: each station is the real command or program a session passes through
+   PICTURE the two routes that open a session, owners as fills, the four join points as dashed links from the factory runner
+   COLOUR pink ground, ink, teal for the Assembly layer, claret for the Chimera route and the join points; night plum-brown
+   TYPE Libre Franklin 800 for titles, Libre Franklin text, IBM Plex Mono for commands
+   LAYOUT title and finding across the top, the map full width beneath, then media, then the tables; phone stacks, map scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5c4f4a,#bfb0a8);--teal:light-dark(#0d7680,#4fc1c9);--tealbg:light-dark(#cfe7e6,#173a3c);--claret:light-dark(#990f3d,#ff7aa2);--paper:light-dark(#fff6f2,#2a201c);--rule:light-dark(#e2b9ad,#4a3a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:22ch}
+h2{font-weight:800;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+.lede{font-size:17px;max-width:68ch;margin:0}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 10px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:22px;height:14px;border-radius:3px;border:1.5px solid var(--ink);background:var(--paper)}
+.sw.a{background:var(--tealbg);border-color:var(--teal)}
+.sw.d{background:none;border:0;border-top:2px dashed var(--claret);height:0;width:26px}
+.scroll{overflow-x:auto}
+.map{display:block;width:100%;min-width:860px;height:auto}
+.map text{font-family:"Libre Franklin",system-ui,sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.map .box text{stroke:none}
+.map .t{font-weight:600}
+.map .m{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px}
+.map .lane{font-weight:800;font-size:14px}
+.map .j{fill:var(--claret);font-weight:600;font-size:12.5px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:0 0 10px;font-size:14.5px;color:var(--mute)}
+audio,video{width:100%;display:block}
+video{border-radius:6px;background:#000}
+img{max-width:100%;height:auto;border-radius:6px;display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td:first-child{white-space:nowrap}
+.tag{display:inline-block;font-weight:800;color:var(--claret)}
+.tag.ok{color:var(--teal)}
+ul.r{list-style:none;padding:0;margin:0}
+ul.r li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.alt{background:var(--paper);border-block:1px solid var(--rule)}
+.note{font-size:14px;color:var(--mute)}
+a{color:var(--teal);text-underline-offset:3px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-top:18px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Chimera ouvre ses sessions sans passer par mct</h1>
+<p class="lede">Une session ouverte par <code>asgo</code> passe par <code>mct new</code>, le paquet de William, qui déclare l'équipe puis lance son agent. Une session ouverte par Chimera passe par le lanceur de la fabrique, qui ouvre tmux lui-même : elle n'a ni équipe ni agent. Quatre façons de joindre les deux chemins sont lues dans le code. Aucune n'est encore essayée.</p>
+<nav class="nav scroll"><a href="#ecouter">Écouter et voir</a><a href="#pris">Pris de mct</a><a href="#ajoute">Codé par-dessus</a><a href="#couches">Agir, observer</a><a href="#preuves">Prouvé ou lu</a><a href="#joindre">Quatre façons de joindre</a><a href="#carnet">Le carnet</a></nav>
+<div class="legend"><span><i class="sw a"></i>Assemblée (<code>Gerico1007/assembly-teams</code>)</span><span><i class="sw"></i>William (<code>@miadi/*</code>) ou ChatGPT</span><span><i class="sw d"></i>façon de joindre, lue dans le code, pas essayée</span></div>
+<figure style="margin:0">
+<div class="scroll">
+<svg class="map" viewBox="0 0 1000 430" role="img" aria-label="Deux chemins ouvrent une session A4-2. Par asgo et mct new, la session porte l'équipe A4 et l'agent nyro. Par Chimera et factory-runner, elle n'a pas d'équipe. Trois liens pointillés partent du lanceur de la fabrique vers le premier chemin : O3 vers asgo.sh, O2 vers mct new, R5 vers la session déjà ouverte.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="aj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--claret)"/></marker>
+</defs>
+<g id="routes"></g>
+<text class="lane" x="20" y="34">Chemin 1 : une personne tape asgo</text>
+<text class="lane" x="20" y="292">Chemin 2 : une demande approuvée dans ChatGPT</text>
+<line x1="470" y1="300" x2="318" y2="134" stroke="var(--claret)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aj)"/>
+<line x1="497" y1="300" x2="497" y2="134" stroke="var(--claret)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aj)"/>
+<line x1="525" y1="300" x2="688" y2="134" stroke="var(--claret)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#aj)"/>
+<text class="j" x="414" y="252" text-anchor="end">O3 · assembly-launch</text>
+<text class="j" x="506" y="186">O2 · mct new</text>
+<text class="j" x="634" y="202">R5 · la session existe déjà :</text>
+<text class="j" x="634" y="218">le brief y est livré</text>
+<text class="j" x="410" y="420">O1 · un lanceur nommé dans factory.json</text>
+</svg>
+</div>
+<figcaption>Les deux chemins aboutissent à une session tmux nommée <code>A4-2</code>. Seul le premier déclare <code>@miadi-team A4</code> et lance <code>claude --agent nyro</code>. Les liens pointillés partent tous du lanceur de la fabrique, là où le second chemin choisit comment ouvrir la session.</figcaption>
+</figure>
+</div></header>
+
+<section class="band alt" id="ecouter"><div class="wrap">
+<h2>Écouter et voir</h2>
+<div class="media">
+<div class="card"><h3>L'explication en une minute</h3><p>Écrite par Nyro à partir des faits relevés sur eury, lue par la voix de Salix.</p><audio controls preload="metadata" src="narration-fr.mp3"></audio></div>
+<div class="card" id="c-audio"><h3>Aperçu audio du carnet, 21 min 41 s</h3><p>Deux voix NotebookLM, en anglais : demandé en français, DeepDiver n'a pas trouvé le sélecteur de langue. Les voix appellent Gérico « Jericho ». C'est la lecture que le carnet fait des sources, pas des faits vérifiés.</p><audio controls preload="metadata" src="apercu-audio.mp3"></audio></div>
+<div class="card" id="c-video"><h3>Aperçu vidéo « Tale of Two Paths », 5 min 51 s</h3><p>Explainer NotebookLM en anglais, plan relu et corrigé avant le rendu. Il parle de « la première mission de l'agent Jerry » : A4-2 était une session Claude ouverte par Chimera sur eury.</p><video controls preload="metadata" src="apercu-video.mp4"></video></div>
+<div class="card" id="c-info"><h3>Infographie du carnet</h3><p>En anglais. Les deux chemins et les quatre façons de les joindre, vus par NotebookLM. Elle dit que R5 marche « seamlessly » : R5 n'a pas été essayé.</p><img src="infographie.webp" alt="Infographie NotebookLM : les deux chemins d'ouverture d'une session et les quatre façons de les joindre"></div>
+</div>
+</div></section>
+
+<section class="band" id="pris"><div class="wrap">
+<h2>Ce que l'Assemblée prend de mct</h2>
+<p class="note">mct est <code>@miadi/chronicle-tui</code>, épinglé à 0.28.0 sur eury (0.28.1 sur npm). Lu dans son <code>dist/teams.js</code> et dans <code>shell/asgo.sh</code>.</p>
+<table class="stack"><thead><tr><th>Ce que fait mct</th><th>Qui l'appelle chez nous</th></tr></thead><tbody id="took"></tbody></table>
+<p>Ce que mct offre et que l'Assemblée n'utilise pas : les primers (<code>--prompt</code>, <code>--prompt-file</code>), <code>--mission … --authorized-by</code>, <code>--json --expect</code> pour un programme, <code>--model</code>, et le navigateur de la Chronicle.</p>
+</div></section>
+
+<section class="band alt" id="ajoute"><div class="wrap">
+<h2>Ce que l'Assemblée code par-dessus</h2>
+<p class="note">mct dit lui-même : « every team starts with the same launcher ». Ce qui donne à chaque équipe son agent est chez nous.</p>
+<table class="stack"><thead><tr><th>Pièce</th><th>Ce qu'elle ajoute</th></tr></thead><tbody id="added"></tbody></table>
+<h3 style="margin:22px 0 6px">L'ancien paquet</h3>
+<p style="margin:0;max-width:70ch">Les fonctions <code>asgo</code> et <code>asco</code> écrites en dur dans <code>~/.bashrc</code> le 2026-11-21, copiées du patron <code>mctgo</code> de William (<code>mct new --remote -d "$@"</code>). Elles y sont encore. La ligne qui charge <code>shell/asgo.sh</code> vient après et les remplace à chaque nouveau shell.</p>
+</div></section>
+
+<section class="band" id="couches"><div class="wrap">
+<h2>Trois rôles : configurer, agir, observer</h2>
+<p class="note">Assembly-teams porte une part de chaque rôle. L'autre part est chez William.</p>
+<table class="stack"><thead><tr><th>Rôle</th><th>Dans assembly-teams</th><th>Chez William</th></tr></thead><tbody>
+<tr><td><b>Configurer</b> : qui est lancé, avec quoi</td><td><code>teams/teams.json</code>, <code>agents/*.md</code>, <code>~/.config/assembly/config</code>, <code>assembly-install</code></td><td>la liste T1 à T9 du kit, que nous remplaçons par <code>MIADI_TEAMS_FILE</code></td></tr>
+<tr><td><b>Agir</b> : ouvrir une session, lancer un agent, envoyer</td><td><code>asgo</code>, <code>asco</code>, <code>ashe</code>, <code>asco-launch</code>, <code>assembly-launch</code>, <code>asgo-hermes-mcp</code>, <code>email-notify</code> (envoi)</td><td><code>mct new</code>, le connecteur Chimera, <code>factory-runner</code></td></tr>
+<tr><td><b>Observer</b> : voir ce qui s'est ouvert et ce qui a répondu</td><td><code>asgo-notify</code> (registre et courriel), <code>asgo-watch</code> (rattrape les sessions qui portent <code>@miadi-team</code>), <code>email-notify --inbox</code>, <code>--read</code>, <code>--wait-reply</code></td><td>la ligne de liaison et la résolution d'équipe de mct, le plugin <code>miadi-session-observability</code> (activé pour ce compte), <code>delivered.jsonl</code> de la fabrique</td></tr>
+</tbody></table>
+<p style="max-width:70ch">Constat du 4 décembre : la session <code>A4-2</code> ouverte par Chimera n'est pas dans <code>~/.miadi/session-registry.jsonl</code> (113 lignes). <code>asgo-watch</code> cherche l'option <code>@miadi-team</code>, et <code>A4-2</code> ne l'a pas. Ce qui manque à l'action de Chimera manque donc aussi à notre observation.</p>
+</div></section>
+
+<section class="band alt" id="preuves"><div class="wrap">
+<h2>Ce qui est prouvé sur eury, ce qui est seulement lu</h2>
+<div class="two">
+<div><h3 style="margin:0 0 6px">Prouvé le 4 décembre</h3><ul class="r" id="proved"></ul></div>
+<div><h3 style="margin:0 0 6px">Lu dans le code, pas essayé</h3><ul class="r" id="read"></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="joindre"><div class="wrap">
+<h2>Quatre façons de joindre les deux chemins</h2>
+<table class="stack"><thead><tr><th>Code</th><th>Ce qui change</th><th>Chez qui</th><th>Code à écrire</th><th>Reste à vérifier</th></tr></thead><tbody id="ways"></tbody></table>
+<p class="note">Après le choix de Gérico, la façon retenue revient à la fabrique par une tâche GitHub (chez William pour O2).</p>
+</div></section>
+
+<section class="band alt" id="carnet"><div class="wrap">
+<h2>Le carnet DeepDiver</h2>
+<p style="max-width:70ch;margin-top:0"><a href="https://notebook.google.com/notebook/566aecfd-f7f2-48db-b454-dfaafd980996">« MCT Assembly Layers Architecture »</a>, carnet <code>566aecfd-f7f2-48db-b454-dfaafd980996</code>. Il est partagé en éditrice avec ava@jgwill.com, sur invitation, et n'a aucun partage public. Ses réponses sont sa lecture des sources, pas des faits vérifiés.</p>
+<div class="two">
+<div><h3 style="margin:0 0 6px">Sources</h3><ul class="r" id="sources"></ul></div>
+<div><h3 style="margin:0 0 6px">Questions posées (<code>asked.md</code>)</h3><ul class="r" id="questions"></ul></div>
+</div>
+<p class="note" style="margin-top:22px">Fichiers sur eury : <code>~/.agents/briefs/mct-assembly-layers-261204/</code>. Relevé par ♠️ Nyro, équipe A4, le 4 décembre 2026.</p>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=[20,215,410,605,800],W=175;
+const r1=[["a","asgo A4 2",["une personne la tape"]],["a","shell/asgo.sh",["A4 → agent nyro","persona installée"]],["w","mct new A4 A4-2",["déclare @miadi-team A4","puis lance l'agent"]],["ok","session tmux A4-2",["@miadi-team A4","claude --agent nyro"]],["a","asgo-notify",["registre des sessions","courriel à Sugi"]]];
+const r2=[["w","ChatGPT",["demande approuvée","run_request:…"]],["w","Chimera (connecteur)",["brief dans queue/","to=\"new:A4-2\""]],["w","factory-runner",["minuterie 5 min","lit la file"]],["bad","tmux new-session A4-2",["claude --remote-control","aucune équipe déclarée"]],["bad","ligne de liaison",["team: unassigned"]]];
+const box=(x,y,[k,t,ls])=>{const f=k==="a"?"var(--tealbg)":"var(--paper)";const s=k==="a"||k==="ok"?"var(--teal)":k==="bad"?"var(--claret)":"currentColor";const sw=k==="ok"||k==="bad"?3:1.5;return `<g class="box"><rect x="${x}" y="${y}" width="${W}" height="84" rx="6" fill="${f}" stroke="${s}" stroke-width="${sw}"/><text class="t" x="${x+12}" y="${y+24}">${esc(t)}</text>${ls.map((l,i)=>`<text class="m" x="${x+12}" y="${y+46+i*18}">${esc(l)}</text>`).join('')}</g>`};
+const arrows=y=>C.slice(0,4).map(x=>`<line x1="${x+W+2}" y1="${y}" x2="${x+W+18}" y2="${y}" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>`).join('');
+document.getElementById('routes').innerHTML=r1.map((b,i)=>box(C[i],50,b)).join('')+r2.map((b,i)=>box(C[i],300,b)).join('')+arrows(92)+arrows(342);
+
+const took=[["<code>mct new &lt;équipe&gt; &lt;session&gt;</code> : crée la session tmux dans le dossier donné, déclare l'équipe avec l'option tmux <code>@miadi-team</code> avant que l'agent démarre, puis lance l'agent dans un shell interactif","<code>asgo</code> (Claude), <code>asco</code> (Codex), <code>ashe</code> (Hermes)"],["<code>--launch &lt;commande&gt;</code> : la commande qui démarre l'agent","<code>asgo</code> passe <code>claude --agent &lt;agent&gt;</code>, <code>asco</code> passe <code>codex resume &lt;fil&gt;</code>, <code>ashe</code> passe <code>hermes …</code>"],["<code>-n &lt;session&gt;</code> et <code>--remote</code> (<code>--remote-control &lt;session&gt;</code>, suivi depuis le téléphone)","<code>asgo</code>. <code>asco</code> et <code>ashe</code> passent <code>--no-name</code>, car ce ne sont pas des Claude Code"],["<code>--session-id</code> choisi d'avance (<code>MIADI_DRAFT_SESSION_ID</code>)","<code>asgo</code>, pour que le registre l'ait dès le lancement"],["<code>--env NOM=valeur</code> : exporté pour l'agent seul","<code>ashe</code> (la persona dans <code>HERMES_EPHEMERAL_SYSTEM_PROMPT</code>)"],["<code>--dry-run</code> : le plan tmux sans rien lancer","<code>asgo</code>, <code>ashe</code>"],["<code>MIADI_TEAMS_FILE</code> : la liste d'équipes que lisent mct et la ligne de liaison","les trois lanceurs donnent <code>~/.config/assembly/teams.json</code> (A1 à A5) au lieu de la liste de la fabrique (T1 à T9)"],["la résolution d'équipe : déclarée, puis nom dans <code>sessions</code>, puis dossier, puis <code>name_patterns</code>","la ligne de liaison de chaque session, le cockpit Tide"]];
+document.getElementById('took').innerHTML=took.map(([a,b])=>`<tr><td style="white-space:normal">${a}</td><td>${b}</td></tr>`).join('');
+
+const added=[["<code>teams/teams.json</code>, <code>bin/asgo-teams</code>","les cinq équipes A1 à A5, chacune avec son agent : jamai, salix, aureon, nyro, synth"],["<code>agents/*.md</code>, <code>bin/asgo-agents</code>","les cinq personas, rendues avec la config locale et installées dans <code>~/.claude/agents/</code> à chaque lancement"],["<code>shell/asgo.sh</code>","<code>asgo</code>, <code>asco</code>, <code>ashe</code>, <code>asdraft</code>, <code>asxdraft</code> : un lanceur par fournisseur, nom préfixé par l'équipe (<code>A4-x</code>, <code>A4X-x</code>, <code>A4H-x</code>)"],["<code>bin/asco-launch</code>","les fils Codex dans le démon app-server local, visibles dans ChatGPT"],["<code>bin/asgo-notify</code>, <code>bin/asgo-watch</code>","une ligne de registre et un courriel par session ouverte, et la minuterie qui rattrape les sessions ouvertes autrement"],["<code>bin/email-notify</code>","un courriel JSON strict vers Sugi, et la lecture de ses réponses (PR #2). Adresses et serveur dans la config de chaque personne, aucune dans le code"],["<code>bin/assembly-manifest</code>, <code>bin/assembly-launch</code>, <code>bin/asgo-hermes-mcp</code>","un manifeste JSON par lancement, et les outils de Hermes prêtés à un siège Claude ou Codex par MCP, sur liste blanche"],["<code>bin/assembly-install</code>","met la machine en accord avec le dépôt"]];
+document.getElementById('added').innerHTML=added.map(([a,b])=>`<tr><td style="white-space:normal">${a}</td><td>${b}</td></tr>`).join('');
+
+const proved=["<b>R1.</b> La demande approuvée dans ChatGPT a ouvert <code>A4-2</code> par le lanceur de la fabrique : <code>claude --model claude-opus-5-5 --remote-control A4-2</code>, aucune <code>@miadi-team</code>, ligne de liaison <code>team: unassigned</code>.","<b>R2.</b> <code>asgo A4 …</code> passe par <code>mct new</code> : équipe A4 déclarée, <code>claude --agent nyro</code>, dossier de l'équipe, registre, courriel à Sugi.","<b>R3.</b> <code>ashe A4 nyro-probe</code> (Hermes) passe aussi par <code>mct new</code> : équipe A4, persona Nyro, compétence de siège chargée.","<b>R4.</b> Les 7 suites de tests d'assembly-teams passent : 122 vérifications avec la PR #2."];
+const read=["<b>R5.</b> Ouvrir d'abord le siège avec <code>asgo A4 2</code>, puis faire la demande Chimera pour <code>A4-2</code>. Le connecteur voit la session et écrit <code>to=\"A4-2\"</code> au lieu de <code>new:A4-2</code> (<code>approve.ts</code>, ligne 215), et le lanceur livre le brief dans le siège déjà ouvert.","<b>O1, O2, O3.</b> Trois façons de faire ouvrir un siège d'équipe par Chimera lui-même, détaillées plus bas."];
+document.getElementById('proved').innerHTML=proved.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('read').innerHTML=read.map(x=>`<li>${x}</li>`).join('');
+
+const ways=[["R5","Ouvrir le siège avec <code>asgo</code> d'abord, puis viser cette session depuis ChatGPT","nous, à l'usage","aucun","une demande qui nomme un modèle ne peut pas viser une session existante"],["O1","Un lanceur nommé dans <code>/srv/assembly/factory/factory.json</code>, par exemple <code>MIADI_TEAM=A4 claude --agent nyro</code>, et une demande qui porte <code>provider: nyro</code>","nous, configuration","aucun","que le connecteur accepte ce nom de fournisseur"],["O2","<code>factory-runner</code> ouvre ses nouvelles sessions par <code>mct new &lt;équipe&gt; … --json --expect</code>, et le brief porte l'équipe","William, <code>@miadi/factory-runner</code>","chez William","tout : rien n'existe encore"],["O3","Un lanceur de fabrique qui appelle <code>assembly-launch</code> avec un manifeste","nous","chez nous","le lanceur a déjà créé la session tmux, et <code>asgo</code> en créerait une seconde"]];
+document.getElementById('ways').innerHTML=ways.map(([c,a,b,d,e])=>`<tr><td><span class="tag${c==='R5'?' ok':''}">${c}</span></td><td>${a}</td><td>${b}</td><td>${d}</td><td>${e}</td></tr>`).join('');
+
+const sources=["la passation <code>mct-assembly-layers-261204.md</code>","le README d'assembly-teams","le README de <code>@miadi/chronicle-tui</code> 0.28.0 (mct)","le README de <code>@miadi/factory-runner</code> 0.1.6","le rapport de la session A4-2 sur son premier lancement par Chimera"];
+const questions=["Dans ces sources, quelles fonctions de mct l'Assemblée utilise-t-elle réellement, et lesquelles ajoute-t-elle par-dessus que mct ne fait pas ?","Pourquoi une session ouverte par Chimera n'a-t-elle pas le profil de son équipe, alors qu'une session ouverte par asgo l'a ?","Parmi R5, O1, O2 et O3, laquelle rejoint les deux chemins avec le moins de changements, et qu'est-ce que chacune demande à qui ?"];
+document.getElementById('sources').innerHTML=sources.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('questions').innerHTML=questions.map(x=>`<li>${esc(x)}</li>`).join('');
+}
+</script>
+</body>
+</html>

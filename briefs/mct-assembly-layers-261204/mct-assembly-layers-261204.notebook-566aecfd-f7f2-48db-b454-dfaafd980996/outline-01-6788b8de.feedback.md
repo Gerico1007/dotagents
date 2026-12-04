@@ -1,0 +1,4 @@
+- Narrate in French.
+- Item 8: call them "the four ways to join the two routes", not "bridge solutions".
+- Item 8: say plainly that R5, O1, O2 and O3 were read in the code and not tried; only the A4-2 incident and the asgo and ashe launches were observed.
+- Item 6: name what the Assembly uses from mct (mct new, the @miadi-team declaration, --launch, --remote, --env, MIADI_TEAMS_FILE) and what it adds (the A1 to A5 table with one agent per team, the personas, asco for Codex, ashe for Hermes, the registry and the email to Sugi).
