@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recorded</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1b18;--muted:#5b5650;--line:#d9d4cc;--accent:#7a4a00;--code:#f1ede6}
+@media (prefers-color-scheme:dark){:root{--bg:#141311;--fg:#ece8e1;--muted:#b3ada4;--line:#3a3631;--accent:#ffd700;--code:#1f1d1a;--err:#ff7b72}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:44rem;margin:0 auto;padding:2rem 1rem}
+h1{font-size:1.35rem;margin:0 0 .5rem}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1rem;margin:1rem 0}
+dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+pre{background:var(--code);padding:.8rem;border-radius:.4rem;overflow:auto;white-space:pre-wrap;font-size:.85rem}
+label{display:block;margin:1rem 0 .3rem;font-weight:600}
+input[type=password],textarea{width:100%;box-sizing:border-box;padding:.6rem;border:1px solid var(--line);border-radius:.4rem;background:transparent;color:var(--fg);font:inherit}
+.row{display:flex;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap}
+button{padding:.6rem 1.1rem;border-radius:.4rem;border:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;cursor:pointer}
+button.primary{border-color:var(--accent);outline:1px solid var(--accent)}
+.err{color:#b00020}
+.muted{color:var(--muted)}
+.standard{border:1px solid var(--line);border-radius:.4rem;padding:.8rem 1rem;margin:1rem 0}
+.standard h2{font-size:1rem;margin:0 0 .5rem}
+.standard p{margin:.4rem 0}
+.standard .muted{font-size:.9rem}
+.aspects{list-style:none;margin:.8rem 0;padding:0;display:grid;gap:1rem}
+.aspects li{display:grid;grid-template-columns:1rem 1fr;gap:.5rem;overflow-wrap:anywhere}
+.aspects p{margin:.1rem 0}
+.aspects .ask{font-weight:600}
+.aspects .settler{color:var(--muted);font-size:.9rem;flex:1}
+.aspects .yours .settler{color:var(--fg);font-weight:600}
+.aspects .yours .glyph{color:var(--accent)}
+.aspects .yours .iconbtn{border-color:var(--accent);color:var(--accent)}
+.openL{display:none}
+details[open]>summary .openL{display:inline}
+details[open]>summary .closedL{display:none}
+.aspects details{margin-top:.1rem}
+.aspects details[open]{border-left:2px solid var(--accent);padding-left:.6rem;margin-top:.2rem}
+.aspects summary{cursor:pointer;color:var(--muted);font-size:.9rem;padding:.45rem 0}
+summary:focus-visible,.iconbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.who{display:flex;gap:.5rem;align-items:center}
+.iconbtn{width:34px;height:34px;flex:none;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:.4rem;color:var(--fg)}
+.state{display:grid;grid-template-columns:1rem 1fr;gap:.5rem;color:var(--muted);font-size:.9rem}
+.steer-delivery .now{display:grid;grid-template-columns:1rem 1fr;gap:.5rem;align-items:start;margin:.4rem 0}
+.steer-delivery .glyph{color:var(--muted);margin-top:.25rem}
+.steer-delivery.stopped .now .glyph,.steer-delivery li.stopped .glyph{color:var(--err,#b00020)}
+.steer-delivery ol,.steer-delivery .actions{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.5rem}
+.steer-delivery ol>li{display:grid;grid-template-columns:1rem 1fr;gap:.5rem;overflow-wrap:anywhere}
+.steer-delivery li.ahead{color:var(--muted)}
+.steer-delivery .facts{display:block;color:var(--muted);font-size:.85rem;font-family:ui-monospace,monospace}
+.steer-delivery .facts>*{white-space:nowrap}
+.steer-delivery .facts>*+*::before{content:" · "}
+.steer-delivery .said{display:block;margin:.2rem 0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.steer-delivery .did{display:block;margin:.2rem 0;padding:.3rem .5rem;background:var(--code);border-radius:.3rem;font-size:.85rem;overflow-wrap:anywhere;font-family:ui-monospace,monospace}
+.steer-delivery h3{font-size:.95rem;margin:1rem 0 0}
+.steer-delivery .outbound{display:flex;align-items:center;gap:.6rem;width:100%;min-height:40px;margin-top:.8rem;padding:3px 10px;border:1px solid var(--line);border-radius:.4rem;background:transparent;color:var(--fg);font:inherit;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.steer-delivery .outbound svg{flex:0 0 auto}
+.steer-delivery .outbound .kind{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted)}
+.steer-delivery .outbound .identity{flex:1;text-align:left;color:var(--accent);font-family:ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis}
+.steer-delivery .again{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.8rem}
+.steer-delivery .asked{margin:.4rem 0 .8rem;padding:.4rem .7rem;border-left:2px solid var(--line);overflow-wrap:anywhere}
+details>summary{min-height:34px;padding:.3rem 0;box-sizing:border-box;cursor:pointer}
+.steer-delivery .again button.iconbtn{padding:0}
+.steer-delivery .outbound:hover,.steer-delivery .iconbtn:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.steer-delivery .outbound:active,.steer-delivery .iconbtn:active{transform:scale(.94)}
+.steer-delivery .outbound:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.steer-delivery .outbound:active,.steer-delivery .iconbtn:active{transform:none}}
+.state.stopped{color:var(--fg);font-size:1rem}
+.state.stopped .glyph{color:var(--err,#b00020)}
+fieldset{border:1px solid var(--line);border-radius:.4rem;margin:1rem 0;padding:.5rem .8rem;min-width:0}
+fieldset legend{float:left;width:100%;padding:0;margin-bottom:.3rem;font-size:.95rem}
+fieldset label{clear:both;display:flex;align-items:flex-start;gap:.5rem;min-height:34px;margin:.45rem 0;font-weight:400}
+input[type=radio]{accent-color:var(--accent);flex:0 0 auto;margin:.3rem 0 0}
+select{width:100%;min-width:0;max-width:100%;min-height:34px;box-sizing:border-box;padding:.4rem .5rem;border:1px solid var(--line);border-radius:.4rem;background:var(--bg);color:var(--fg);font:inherit}
+select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.model-fields{margin-top:.6rem}
+.model-fields .pair{display:grid;grid-template-columns:7.5rem minmax(0,22rem);gap:.5rem;align-items:center;margin:.45rem 0}
+.model-fields .pair label{clear:both;margin:0;min-height:0;font-weight:400}
+.model-fields .pair>*{min-width:0}
+.gv{display:grid;grid-template-columns:1rem minmax(0,1fr);gap:.4rem;align-items:start}
+.gv .glyph{margin-top:.3rem}
+.gv.stopped .glyph{color:var(--err,#b00020)}
+.hint{margin:.1rem 0 .4rem;font-size:.9rem}
+@media (max-width:480px){.model-fields .pair{grid-template-columns:minmax(0,1fr);gap:.2rem}}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.glyph{margin-top:.25rem;color:var(--muted)}
+.wordsLabel{margin-bottom:.1rem}
+blockquote{margin:.2rem 0 .6rem;padding-left:.8rem;border-left:2px solid var(--line);overflow-wrap:anywhere}
+@media (prefers-color-scheme:dark){.err{color:#ff8a80}}
+
+.caps{border:1px solid var(--line);border-radius:.4rem;padding:.8rem 1rem;margin:1rem 0}
+.caps h2{font-size:1rem;margin:0 0 .5rem}
+.caps h3{font-size:.95rem;font-weight:700;margin:1rem 0 .3rem}
+.caps ul{list-style:none;margin:.4rem 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+.caps li{min-width:0}
+.caps .row{display:flex;flex-wrap:nowrap;align-items:center;gap:.6rem;margin:0;min-height:40px;padding:3px 10px;border:1px solid var(--line);border-radius:.4rem;color:var(--fg);text-decoration:none;box-sizing:border-box}
+.caps .row svg{flex:0 0 auto}
+.caps .row .body{display:flex;flex-direction:column;flex:1;min-width:0}
+.caps .row .identity{color:var(--accent);font-family:ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.caps .row.plain .identity{color:var(--muted)}
+.caps .row .how{display:flex;flex-wrap:wrap;column-gap:.5rem;color:var(--muted);font:.85rem ui-monospace,monospace;overflow-wrap:anywhere}
+.caps .row .how>*+*::before{content:"·";margin-right:.5rem;color:var(--muted);font-weight:400}
+.caps .row .how strong{color:var(--fg)}
+.caps a.row>svg:last-child{color:var(--accent)}
+.caps a.row:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.caps a.row:active{transform:scale(.94)}
+.caps a.row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.caps a.row:active{transform:none}}
+.caps li.commit{display:grid;grid-template-columns:1rem 1fr;gap:.5rem;overflow-wrap:anywhere}
+.caps li.commit.unread .glyph,.caps li.commit.unread .facts,.caps p.warn .glyph{color:var(--err,#b00020)}
+.caps li.commit .facts{display:block;color:var(--muted);font-size:.85rem}
+.caps p.warn{display:grid;grid-template-columns:1rem 1fr;gap:.5rem;margin:.4rem 0}
+.caps .none{color:var(--muted);margin:.2rem 0}
+.state strong{color:var(--fg)}
+</style></head><body><main><h1>Run again</h1><dl>
+<dt>Request</dt><dd>run_request</dd>
+<dt>Record</dt><dd>run_request:481f0f86-551c-4c35-97fc-23ec383f33ce</dd>
+<dt>By</dt><dd>gmusic (Jerry&#39;s label) through ChatGPT</dd>
+<dt>When</dt><dd>2026-12-04T16:30:31.664Z</dd>
+<dt>Circle</dt><dd>engineering</dd>
+<dt>Intention</dt><dd>Document Jerry&#39;s first Chimera mission on Eury and gather evidence for improving MCT.</dd>
+<dt>References</dt><dd>https://github.com/Gerico1007/assembly-teams<br>https://github.com/jgwill/Miadi/tree/main/packages/chronicle-tui</dd>
+<dt>State</dt><dd>approved</dd>
+<dt>Version</dt><dd>2, the one a decision here decides. Earlier versions stay in the ledger.</dd>
+</dl>
+<pre>{
+  &quot;task&quot;: &quot;On Eury, document Jerry’s first Chimera mission from session A4-2. Use Gerico1007/assembly-teams as the source for ASGO, especially shell/asgo.sh and teams/teams.json. The README documents `asgo A4 2` as the team-launch equivalent for a seat named A4-2. Verify whether the Chimera-created session actually uses the A4 persona and working directory and whether it produces the normal session registry entry. Observe the A1/JamAI brief for Deux portes, une clé (deux-portes-une-cle-261203) if visible. Record a timestamped timeline, session IDs, brief intake, delivery, errors and missing evidence. Inspect jgwill/Miadi packages/chronicle-tui for upstream MCT behavior and identify whether each reproducible issue belongs to Chimera, assembly-teams, or MCT. Write findings to /tmp/asgo-a4-2-chimera-first-run.md and include the substance in the mission result. Observe existing work and avoid duplicate launches or repository changes during this diagnostic.&quot;,
+  &quot;session&quot;: &quot;A4-2&quot;,
+  &quot;resolved_provider&quot;: &quot;claude&quot;,
+  &quot;model_routing&quot;: &quot;jev_within_claude&quot;,
+  &quot;task_type&quot;: &quot;review&quot;,
+  &quot;delivery&quot;: &quot;/tmp/asgo-a4-2-chimera-first-run.md&quot;,
+  &quot;person_words&quot;: &quot;The goal is to make some documentation of what&#39;s happening, and you&#39;re gonna have access to create a session A4-2.&quot;
+}</pre><pre>{
+  &quot;decided_by&quot;: {
+    &quot;person_id&quot;: &quot;node:human:1793570069310:y730vf&quot;,
+    &quot;name&quot;: &quot;gmusic (Jerry&#39;s label)&quot;
+  },
+  &quot;decided_at&quot;: &quot;2026-12-04T16:41:27.084Z&quot;,
+  &quot;decision&quot;: &quot;approve&quot;,
+  &quot;rerun_by&quot;: {
+    &quot;person_id&quot;: &quot;node:human:1793570069310:y730vf&quot;,
+    &quot;name&quot;: &quot;gmusic (Jerry&#39;s label)&quot;
+  },
+  &quot;rerun_at&quot;: &quot;2026-12-04T17:07:48.330Z&quot;,
+  &quot;via&quot;: &quot;nyro:chimera-queue-incident-261204&quot;,
+  &quot;replaces&quot;: {
+    &quot;outcome&quot;: &quot;failed&quot;
+  },
+  &quot;outcome&quot;: &quot;queued&quot;,
+  &quot;to&quot;: &quot;new:A4-2&quot;,
+  &quot;file&quot;: &quot;connector-run_request-481f0f86-551c-4c35-97fc-23ec383f33ce.md&quot;,
+  &quot;provider_authorization&quot;: {
+    &quot;state&quot;: &quot;not_required&quot;,
+    &quot;authorized&quot;: true,
+    &quot;provider&quot;: &quot;claude&quot;,
+    &quot;requested&quot;: null,
+    &quot;requester&quot;: {
+      &quot;person_id&quot;: &quot;node:human:1793570069310:y730vf&quot;,
+      &quot;name&quot;: &quot;gmusic (Jerry&#39;s label)&quot;,
+      &quot;client&quot;: &quot;ChatGPT&quot;
+    },
+    &quot;policy&quot;: {
+      &quot;codex&quot;: &quot;per_mission_choice&quot;,
+      &quot;source&quot;: &quot;default&quot;
+    }
+  },
+  &quot;model_routing&quot;: {
+    &quot;contract&quot;: &quot;miadi.claude_model_routing&quot;,
+    &quot;version&quot;: 1,
+    &quot;decided_for&quot;: {
+      &quot;record&quot;: &quot;run_request:481f0f86-551c-4c35-97fc-23ec383f33ce&quot;,
+      &quot;version&quot;: 2
+    },
+    &quot;provider&quot;: &quot;claude&quot;,
+    &quot;authorizes&quot;: false,
+    &quot;model&quot;: &quot;claude-opus-5-5&quot;,
+    &quot;source&quot;: &quot;configured_fallback&quot;,
+    &quot;fallback_reasons&quot;: [
+      &quot;router_unconfigured&quot;
+    ],
+    &quot;task&quot;: {
+      &quot;type&quot;: &quot;review&quot;,
+      &quot;criticality&quot;: &quot;normal&quot;
+    },
+    &quot;labels&quot;: {
+      &quot;task_type&quot;: &quot;requester&quot;,
+      &quot;criticality&quot;: &quot;default&quot;
+    },
+    &quot;effort&quot;: {
+      &quot;routed&quot;: false,
+      &quot;note&quot;: &quot;No reasoning effort is passed with the model: the seat starts at the effortLevel of Claude Code&#39;s settings on the host that opens it (managed settings first, then the user&#39;s).&quot;
+    },
+    &quot;eligible&quot;: [
+      &quot;claude-opus-5-5&quot;,
+      &quot;sonnet&quot;,
+      &quot;haiku&quot;,
+      &quot;fable&quot;
+    ],
+    &quot;decider&quot;: {
+      &quot;source&quot;: &quot;static_fallback&quot;,
+      &quot;router&quot;: &quot;router_unconfigured&quot;,
+      &quot;calibration&quot;: &quot;not_applicable&quot;,
+      &quot;confidence&quot;: null,
+      &quot;review_tier&quot;: &quot;standard&quot;,
+      &quot;input_hash&quot;: &quot;481bccf217d068930104eb33fcded6ceee0cde6b63a087fd17bdfc663bce8160&quot;,
+      &quot;explanation&quot;: &quot;claude:claude-opus-5-5 by static policy. No task-aware choice was made; its model is the provider&#39;s configured default.&quot;
+    }
+  },
+  &quot;note&quot;: &quot;The factory intake delivers queued briefs every 5 minutes.&quot;
+}</pre></main></body></html>

@@ -1,0 +1,10 @@
+2026-12-04T12:07:05-05:00
+## stat /srv/miadi /srv/miadi/factory
+/srv/miadi mia:bears 775
+/srv/miadi/factory mia:mia 700
+## /srv/assembly
+/srv/assembly gmusic:bears 2775
+## runner units
+aucune unité miadi-factory-runner
+## connector env
+Environment=MIADI_CONNECTOR_PORT=3338 MIADI_CONNECTOR_STATE_DIR=/home/gmusic/connector-assembly/state MIADI_CONNECTOR_MIADI_URL=http://127.0.0.1:3335 MIADI_CONNECTOR_PUBLIC_URL=https://mcp.gmusicassembly.com

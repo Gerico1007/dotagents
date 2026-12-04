@@ -1,0 +1,35 @@
+2026-12-04T12:09:10-05:00
+## /srv/assembly/factory
+/srv/assembly/factory:
+drwxrws--- 4 gmusic bears 4096 Dec  4 12:08 .
+drwxrwsr-x 5 gmusic bears 4096 Dec  4 12:07 ..
+drwxrwsr-x 2 gmusic bears 4096 Dec  4 12:07 briefs
+-rw-rw-r-- 1 gmusic bears  852 Dec  4 12:08 delivered.jsonl
+drwxrwsr-x 3 gmusic bears 4096 Dec  4 12:08 queue
+
+/srv/assembly/factory/briefs:
+drwxrwsr-x 2 gmusic bears 4096 Dec  4 12:07 .
+drwxrws--- 4 gmusic bears 4096 Dec  4 12:08 ..
+-rw-rw-r-- 1 gmusic bears 3226 Dec  4 12:07 brief-261204-752cd0c40271b444.md
+
+/srv/assembly/factory/queue:
+drwxrwsr-x 3 gmusic bears 4096 Dec  4 12:08 .
+drwxrws--- 4 gmusic bears 4096 Dec  4 12:08 ..
+drwxrwsr-x 2 gmusic bears 4096 Dec  4 12:08 delivered
+-rw-rw-r-- 1 gmusic bears    3 Dec  4 12:08 status.json
+
+/srv/assembly/factory/queue/delivered:
+drwxrwsr-x 2 gmusic bears 4096 Dec  4 12:08 .
+drwxrwsr-x 3 gmusic bears 4096 Dec  4 12:08 ..
+-rw-r----- 1 gmusic bears 3282 Dec  4 12:07 connector-run_request-481f0f86-551c-4c35-97fc-23ec383f33ce.md
+## stat /srv/miadi/factory (inchangé)
+/srv/miadi/factory mia:mia 700 mtime=2026-11-29 12:39:53.949259408 -0500
+## timer
+Fri 2026-12-04 12:12:56 EST 3min 46s Fri 2026-12-04 12:07:38 EST 1min 31s ago miadi-factory-runner.timer                    miadi-factory-runner.service
+## connector env
+Environment=MIADI_CONNECTOR_PORT=3338 MIADI_CONNECTOR_STATE_DIR=/home/gmusic/connector-assembly/state MIADI_CONNECTOR_MIADI_URL=http://127.0.0.1:3335 MIADI_CONNECTOR_PUBLIC_URL=https://mcp.gmusicassembly.com MIADI_FACTORY_DIR=/srv/assembly/factory
+## tmux A4-2
+A4-2 %106 cwd=/srv/assembly/factory cmd=claude
+claude --model claude-opus-5-5 --remote-control A4-2
+## binding team
+{'id': 'unassigned', 'source': 'no rule matched'} /srv/assembly/factory

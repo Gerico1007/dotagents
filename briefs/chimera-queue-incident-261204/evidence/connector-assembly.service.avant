@@ -1,0 +1,17 @@
+[Unit]
+Description=Chimera of the Assembly - our Miadi connector copy (@miadi/connector, local 127.0.0.1:3338)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/gmusic/connector-assembly
+ExecStart=/usr/local/bin/node /home/gmusic/connector-assembly/packages/connector/dist/bin.js
+Environment=MIADI_CONNECTOR_PORT=3338
+Environment=MIADI_CONNECTOR_STATE_DIR=/home/gmusic/connector-assembly/state
+Environment=MIADI_CONNECTOR_MIADI_URL=http://127.0.0.1:3335
+Environment=MIADI_CONNECTOR_PUBLIC_URL=https://mcp.gmusicassembly.com
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Miadi factory runner (Assembly): deliver /srv/assembly/factory/queue to agent sessions
+Documentation=https://github.com/jgwill/Miadi/tree/main/packages/factory-runner
+
+[Service]
+Type=oneshot
+# Same folder as connector-assembly.service (MIADI_FACTORY_DIR). Added 2026-12-04,
+# incident chimera-queue-incident-261204: no runner was installed on eury before.
+Environment=MIADI_FACTORY_DIR=/srv/assembly/factory
+EnvironmentFile=-/srv/assembly/factory/runner.env
+ExecStart=/usr/local/bin/node /home/gmusic/.npm-global/bin/miadi-factory-runner deliver

@@ -1,0 +1,13 @@
+--- /home/gmusic/.agents/briefs/chimera-queue-incident-261204/evidence/connector-assembly.service.avant	2026-12-04 12:07:05.455124137 -0500
++++ /home/gmusic/.agents/briefs/chimera-queue-incident-261204/evidence/connector-assembly.service.apres	2026-12-04 12:09:10.202339013 -0500
+@@ -10,6 +10,10 @@
+ Environment=MIADI_CONNECTOR_STATE_DIR=/home/gmusic/connector-assembly/state
+ Environment=MIADI_CONNECTOR_MIADI_URL=http://127.0.0.1:3335
+ Environment=MIADI_CONNECTOR_PUBLIC_URL=https://mcp.gmusicassembly.com
++# 2026-12-04 (incident chimera-queue-incident-261204): the default /srv/miadi/factory is mia's
++# factory folder (mia:mia 0700), so gmusic could not create queue/. The Assembly's own factory
++# folder, read by the gmusic miadi-factory-runner timer, which must name the same folder.
++Environment=MIADI_FACTORY_DIR=/srv/assembly/factory
+ Restart=on-failure
+ RestartSec=5
+ 
