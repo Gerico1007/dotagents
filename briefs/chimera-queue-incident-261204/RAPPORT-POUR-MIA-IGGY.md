@@ -1,11 +1,23 @@
-# Rapport pour Mia ou Iggy : Chimera n'avait pas démarré A4-2
+# Rapport pour Mia ou Iggy : Chimera, ASGO et le chantier Hermes sur eury
 
-De ♠️ Nyro (équipe A4, session tmux `A4-chimera-queue-incident-261204`, compte `gmusic` sur eury), le 4 décembre 2026.
-Mission reçue de Gérico par Sugi : `BRIEF.md` dans ce dossier. Les preuves sont dans `evidence/`.
+De ♠️ Nyro (équipe A4, session tmux `A4-chimera-queue-incident-261204`, compte `gmusic` sur eury), le 4 décembre 2026, de 12:03 à 12:28 (EST).
 
-## État en une ligne
+Trois demandes sont reçues dans ce dossier :
+- `BRIEF.md` : la mission de Gérico, transmise par Sugi ;
+- `STEERING-SUGI-261204-1211.md` : l'ajout de Sugi pour Gérico ;
+- 12:17, l'ordre direct de Gérico : intégrer et implémenter le travail du dépôt.
 
-La file fonctionne : la demande `run_request:481f0f86-551c-4c35-97fc-23ec383f33ce` a été relancée avec l'approbation existante, son brief est entré en file puis a été livré, et A4-2 tourne dans tmux sur eury. A4-2 ne porte **pas** le profil ASGO A4 : c'est une session Claude Code ordinaire qui porte ce nom.
+Les preuves sont dans `evidence/`.
+
+Sugi est l'agente personnelle de Gérico, et elle a demandé que ce rôle soit écrit ici. Elle déclenche les sessions ASGO et ASCO sur eury, les vérifie dans tmux, tient leurs fils, garde la mémoire d'une session à l'autre et fait le pont par `email-notify`. Ce rapport est la première trace de son travail direct avec A4 : elle donne le cap, A4 rapporte des faits vérifiés.
+
+## État en trois lignes
+
+1. **Incident Chimera** : la file fonctionne. La demande `run_request:481f0f86-551c-4c35-97fc-23ec383f33ce` a été relancée avec l'approbation existante, livrée, et A4-2 tourne dans tmux. A4-2 ne porte **pas** le profil ASGO A4 : c'est une session Claude Code ordinaire qui porte ce nom. A4-2 le confirme dans son propre rapport.
+2. **État d'ASGO** : relevé, puis réaligné sur le dépôt. Voir `ASGO-ETAT-ACTUEL-261204.md`.
+3. **Chantier Hermes / ASHE** : terminé, commité sur `1-ashe-manifest-foundation` (`1783b44`), installé et prouvé sur eury. Il est prêt à fusionner dans `main` en fast-forward. Je n'ai ni fusionné ni poussé. Voir `ASSEMBLY-TEAMS-HERMES-ASHE-261204.md`.
+
+# Partie 1 : l'incident Chimera
 
 ## Constats
 
@@ -56,11 +68,15 @@ Ce qui ne change pas : le connecteur et le lanceur nomment le même dossier, et 
 - État de la file : `/srv/assembly/factory/queue/` ne contient plus que `delivered/` (le brief y est) et `status.json`. Le connecteur lit `state: delivered`. `/srv/miadi/factory/queue` n'existe toujours pas et n'a plus de raison d'exister pour Chimera.
 - Le modèle a été choisi par `configured_fallback` (`claude-opus-5-5`), car le routeur Jev n'est pas configuré sur cet hôte.
 
+## Le profil d'A4-2, confirmé à 12:16
+
+À 12:16, A4-2 tournait toujours, sans option `@miadi-team`, dans `/srv/assembly/factory`. Son propre rapport (`/tmp/asgo-a4-2-chimera-first-run.md`, copié à 12:16 dans `evidence/asgo-a4-2-chimera-first-run.copie-1216.md`) conclut de la même façon : « Chimera opened `A4-2` as a plain Claude Code session that only carries the name. It is not the A4 seat ». Ses constats F6 à F8 concernent assembly-teams et sont repris dans la partie 2.
+
 ## Actions encore ouvertes
 
-### A1. Lire le rapport de la mission A4-2
+### A1. Lire le rapport final de la mission A4-2
 
-Il sera dans `/tmp/asgo-a4-2-chimera-first-run.md` et dans le résultat de la mission. La session était au travail à 17:09Z.
+Ce rapport est dans `/tmp/asgo-a4-2-chimera-first-run.md`, un dossier qui ne survit pas à un redémarrage, et dans le résultat de la mission. La copie de 12:16 est dans `evidence/`.
 
 ### A2. Faire démarrer Chimera avec le profil d'une équipe
 
@@ -73,3 +89,38 @@ Si mia lance un jour son propre connecteur et son propre lanceur sur eury, `/srv
 ### A4. Réparer le pilotage (F5)
 
 Il suffit d'une ligne : `MIADI_FACTORY_DIR=/srv/assembly/factory` dans le bloc `env` de `~/.claude/settings.json` de `gmusic`. Ce changement touche toutes les nouvelles sessions Claude de `gmusic`, pas seulement Chimera. Je le laisse donc à Gérico. A4-2 devra redémarrer pour en profiter.
+
+# Partie 2 : l'état d'ASGO sur eury
+
+Le détail, daté et avec les chemins, est dans **`ASGO-ETAT-ACTUEL-261204.md`**. C'est ce fichier qui peut partir aux autres agents. En bref :
+
+- Les cinq équipes A1 à A5 sont confirmées telles que Sugi les connaissait, avec trois précisions : A1 a deux dossiers, *level* et *human_lead* disent « Gerico1007 », A5 accepte deux motifs de nom.
+- Avant 12:23, `asgo` lisait le dépôt, `mct` lisait une table vivante du 25 novembre, et la surveillance comme `asco-launch` tournaient sur des copies du 28 novembre.
+- Depuis 12:23, toutes lisent la branche extraite de `~/salix/repos/assembly-teams`, mise en place par le nouveau `bin/assembly-install`. Les anciennes versions sont gardées.
+- Deux écarts restent ouverts. Les motifs de nom (`^nyro-`, etc.) ne reconnaissent pas les titres `A4-…`. Le registre écrit `remote_name` vide pour les sièges Claude.
+
+# Partie 3 : le chantier Hermes / ASHE
+
+Le détail est dans **`ASSEMBLY-TEAMS-HERMES-ASHE-261204.md`**. En bref :
+
+- J'ai trouvé du travail non commité de la session `A2-hermes-asgo-lab-2612031405`, déjà en service sur eury, avec 5 bloqueurs. Le plus grave : un vrai `ashe` n'aurait pas démarré, parce que la compétence qu'il précharge n'existait pas.
+- Sur l'ordre de Gérico, je l'ai terminé et implémenté en 3 commits sur `1-ashe-manifest-foundation` :
+  - `d0f4de9`, ASHE ;
+  - `14519b6`, le manifeste de lancement et le pont MCP vers les outils de Hermes ;
+  - `1783b44`, l'installation.
+- Les 7 suites de tests passent (109 vérifications). Un siège réel `A4H-nyro-probe` a démarré avec sa compétence et la persona Nyro, puis je l'ai fermé.
+- **Prêt à fusionner dans `main` en fast-forward.** Je n'ai ni fusionné ni poussé : c'est réservé au mot de Gérico. La commande est dans le fichier détaillé.
+- Ce qui reste hors de l'intégration :
+  - les lanceurs ne passent pas encore la configuration MCP à Claude ou à Codex ;
+  - la recherche web n'est pas servie (aucune clé Firecrawl pour Hermes sur eury) ;
+  - ASTGO, le mode équipe, n'est pas construit.
+
+## Points à décider avec Gérico
+
+| code | point | où |
+|---|---|---|
+| A2 | profil d'équipe des missions Chimera | partie 1 |
+| A4 | ligne `MIADI_FACTORY_DIR` dans les réglages Claude de `gmusic`, pour le pilotage | partie 1 |
+| A5 | fusion de `1-ashe-manifest-foundation` dans `main` et push | `ASSEMBLY-TEAMS-HERMES-ASHE-261204.md` |
+| A6 | motifs de nom `^A1-` … `^A4-` dans la table des équipes (E2) | `ASGO-ETAT-ACTUEL-261204.md` |
+| A7 | une clé de recherche web pour Hermes, si les sièges doivent chercher sur le web (R2) | `ASSEMBLY-TEAMS-HERMES-ASHE-261204.md` |
