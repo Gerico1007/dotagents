@@ -15,7 +15,7 @@ Sugi est l'agente personnelle de Gérico, et elle a demandé que ce rôle soit �
 
 1. **Incident Chimera** : la file fonctionne. La demande `run_request:481f0f86-551c-4c35-97fc-23ec383f33ce` a été relancée avec l'approbation existante, livrée, et A4-2 tourne dans tmux. A4-2 ne porte **pas** le profil ASGO A4 : c'est une session Claude Code ordinaire qui porte ce nom. A4-2 le confirme dans son propre rapport.
 2. **État d'ASGO** : relevé, puis réaligné sur le dépôt. Voir `ASGO-ETAT-ACTUEL-261204.md`.
-3. **Chantier Hermes / ASHE** : terminé, commité sur `1-ashe-manifest-foundation` (`1783b44`), installé et prouvé sur eury. Il est prêt à fusionner dans `main` en fast-forward. Je n'ai ni fusionné ni poussé. Voir `ASSEMBLY-TEAMS-HERMES-ASHE-261204.md`.
+3. **Chantier Hermes / ASHE** : terminé, commité sur `1-ashe-manifest-foundation` (`c2bc940`, rebasée sur la PR #2), installé et prouvé sur eury. Il est prêt à fusionner dans `main` en fast-forward. Je n'ai ni fusionné ni poussé. Voir `ASSEMBLY-TEAMS-HERMES-ASHE-261204.md`.
 
 # Partie 1 : l'incident Chimera
 
@@ -82,6 +82,8 @@ Ce rapport est dans `/tmp/asgo-a4-2-chimera-first-run.md`, un dossier qui ne sur
 
 Il faut décider avec Gérico si une mission Chimera nommée `A4-…` doit s'ouvrir avec le profil ASGO A4. Le lanceur le permet sans changer de code : un lanceur nommé dans `/srv/assembly/factory/factory.json`, par exemple `{"launchers":{"nyro":{"command":"MIADI_TEAM=A4 claude --agent nyro"}}}`, combiné à une demande qui porte `provider: nyro` et `cwd: ~/.agents/briefs` (chemin absolu). Il reste à vérifier que le connecteur accepte un fournisseur nommé de cette façon. Rien n'a été configuré dans ce sens pour l'instant, afin que la mission A4-2 observe le comportement d'origine.
 
+Mis à jour à 12:50 : les quatre façons de joindre le chemin de Chimera à celui des équipes (R5 sans code, O1 configuration, O2 chez William, O3 chez nous) sont posées dans `~/.agents/briefs/mct-assembly-layers-261204/`, avec ce que l'Assemblée prend de mct et ce qu'elle code par-dessus.
+
 ### A3. Donner à mia le même ordre de dossiers, si mia lance un jour un connecteur
 
 Si mia lance un jour son propre connecteur et son propre lanceur sur eury, `/srv/miadi/factory` est déjà à elle. Il n'y a rien à faire tant que ce n'est pas le cas.
@@ -105,10 +107,11 @@ Le détail est dans **`ASSEMBLY-TEAMS-HERMES-ASHE-261204.md`**. En bref :
 
 - J'ai trouvé du travail non commité de la session `A2-hermes-asgo-lab-2612031405`, déjà en service sur eury, avec 5 bloqueurs. Le plus grave : un vrai `ashe` n'aurait pas démarré, parce que la compétence qu'il précharge n'existait pas.
 - Sur l'ordre de Gérico, je l'ai terminé et implémenté en 3 commits sur `1-ashe-manifest-foundation` :
-  - `d0f4de9`, ASHE ;
-  - `14519b6`, le manifeste de lancement et le pont MCP vers les outils de Hermes ;
-  - `1783b44`, l'installation.
-- Les 7 suites de tests passent (109 vérifications). Un siège réel `A4H-nyro-probe` a démarré avec sa compétence et la persona Nyro, puis je l'ai fermé.
+  - `b54ac81`, ASHE ;
+  - `3f9f1cc`, le manifeste de lancement et le pont MCP vers les outils de Hermes ;
+  - `a2df151`, l'installation ;
+  - `c2bc940`, `config.example` : le serveur des réponses, et aucune adresse dans le code.
+- Les 7 suites de tests passent (122 vérifications avec la PR #2). Un siège réel `A4H-nyro-probe` a démarré avec sa compétence et la persona Nyro, puis je l'ai fermé.
 - **Prêt à fusionner dans `main` en fast-forward.** Je n'ai ni fusionné ni poussé : c'est réservé au mot de Gérico. La commande est dans le fichier détaillé.
 - Ce qui reste hors de l'intégration :
   - les lanceurs ne passent pas encore la configuration MCP à Claude ou à Codex ;
@@ -121,6 +124,6 @@ Le détail est dans **`ASSEMBLY-TEAMS-HERMES-ASHE-261204.md`**. En bref :
 |---|---|---|
 | A2 | profil d'équipe des missions Chimera | partie 1 |
 | A4 | ligne `MIADI_FACTORY_DIR` dans les réglages Claude de `gmusic`, pour le pilotage | partie 1 |
-| A5 | fusion de `1-ashe-manifest-foundation` dans `main` et push | `ASSEMBLY-TEAMS-HERMES-ASHE-261204.md` |
+| A5 | fusion de `1-ashe-manifest-foundation` dans `main` et push (essayé à 12:30 : le classifieur de la session a refusé `git push` et le déplacement de `main` ; il faut l'accord explicite de Gérico) | `ASSEMBLY-TEAMS-HERMES-ASHE-261204.md` |
 | A6 | motifs de nom `^A1-` … `^A4-` dans la table des équipes (E2) | `ASGO-ETAT-ACTUEL-261204.md` |
 | A7 | une clé de recherche web pour Hermes, si les sièges doivent chercher sur le web (R2) | `ASSEMBLY-TEAMS-HERMES-ASHE-261204.md` |

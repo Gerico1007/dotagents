@@ -11,7 +11,7 @@ Chaque ligne indique l'état actuel et, quand il a changé, l'état d'avant. Tou
 
 | élément | chemin | état à 12:27 | avant 12:17 |
 |---|---|---|---|
-| dépôt | `~/salix/repos/assembly-teams` (`Gerico1007/assembly-teams`) | branche `1-ashe-manifest-foundation` à `1783b44`, 3 commits devant `main` (`a63385b` = `origin/main`), arbre propre, **non poussée** | même branche à `a63385b`, 3 fichiers modifiés et 2 non suivis |
+| dépôt | `~/salix/repos/assembly-teams` (`Gerico1007/assembly-teams`) | branche `1-ashe-manifest-foundation` à `c2bc940` (mis à jour 12:50), 4 commits devant `main` local `106a61e` (PR #2), lui-même 1 devant `origin/main` `a63385b`, arbre propre, **non poussée** | même branche à `a63385b`, 3 fichiers modifiés et 2 non suivis |
 | deuxième arbre de travail | `~/salix/repos/assembly-teams-email-notify-read-261203` | branche `email-notify-read-sugi-replies` à `106a61e`, 1 commit devant `origin/main`, poussée sur `origin`, sans conflit avec la branche ASHE (`git merge-tree`) | même état |
 | table des équipes du dépôt | `teams/teams.json` (commit `f141c70`, 2026-11-29) | 5 équipes, champ `agent`, dossiers écrits `~/…` | même état |
 | mots des équipes | `teams/README.md` | une section par équipe, en français | même état |

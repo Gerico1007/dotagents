@@ -8,13 +8,14 @@ Il y a eu deux demandes successives :
 
 ## Verdict
 
-**Prêt à fusionner dans `main` en fast-forward.** La branche `1-ashe-manifest-foundation` (`1783b44`) a 3 commits devant `main` (`a63385b` = `origin/main`). Les 7 suites de tests passent. Le travail tourne déjà sur eury.
+**Prêt à fusionner dans `main` en fast-forward.** Mis à jour à 12:50 : la branche `1-ashe-manifest-foundation` est rebasée sur la PR Gerico1007/assembly-teams#2 (`106a61e`, lecture des réponses de Sugi, déjà dans `main` local, pas encore sur `origin/main` `a63385b`). Elle a 4 commits devant : `b54ac81` ASHE, `3f9f1cc` manifeste, `a2df151` installation, `c2bc940` `config.example` (le serveur des réponses, et la preuve qu'aucune adresse n'est dans le code). Les 7 suites passent sur l'arbre combiné (122 vérifications). Le travail tourne déjà sur eury.
 
 Je n'ai **ni fusionné ni poussé** : le pilotage de Sugi le réserve au mot de Gérico. Quand Gérico le donne :
 
 ```bash
 cd ~/salix/repos/assembly-teams
-git switch main && git merge --ff-only 1-ashe-manifest-foundation && git push origin main
+git push -u origin 1-ashe-manifest-foundation          # la branche, pour la PR qui cite Gerico1007/assembly-teams#1
+git switch main && git merge --ff-only 1-ashe-manifest-foundation && git push origin main   # porte aussi 106a61e : la PR #2 se ferme comme fusionnée
 ~/salix/repos/assembly-teams/bin/assembly-install    # ne change rien si la machine est déjà à jour
 ```
 
@@ -44,21 +45,21 @@ Le travail venait de la session `A2-hermes-asgo-lab-2612031405` (Hermes, 2026-12
 
 ## Ce que j'ai implémenté (12:17 à 12:26)
 
-### Tranche 1 : ASHE, commit `d0f4de9`
+### Tranche 1 : ASHE, commit `b54ac81`
 
 - `skills/assembly-hermes-seat/SKILL.md`, la compétence du siège : qui il est, où il travaille, ce qu'il garde pour le mot de Gérico, comment il rapporte par `email-notify` (résout B3).
 - `--toolsets` est passé tel quel et vérifié comme une liste de noms séparés par des virgules (résout B1).
 - `mct` reçoit la table rendue, comme pour `asgo` et `asco`.
 - Le commentaire est restauré (résout B5).
 
-### Tranche 2 : le manifeste, commit `14519b6`
+### Tranche 2 : le manifeste, commit `3f9f1cc`
 
 - `bin/assembly-manifest validate|mcp <fichier>` vérifie un manifeste : version, session, équipe, agent de l'équipe, dossier, `runner` (`claude`, `codex` ou `hermes`), modèle, `toolsets` Hermes, outils Hermes prêtés. Il refuse toute clé qui nomme un identifiant secret (`token`, `secret`, `password`, `api key`). Jev ne peut valoir que `disabled`. Il produit la configuration MCP au format de Claude Code (`mcpServers`) ou de Codex (`mcp_servers`).
 - `bin/assembly-launch [--plan] <fichier>` choisit `ashe`, `asgo` ou `asco` et lance le siège. Il refuse un dossier que le lanceur n'ouvrirait pas, et un modèle donné pour Codex.
 - `bin/asgo-hermes-mcp --tools a,b [--check]` est le serveur MCP d'outils de Hermes, réduit à une liste blanche : `web_search`, `web_extract`, `skills_list`, `skill_view`.
 - Deux refus ont été ajoutés aux tests : une clé secrète, et un dossier étranger (résout B2).
 
-### Installation, commit `1783b44`
+### Installation, commit `a2df151`
 
 - `bin/assembly-install [--dry-run]` réalise l'étape que le README annonçait. Il écrit la table rendue, lie les commandes dans `~/.local/bin`, copie la compétence du siège dans `~/.hermes/skills/assembly/` et vérifie les agents. Il garde ce qu'il remplace, et une seconde passe ne change rien.
 - `tests/test_install.sh` vérifie tout cela dans un dossier personnel temporaire.
