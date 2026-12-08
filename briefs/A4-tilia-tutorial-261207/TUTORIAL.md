@@ -1,9 +1,10 @@
 # Rooting a Samsung Galaxy A20 (SM-A205W) with Magisk — a guide from one real run
 
-> **Status — 2026-12-07 21:41 EST:** the flash **succeeded** at 19:23 (step 19). The first start of
-> Android 11 looped (P22) until the owner reached the real recovery menu at 21:36 to do the factory
-> reset by hand. At **21:38:50 Android 11 started**: the computer saw the phone again on USB as a
-> running Android. The owner is now on the setup screens (step 21). Steps 21 to 25 are **not yet
+> **Status — 2026-12-07 22:12 EST:** Android 11 is installed and set up, USB debugging is back, and
+> the Magisk app is reinstalled (steps 20 to 22 done). At 22:09:54 our team restarted the phone into
+> its recovery partition from the computer (`adb reboot recovery`), to start Android **with Magisk**
+> for the first time (step 23). The owner is pressing Power once on the warning screen and then
+> nothing. Steps 23 to 25 (first start with root, Magisk's final setup, root check) are **not yet
 > done**. The personal device build (part G) has not started.
 
 This guide is written while the work happens. Every step marked **done** happened on our phone, with
@@ -72,8 +73,8 @@ same model.
 | B. Unlock the bootloader | 7–12 | **wipe 1** | done |
 | C. Patch the firmware with Magisk | 13–17 | no | done |
 | D. Flash the patched firmware | 18–19 | **wipe 2**, Android 9 → 11 | done |
-| E. Set up Android 11 | 20–22 | no | in progress |
-| F. Start with root and finish Magisk | 23–25 | no | not yet done |
+| E. Set up Android 11 | 20–22 | no | done |
+| F. Start with root and finish Magisk | 23–25 | no | in progress |
 | G. Build the personal device on top | later | no | not yet started |
 
 The one rule that shapes everything after part D: **a normal start has no root.** Anything you build
@@ -447,7 +448,7 @@ normal: the CSC file carries the partition table (`A20_CAN_SINGLE.pit`). The ski
 `meta-data/fota.zip` lines are normal: it is an update package that does not go on any partition.
 Right after the flash, the phone **disappears from the computer's USB** (P17).
 
-### Part E — Set up Android 11 (in progress)
+### Part E — Set up Android 11 (done)
 
 #### Step 20 — First start after the flash: warning screen, boot loop, factory reset by hand · done 21:38
 
@@ -527,36 +528,65 @@ Right after the flash, the phone **disappears from the computer's USB** (P17).
 the recovery screen, as `SAMSUNG_Android` in MTP mode. After two hours of silence, that was the first
 sign the loop was over. adb still sees nothing at this point: USB debugging is off again (P11).
 
-#### Step 21 — Android 11 setup · not yet done
+#### Step 21 — Android 11 setup · done by 22:09
 
-Expected: connect Wi-Fi; if a screen asks for a Google account that was on the phone before and has
-**no Skip button**, that is FRP (P4) — sign in with an account you know. The optional "add an
-account" screen has a Skip button. Skip the rest.
+**Do:** as in step 10: connect **Wi-Fi**; if a screen asks for a Google account that was on the
+phone before and has **no Skip button**, that is FRP (P4): sign in with an account you know. The
+optional "add an account" screen has a Skip button. Skip the rest (Samsung account, screen lock,
+apps, software update).
 
-#### Step 22 — Developer options and USB debugging again · not yet done
+**See:** the owner's account of this setup is not in yet. In particular we do not know yet whether
+the FRP screen appeared after this wipe.
 
-Same as steps 11 and 12: the wipe reset the computer's authorization (P11). Check that
-`adb devices -l` lists the phone again.
+#### Step 22 — Developer options and USB debugging again · done by 22:09
 
-### Part F — Start with root and finish Magisk (not yet done)
+**Do:** same as steps 11 and 12. The wipe reset the computer's authorization (P11).
 
-#### Step 23 — First start with the recovery button combination · not yet done
+**Check:** on the host:
 
-From Magisk's guide: starting **from power-off**, press the phone's **recovery key combination**;
-as soon as the phone vibrates and shows the splash screen, **release all buttons** — it then starts
-Android **with** Magisk. Holding Volume Up longer instead opens the real recovery menu.
+```bash
+adb devices -l
+adb shell getprop ro.build.version.release        # 11
+adb shell getprop ro.build.PDA                    # A205WVLSCCWD1
+adb shell getprop ro.build.version.security_patch # 2023-05-01
+adb shell getprop ro.boot.flash.locked            # 0
+adb shell getprop ro.boot.verifiedbootstate       # orange
+```
 
-On the SM-A205W the combination is the one that reached the recovery menu in step 20 (it worked on
-our phone at 21:36): from black, hold **Volume Up + Power**; at the logo with the vibration, **let go of
-every button** to start with Magisk (keeping Volume Up held is what opens the recovery menu instead).
-Starting with Magisk this way: not yet done on our run. Expect the PRESS POWER KEY TO CONTINUE
-screen on the way (P21).
+Ours answered exactly these values. Then reinstall the Magisk app, which the wipe removed:
+`adb install Magisk-v31.1.apk` (answered `Success`).
+
+### Part F — Start with root and finish Magisk (in progress)
+
+#### Step 23 — First start with Magisk · in progress
+
+Magisk lives in the recovery partition (P5). To start Android **with** Magisk you start the phone
+from its recovery partition and let Magisk take over. Two ways:
+
+**Way 1, from the computer (our team used this at 22:09:54):**
+
+```bash
+adb reboot recovery
+```
+
+Then on the phone: the **PRESS POWER KEY TO CONTINUE** screen: **Power once, short** (P21). On the
+Samsung logo: **press nothing**. With no button held, Magisk starts Android with root. If an
+**Android Recovery** menu appears instead, choose nothing and photograph it.
+*Result on our phone: not yet known.*
+
+**Way 2, with the buttons (when no computer is at hand):** from Magisk's guide: starting **from
+power-off**, press the phone's recovery key combination; as soon as the phone vibrates and shows the
+splash screen, **release all buttons**. On the SM-A205W the combination is the one that reached the
+recovery menu in step 20 (it worked on our phone at 21:36): hold **Volume Up + Power**; at the logo
+with the vibration, **let go of every button**. Keeping Volume Up held is what opens the recovery menu
+instead. *Starting with Magisk this way: not yet done on our run.*
 
 #### Step 24 — Magisk's final setup · not yet done
 
-From Magisk's guide: install the Magisk APK again (the wipe removed it), open it; it asks for
-additional setup; let it work and restart the phone by itself. That restart must again be done
-with the recovery combination to keep root (P5).
+From Magisk's guide: once the phone has started with Magisk, open the Magisk app (reinstalled at
+step 22). It asks for additional setup. Let it work and restart the phone by itself. If that restart
+lands in Android without root, start again through the recovery partition (step 23) to get root
+back (P5).
 
 #### Step 25 — Check that root works · not yet done
 
