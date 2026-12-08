@@ -1,0 +1,665 @@
+# Rooting a Samsung Galaxy A20 (SM-A205W) with Magisk — a guide from one real run
+
+> **Status — 2026-12-07 19:26 EST:** the flash of the patched firmware **succeeded** at 19:23 (step 19).
+> The phone restarted on its own and is wiping itself or waiting on a screen. Steps 20 to 25
+> (factory-reset agreement, Android 11 setup, USB debugging again, first start with root, Magisk's
+> final setup, root check) are **not yet done**. They wait for the owner's hands.
+> The Muse device build (part G) has not started.
+
+This guide is written while the work happens. Every step marked **done** happened on our phone, with
+what we saw. Every step marked **not yet done** is what comes next, written from Magisk's official
+guide, and will be corrected with what really happens.
+
+---
+
+## 1. What this is and who it is for
+
+This is the full process we followed to root a **Samsung Galaxy A20, model SM-A205W** (the Canadian
+model, region codes BMC / XAC, Exynos chip) with **Magisk**, the standard root tool for Android. The
+phone started on Android 9 and ends on Android 11, because installing Magisk on a Samsung phone
+starts from Samsung's latest full firmware.
+
+It is for a careful beginner who has:
+
+- the **same phone** (SM-A205W), or a **similar Samsung** phone: Exynos chip, bootloader that the
+  phone allows you to unlock. Many US-carrier Samsung phones (Snapdragon models) cannot be unlocked
+  at all. Step 9 tells you how to find out on your phone before anything is erased.
+- a computer running Linux (we used Linux; macOS and Windows work with the same tools, with
+  different install steps).
+- the patience to stop at each check and not move on until it passes.
+
+The goal on our side is to make a spare phone into a personal device we can customize fully. What
+you do with root afterwards is your own business.
+
+## 2. What you need before starting
+
+| what | why | how we got it |
+|---|---|---|
+| A host computer with **adb** | to talk to the phone over USB | Linux package `adb` (`/usr/bin/adb`) |
+| **samloader** (samloader-rs) | downloads Samsung firmware and flashes it — on Linux it replaces Odin | official release from `github.com/topjohnwu/samloader-rs`, version 2.2.0, file `samloader-v2.2.0-linux-x86_64.zip` |
+| The **Magisk APK**, from the official GitHub only | the app that patches the firmware and manages root | `github.com/topjohnwu/Magisk/releases`, version 31.1, file `Magisk-v31.1.apk` |
+| The **full firmware for your exact model and region** | Magisk patches its AP file, and you flash all of it | downloaded with samloader (step 5) |
+| About **16 GB free** on the host | firmware zip 4.4 GB + unpacked files 5.2 GB + patched file 3.3 GB + our backup 2.9 GB | — |
+| The **password of a Google account** signed in on the phone | after a wipe, Google may ask for a previous account (FRP, see P4) | the owner knew two of the three |
+| A **USB cable that stays plugged in** for hours | the phone is wiped and flashed over it | a direct port on the host, no hub |
+| **Wi-Fi** the phone can join | the setup after the unlock must reach the internet | — |
+| **Time** | our run so far: about 2 h 10 min from first look to a finished flash, including a 48-minute pause | — |
+
+Never take Magisk or firmware from a mirror site, a forum attachment or a file someone else patched.
+Magisk's own guide says to patch on the **same phone** you will flash, never another one, even of the
+same model.
+
+## 3. Warnings — read these before you touch anything
+
+1. **Knox trips permanently.** Unlocking and flashing Magisk sets Samsung's Knox warranty bit. Nothing
+   resets it. Samsung Pay, Secure Folder and some banking or work apps can stop working for good.
+2. **The phone is wiped twice.** Once when the bootloader unlocks, once when the patched firmware is
+   flashed (this second wipe is required by Magisk for the first install). Everything on the phone is
+   lost twice. Back up first (step 3).
+3. **Nothing here is reversible for Knox.** You can flash stock firmware back later and lock the
+   bootloader again, but Knox stays tripped.
+4. **Your warranty may be void.** The phone says so itself on the unlock screen.
+5. **On this model, root lives in the recovery partition** (see P5). A normal start gives a phone
+   **without** root. Root needs a button combination at every start from power-off.
+
+---
+
+## 4. The process at a glance
+
+| part | steps | wipes? | state on our run |
+|---|---|---|---|
+| A. Look and prepare | 1–6 | no | done |
+| B. Unlock the bootloader | 7–12 | **wipe 1** | done |
+| C. Patch the firmware with Magisk | 13–17 | no | done |
+| D. Flash the patched firmware | 18–19 | **wipe 2**, Android 9 → 11 | done |
+| E. Set up Android 11 | 20–22 | no | not yet done |
+| F. Start with root and finish Magisk | 23–25 | no | not yet done |
+| G. Build the personal device on top | later | no | not yet started |
+
+The one rule that shapes everything after part D: **a normal start has no root.** Anything you build
+on top must work without root and use root only as an extra.
+
+Times below are local times (EST) on 2026-12-07.
+
+---
+
+## 5. The steps
+
+Each step has three parts: **Do** (what you do), **See** (what you should see), **Check** (how you
+know it worked before you move on). Host commands are shown for Linux. Replace `SM-A205W` and `BMC`
+with your own model and region.
+
+### Part A — Look and prepare (nothing is changed on the phone)
+
+#### Step 1 — Identify the phone exactly · done 17:13
+
+**Do:** turn on **USB debugging** on the current system (step 12 shows where), plug the phone in,
+accept the prompt, then on the host:
+
+```bash
+adb devices -l
+adb shell getprop ro.product.model          # SM-A205W
+adb shell getprop ro.csc.sales_code         # BMC  (region code)
+adb shell getprop ro.boot.carrierid         # XAC
+adb shell getprop ro.build.version.release  # 9
+adb shell getprop ro.build.PDA              # A205WVLS2ASG1 (current firmware)
+adb shell getprop ro.boot.flash.locked      # 1 = bootloader locked
+adb shell getprop ro.oem_unlock_supported   # 1 = the phone says it can be unlocked
+adb shell getprop ro.boot.warranty_bit      # 0 = Knox not tripped yet
+```
+
+**See:** our phone answered `SM-A205W`, `BMC`, `XAC`, Android `9`, firmware `A205WVLS2ASG1`,
+`flash.locked=1`, `oem_unlock_supported=1`, `warranty_bit=0`.
+
+**Check:** the model and region you write down here decide which firmware you download. Do not guess
+them from the box or a website.
+
+#### Step 2 — List the Google accounts on the phone (FRP) · done 17:26
+
+**Do:** on the host, `adb shell dumpsys account | grep 'Account {'`, or look in the phone's Settings,
+in the Accounts section.
+
+**See:** our phone had three Google accounts and one GitHub account.
+
+**Check:** you know the password of **at least one** of these Google accounts, or you remove all of
+them from the phone before step 9. See P4.
+
+#### Step 3 — Back up, and checksum the backup · done 17:17–17:25
+
+**Do:** copy off the phone everything you want to keep. Ours: the Termux home and its installed
+packages (over SSH, as a `tar` stream compressed with `zstd`), the whole shared storage
+(`adb pull /storage/emulated/0/`), the list of installed apps (`adb shell pm list packages -3`) and
+the system properties (`adb shell getprop`). Then write checksums:
+
+```bash
+cd /path/to/backup && find . -type f ! -name SHA256SUMS -exec sha256sum {} + > SHA256SUMS
+sha256sum -c SHA256SUMS      # every line must say OK
+```
+
+**See:** 2.9 GB in total on our run (Termux 2.57 GB compressed, shared storage 97 files / 438 MB),
+102 files listed in `SHA256SUMS`.
+
+**Check:** the archive opens (`zstd -dc file.tar.zst | tar -tf - | wc -l`) and its file count is close
+to the count on the phone. Ours: 150,253 vs 150,254 in home and 134,629 vs 134,647 in usr — the
+difference was sockets and unreadable links (see P19). **Do not go to step 9 until this check
+passes.**
+
+#### Step 4 — Get the tools · done 17:16 and 17:24
+
+**Do:** install adb, download samloader and the Magisk APK from their official GitHub release pages
+(table in section 2). Put them in a **folder that will still exist next month** (see P15).
+
+```bash
+unzip samloader-v2.2.0-linux-x86_64.zip -d samloader && chmod +x samloader/samloader
+./samloader/samloader --version     # samloader 2.2.0
+sha256sum Magisk-v31.1.apk          # keep this hash with the file
+```
+
+**Check:** `samloader --version` answers, and the APK came from `github.com/topjohnwu/Magisk`.
+
+#### Step 5 — Download the firmware and verify it · done 17:24–17:27
+
+**Do:**
+
+```bash
+samloader check-update -m SM-A205W -r BMC
+# A205WVLSCCWD1/A205WOYVCCWD1/A205WVLSCCWD1/A205WVLSCCWD1   (Android 11, the latest)
+samloader download -m SM-A205W -r BMC -d ./firmware
+unzip ./firmware/SM-A205W_*.zip -d ./firmware/A205WVLSCCWD1
+samloader verify-md5 ./firmware/A205WVLSCCWD1/*.tar.md5 ; echo "exit=$?"
+```
+
+**See:** one zip of 4.4 GB that unpacks into five files:
+
+| file | size | what it is |
+|---|---|---|
+| `AP_…_meta_OS11.tar.md5` | 4.58 GB | the system — this is what Magisk patches |
+| `BL_…tar.md5` | 2.9 MB | bootloader |
+| `CP_…tar.md5` | 25 MB | modem |
+| `CSC_OMC_…tar.md5` | 276 MB | region settings **and the partition table — erases the phone** |
+| `HOME_CSC_OMC_…tar.md5` | 276 MB | same, **without** erasing — not used for a first install |
+
+**Check:** `verify-md5` exits 0. We also checked each file by hand: the last line of each `.tar.md5`
+holds its MD5, and all five matched.
+
+#### Step 6 — Read Magisk's "Ramdisk" line (optional, but tells you early) · done 17:16
+
+**Do:** `adb install Magisk-v31.1.apk`, open the Magisk app.
+
+**See:** in the Magisk card, **Ramdisk: No** (French: « Ramdisk : Non »).
+
+**Check:** **No** means this phone has no ramdisk in its boot image, so Magisk will live in the
+**recovery** partition. You will tick **Recovery Mode** at step 15, and you will need a button
+combination at every start to have root (P5). If your phone says **Yes**, you are on a different path
+than this guide (leave Recovery Mode unticked).
+
+### Part B — Unlock the bootloader (wipe 1)
+
+#### Step 7 — Turn on OEM unlocking · done ~17:24
+
+**Do:** turn on Developer options (step 11 shows how), then in **Settings → Developer options**, turn
+on **OEM unlocking**. On our French system the row was named
+« **Déverrouillage par le fabricant** », with the line « autoriser le déverrouillage du fichier
+d'amorce » underneath (see P2).
+
+**Check:** on the host, `adb shell getprop sys.oem_unlock_allowed` answers `1`.
+`ro.boot.flash.locked` still says `1`: the toggle only allows the unlock, it does not do it.
+
+#### Step 8 — Reach the Warning screen with the buttons · done 17:42
+
+**Do:**
+
+1. Power the phone off. If it is on the blue Downloading screen already, hold **Volume Down + Power**
+   for more than 7 seconds until the screen goes black.
+2. As soon as the screen is black, hold **Volume Up + Volume Down** together, **with the USB cable
+   plugged in to the computer**, until a screen with text appears.
+3. Press nothing on that screen.
+
+**See:** our phone showed, word for word:
+
+> Warning
+> A custom OS can cause critical problems in phone and installed applications.
+> If you want to download a custom OS, press the volume up key. Otherwise, press the volume down key
+> to cancel.
+> Volume up: Continue
+> Volume up long press: Device unlock mode
+> Volume down: Cancel (restart phone)
+
+**Check:** the line **"Volume up long press: Device unlock mode"** is there. That line is how you know
+the phone can be unlocked. If it is missing, stop here: your phone cannot be unlocked.
+Do not rely on `adb reboot download` for this check (P3).
+
+#### Step 9 — Unlock (this erases the phone) · done ~17:47–17:50
+
+**Do:**
+
+1. On the Warning screen, **hold Volume Up** until the screen changes. Nothing is erased yet.
+2. Read the new screen. Ours, word for word:
+
+   > Unlock bootloader?
+   > If you unlock the bootloader, you will be able to install custom operating system software on this
+   > phone. A custom OS is not subject to the same testing as the original OS, and can cause your phone
+   > and installed applications to stop working properly. To prevent unauthorized access to your
+   > personal data, unlocking the bootloader will also delete all personal data from your phone
+   > (a factory data reset).
+   > Volume up: Yes, Unlock bootloader (may void warranty).
+   > Volume down: No, Do not unlock bootloader and restart phone.
+
+3. Press **Volume Up once, short**. **This press erases the phone.**
+4. Press nothing else. Leave the cable plugged in.
+
+**See:** black screen, then the black Samsung logo screen. A notice that the bootloader is unlocked
+can show for a few seconds at every start from now on — that is normal. The first start after the
+wipe is slow: on our run, the welcome screen came about 3 minutes after the Samsung logo appeared.
+
+**Check:** the welcome screen appears (ours: "Let's go!", language English (Canada), a blue arrow
+button, Accessibility and Emergency call on the side). If the Samsung logo disappears and comes back
+again and again for more than 15 minutes, take a photo and stop.
+
+#### Step 10 — Temporary setup: Wi-Fi only · done 17:53–18:07
+
+**Do:** tap the arrow. **Connect to Wi-Fi** — this is the one step you must not skip (Magisk's guide
+requires internet during this setup). Skip everything else: no new Google account, no Samsung
+account, no screen lock or PIN, no optional apps. If setup offers a **software update, skip it**:
+the firmware you downloaded will be installed at step 19.
+
+**See:** on our run, setup finished with Wi-Fi only and no Google account. No previous-account screen
+blocked us after this wipe.
+
+**Check:** you reach the home screen. Do not install or arrange anything: the phone is erased again at
+step 19 (P6).
+
+#### Step 11 — Developer options, and the KnoxGuard check · done 18:07
+
+**Do:** **Settings → About phone → Software information → tap Build number 7 times**
+(French, not checked on screen: Paramètres → À propos du téléphone → Informations sur le logiciel →
+Numéro de version). Go back: **Developer options** now appears at the bottom of Settings. Open it
+and look at the **OEM unlocking** row near the top.
+
+**See (good):** the row is **there**, dimmed (grey), and the line **"Bootloader already unlocked"** is
+written under it. On our phone the switch sat **grey, in the off position** — that is fine (P13).
+
+**Check:** if the OEM unlocking row is **missing entirely**, stop. KnoxGuard may be holding the phone
+(P7).
+
+#### Step 12 — USB debugging, and the unlock check from the computer · done 18:55
+
+**Do:** in Developer options, turn on **USB debugging**. With the cable plugged in, the phone shows
+"Allow USB debugging?" for your computer: tick **Always allow from this computer**, tap **Allow**.
+
+**Check:** on the host:
+
+```bash
+adb devices -l                                # the phone is listed as "device"
+adb shell getprop ro.boot.flash.locked        # 0       (unlocked)
+adb shell getprop ro.boot.verifiedbootstate   # orange  (normal for an unlocked bootloader)
+```
+
+Ours: `flash.locked=0`, `verifiedbootstate=orange`.
+
+### Part C — Patch the firmware with Magisk (on the phone itself)
+
+#### Step 13 — Install Magisk again and give it storage access · done 18:55 and 19:06
+
+**Do:**
+
+```bash
+adb install Magisk-v31.1.apk
+adb shell pm grant com.topjohnwu.magisk android.permission.READ_EXTERNAL_STORAGE
+adb shell pm grant com.topjohnwu.magisk android.permission.WRITE_EXTERNAL_STORAGE
+adb shell am force-stop com.topjohnwu.magisk     # restart the app so the access applies
+```
+
+We did the two `pm grant` lines only **after** our first patch failed (P9). Do them now and you skip
+that failure.
+
+**Check:**
+`adb shell dumpsys package com.topjohnwu.magisk | grep -A3 'runtime permissions:'` shows both
+permissions with `granted=true`.
+
+#### Step 14 — Copy the AP file to the phone, and verify the copy · done 18:55–18:59
+
+**Do:**
+
+```bash
+adb push firmware/A205WVLSCCWD1/AP_*.tar.md5 /sdcard/Download/
+```
+
+Use `adb push`, not drag-and-drop over MTP: Magisk's guide warns MTP corrupts large files.
+
+**See:** 4,583,403,710 bytes in 180 seconds on our run (24 MB/s).
+
+**Check — before you open Magisk:**
+
+```bash
+stat -c %s firmware/A205WVLSCCWD1/AP_*.tar.md5
+adb shell stat -c %s /sdcard/Download/AP_*.tar.md5      # same number
+md5sum firmware/A205WVLSCCWD1/AP_*.tar.md5
+adb shell md5sum /sdcard/Download/AP_*.tar.md5          # same hash
+```
+
+Ours matched: `00e0d306eb37adfb63c54e85d13bf7c5` on both sides. See P8.
+
+#### Step 15 — Patch the AP file, with Recovery Mode ticked · done 19:06–19:10
+
+**Do**, in the Magisk app (labels from Magisk's official guide for version 31.1):
+
+1. **Install** (in the Magisk card).
+2. Tick **Recovery Mode**.
+3. Method: **Patch firmware / image**, then **Select from storage**, then pick
+   `AP_A205WVLSCCWD1_…tar.md5` in Download.
+4. **Let's go**. Do not touch the screen until it ends.
+
+**See:** about 4 minutes on our run. The log ends with:
+
+```
+Processing tar file
+Patching vbmeta.img
+Patching ramdisk
+Writing: recovery.img
+All done!
+```
+
+A new file appears in Download: `magisk_patched-31100_<random>.tar` (ours: 3,311,593,472 bytes).
+
+**Check:** `adb shell ls -l /sdcard/Download/` lists the `magisk_patched-…tar` file. If the log says
+"Installation failed" right after "Installing", read P9.
+
+#### Step 16 — Bring the patched file back to the computer, and verify it · done 19:12–19:14
+
+**Do:**
+
+```bash
+adb pull /sdcard/Download/magisk_patched-31100_XXXXX.tar firmware/A205WVLSCCWD1/
+md5sum firmware/A205WVLSCCWD1/magisk_patched-*.tar
+adb shell md5sum /sdcard/Download/magisk_patched-*.tar     # same hash
+tar -tvf firmware/A205WVLSCCWD1/magisk_patched-*.tar
+```
+
+**See:** 119 seconds on our run. The hashes matched. The file list holds `boot.img`, `recovery.img`,
+`vbmeta.img`, `system.img.lz4`, `vendor.img.lz4`, `dt.img.lz4`, `dtbo.img.lz4` and
+`meta-data/fota.zip`.
+
+**Check:** `recovery.img` and `vbmeta.img` are in the list. The patched file is **smaller** than the
+original AP (3.31 GB vs 4.58 GB): that is expected, Magisk leaves out the AP's `userdata.img.lz4`
+(1.32 GB) — see P18.
+
+#### Step 17 — Keep the original firmware files · done
+
+Do not delete the unpacked firmware folder. You need BL, CP and CSC at step 19, HOME_CSC for future
+Android updates, and the whole set to recover the phone if anything goes wrong.
+
+### Part D — Flash the patched firmware (wipe 2, Android 9 → 11)
+
+#### Step 18 — Put the phone in download mode · done 19:15
+
+**Do:** `adb reboot download`. This time the shortcut is fine: you already did the unlock check at
+step 8.
+
+**See:** the blue "Downloading… Do not turn off target" screen. On the computer, `lsusb` shows the
+phone as `04e8:685d … (Download mode)`.
+
+**Check:**
+
+```bash
+samloader detect
+#  Bootloader Version:  A205WVLS2ASG1
+#  Sales Code:          BMC
+#  Storage:             32 GB …
+```
+
+#### Step 19 — Flash: BL + patched AP + CP + CSC · done 19:21–19:23
+
+**Do** (from the firmware folder):
+
+```bash
+samloader flash --verbose \
+  -b BL_A205WVLSCCWD1_…tar.md5 \
+  -a magisk_patched-31100_XXXXX.tar \
+  -c CP_A205WVLSCCWD1_…tar.md5 \
+  -s CSC_OMC_OYV_A205WOYVCCWD1_…tar.md5      # CSC, NOT HOME_CSC
+echo "flash exit=$?"
+```
+
+No `--erase` option: the CSC file already does the wipe Magisk needs.
+
+**During the flash: do not unplug the cable, do not press any button** (P10).
+
+**See:** on the phone, the blue Downloading screen with a progress bar (expected; the owner had left,
+so this was not photographed on our run). On the computer, the log shows:
+
+```
+Protocol initialization successful.
+Session begun.
+Flashing PIT
+PIT flash successful
+Skipping orphan file "meta-data/fota.zip" (no matching partition in PIT)
+Ending session...
+Rebooting device...
+flash exit=0
+```
+
+On our run the whole flash took **about 2 minutes** (19:21:20 → 19:23:24).
+
+**Check:** `flash exit=0`, and `grep -i -c -E 'error|fail' flash.log` answers `0`. "Flashing PIT" is
+normal: the CSC file carries the partition table (`A20_CAN_SINGLE.pit`). The skipped
+`meta-data/fota.zip` lines are normal: it is an update package that does not go on any partition.
+Right after the flash, the phone **disappears from the computer's USB** (P17).
+
+### Part E — Set up Android 11 (not yet done)
+
+#### Step 20 — Agree to the factory reset if asked · not yet done
+
+Magisk's guide: the phone restarts by itself after the flash; **agree to a factory reset if a screen
+asks for one.** We will write here what our phone actually showed.
+
+#### Step 21 — Android 11 setup · not yet done
+
+Expected: connect Wi-Fi; if a screen asks for a Google account that was on the phone before and has
+**no Skip button**, that is FRP (P4) — sign in with an account you know. The optional "add an
+account" screen has a Skip button. Skip the rest.
+
+#### Step 22 — Developer options and USB debugging again · not yet done
+
+Same as steps 11 and 12: the wipe reset the computer's authorization (P11). Check that
+`adb devices -l` lists the phone again.
+
+### Part F — Start with root and finish Magisk (not yet done)
+
+#### Step 23 — First start with the recovery button combination · not yet done
+
+From Magisk's guide: starting **from power-off**, press the phone's **recovery key combination**;
+as soon as the phone vibrates and shows the splash screen, **release all buttons** — it then starts
+Android **with** Magisk. Holding Volume Up longer instead opens the real recovery menu.
+
+The exact combination for the SM-A205W on Android 11 will be written here once it has worked on our
+phone.
+
+#### Step 24 — Magisk's final setup · not yet done
+
+From Magisk's guide: install the Magisk APK again (the wipe removed it), open it; it asks for
+additional setup; let it work and restart the phone by itself. That restart must again be done
+with the recovery combination to keep root (P5).
+
+#### Step 25 — Check that root works · not yet done
+
+Planned checks: the Magisk card shows an installed version; `adb shell su -c id` answers `uid=0(root)`
+after you allow the request on the phone. Then a normal start (without the combination), where
+the same command must fail — this confirms P5 on your phone.
+
+### Part G — Build the personal device on top (not yet started)
+
+A separate stage. Its constraint is already known: it must work after a normal start, without root.
+
+---
+
+## 6. Pitfalls
+
+`P` stands for pitfall. P1–P12 were recorded by the team that ran the phone; P13 onward were added
+by the observer from the same run. P20 is the only entry we have not lived: it comes from Magisk's
+guide and concerns life after root. Each entry is dated with the time it was found.
+
+### P1 — Back up before anything, and checksum it · 2026-12-07 17:25
+
+Unlocking wipes the phone. Our gate: no unlock press until the backup was complete **and** its
+`SHA256SUMS` file was written and checked. Step 3.
+
+### P2 — Menu names change with the phone's language · 2026-12-07 17:24
+
+"OEM unlocking" on our French system was « **Déverrouillage par le fabricant** » with
+« autoriser le déverrouillage du fichier d'amorce » underneath. A guide in English does not prepare
+you for this. After the unlock wipe the phone came back in English (Canada), so from step 10 on the
+labels were English. Know both, or search the Settings for the word "unlock" / « déverrouillage ».
+
+### P3 — The Downloading screen on this model shows no status lines · 2026-12-07 17:31
+
+Many guides (Magisk's included) tell you to read **OEM LOCK** and **KG STATE** on the download-mode
+screen. On the SM-A205W, the blue "Downloading…" screen reached with `adb reboot download` showed
+**none** of these lines — only "Downloading… Do not turn off target" and "Volume Down Key + Power Key
+for more than 7 secs: Cancel (restart phone)". Use the **Warning screen** reached with the buttons
+instead (step 8): the line "Volume up long press: Device unlock mode" is the proof that the unlock
+path is open.
+
+### P4 — FRP (Google's anti-theft lock) is real · 2026-12-07 17:26
+
+Our phone had three Google accounts. After a wipe, Google can demand one of the accounts that was on
+the phone before, with no way to skip. Before you unlock, either know at least one password or
+remove all Google accounts from the phone. On our run, the setup after the **unlock** wipe did not
+ask for one. The setup after the **flash** wipe: not yet known (step 21).
+
+### P5 — "Ramdisk: No" changes everything · 2026-12-07 17:16
+
+When Magisk says **Ramdisk: No**, root lives in the recovery partition. You must tick **Recovery
+Mode** when patching, and **every start from power-off with root needs the recovery key
+combination**. A normal start has no root. A phone whose battery runs flat comes back **without**
+root. Anything you build on top must work without root and treat root as an extra.
+
+### P6 — Two wipes, not one · 2026-12-07 17:13
+
+The unlock wipes the phone; the flash with **CSC** (not HOME_CSC) wipes it again, as Magisk's
+Samsung guide requires for the first install. Do not invest time in setting up the phone between the
+two: Wi-Fi only, skip the rest. Tell apart the FRP sign-in (no Skip button) from the optional
+"add an account" screen (has Skip).
+
+### P7 — KnoxGuard check after the unlock · 2026-12-07 18:07
+
+In Developer options, the OEM unlocking row must be **present and greyed**, with "Bootloader already
+unlocked" underneath. If the row is **missing entirely**, stop: KnoxGuard may be holding the phone.
+Magisk's guide says the "Prenormal" state clears only after 168 hours (7 days) of uptime. Ours was
+fine.
+
+### P8 — Never patch a file that is still copying · 2026-12-07 18:59
+
+The 4.58 GB AP file took 3 minutes to copy over USB on our run. If you open Magisk and pick the file
+before the copy ends, Magisk patches a cut-off file. Compare the size, and the MD5 when you can, with
+the original before you tap anything in Magisk (step 14).
+
+### P9 — First patch failed: Magisk had no storage permission · 2026-12-07 19:04
+
+On the freshly set-up Android 9, the Magisk app had **no storage permission**. The patch stopped right
+after "Installing", with "Installation failed", and nothing was written to Download. The phone's log
+showed `FileNotFoundException … EACCES (Permission denied)` when Magisk tried to **write** the
+patched file. Fix from the computer:
+
+```bash
+adb shell pm grant com.topjohnwu.magisk android.permission.WRITE_EXTERNAL_STORAGE
+adb shell pm grant com.topjohnwu.magisk android.permission.READ_EXTERNAL_STORAGE
+adb shell am force-stop com.topjohnwu.magisk
+```
+
+Then the same taps again. The person's taps had been right the first time: the permission was the
+whole problem. Our second attempt succeeded at 19:10.
+
+### P10 — During the flash: hands off · 2026-12-07 19:21
+
+Do not unplug the cable, do not press anything. An interrupted flash can leave the phone unable to
+start. Ours took about 2 minutes.
+
+### P11 — Every wipe resets the USB-debugging authorization · 2026-12-07 17:50
+
+After each wipe, USB debugging is off and the phone has forgotten your computer. You must turn on
+Developer options and USB debugging again, and accept the computer's prompt again, before `adb` can
+see the phone.
+
+### P12 — Firmware must match the exact model and region · 2026-12-07 17:24
+
+SM-A205W with BMC / XAC here. `samloader check-update -m <model> -r <region>` tells you the latest
+version Samsung serves for your pair. A full-firmware flash is also how this phone jumps from
+Android 9 to Android 11 in one go.
+
+### P13 — After the unlock, the OEM unlocking switch looks "off" · 2026-12-07 18:07
+
+Our team expected the switch to be on. On the phone it sat **grey, in the off position**, with
+"Bootloader already unlocked" underneath. The switch position does not matter: the line underneath
+is the confirmation.
+
+### P14 — Magisk's labels: use the ones from the official guide for your version · 2026-12-07 18:55
+
+Our team first gave the label "Select and Patch a File" (older Magisk versions), then corrected it.
+In Magisk 31.1 the path is **Install → Recovery Mode → Patch firmware / image → Select from
+storage → Let's go**. If your phone is in French, the Magisk app is too (« Installer »,
+« Ramdisk : Non »). When a label does not match, look for the option that patches a file you
+choose.
+
+### P15 — Keep your tools in a folder that lasts · 2026-12-07 19:25
+
+On our run, the `samloader` program and the Magisk APK were downloaded into a **temporary working
+folder** of the session, and the flash script points there. A temporary folder can be cleared at the
+next restart of the computer. You will need samloader and the APK again: for every future Android
+update (P20) and to recover the phone. Keep them, with their hashes, next to the firmware.
+
+### P16 — `adb reboot download` skips the Warning screen · 2026-12-07 17:31
+
+It goes straight to the blue Downloading screen. The unlock option lives on the Warning screen,
+which you only reach with the buttons (step 8). After the unlock, `adb reboot download` is the easy
+way into download mode (step 18).
+
+### P17 — After the flash, the phone vanishes from the computer · 2026-12-07 19:23
+
+Right after a successful flash, the computer saw no Samsung device at all on USB, and adb saw
+nothing. That is expected: the phone is erasing itself or waiting on a setup screen, and USB
+debugging is off after the wipe. Useful USB IDs on the host (`lsusb`): `04e8:6860` = Android is
+running (MTP mode); `04e8:685d` = download mode.
+
+### P18 — The patched file is smaller than the original AP · 2026-12-07 19:14
+
+4.58 GB in, 3.31 GB out. Do not panic: Magisk leaves out the AP's `userdata.img.lz4` (1.32 GB) and
+writes `boot.img`, `recovery.img` and `vbmeta.img` uncompressed. Check that `recovery.img` and
+`vbmeta.img` are in the patched file (step 16).
+
+### P19 — A backup command can "fail" and still be complete, or "succeed" and be incomplete · 2026-12-07 17:25
+
+Our Termux backup's `tar` ended with exit code 2 ("Exiting with failure status due to previous
+errors"), yet the archive was complete. The errors were sockets (skipped by design), 3 unreadable
+links, and folders that belong to Android, seen through a Linux container. Do not trust an exit code
+alone in either direction: open the archive and compare its file count with the phone (step 3).
+
+### P20 — After root, no more over-the-air updates · from Magisk's guide, not yet lived
+
+Once rooted, the phone cannot take Samsung's normal updates. To update Android: download the new
+firmware, patch its AP in Magisk again, and flash it with **HOME_CSC** (not CSC) so the data stays.
+Magisk's guide also says: **never** flash a stock `boot`, `recovery` or `vbmeta` back alone — that can
+leave the phone unable to start until a full firmware restore with a wipe.
+
+---
+
+## 7. Lessons learned
+
+Not written yet. This section is filled in when root is confirmed working on Android 11.
+
+---
+
+## Sources
+
+- Magisk official installation guide, sections "Samsung Devices", "Patching Images" and "Magisk in
+  Recovery": `github.com/topjohnwu/Magisk/blob/master/docs/install.md` (read 2026-12-07).
+- samloader-rs README and `--help` output: `github.com/topjohnwu/samloader-rs` (version 2.2.0).
+- Our own run on 2026-12-07: the commands run, their output, the flash log, and the owner's
+  photographs of each phone screen, transcribed word for word.
+
+## How this guide is kept
+
+Written by the observer lane while the rooting lane drives the phone. The observer reads the rooting
+session's log and files and never touches the phone. Updates go into the status line at the top,
+the step that advanced (from "not yet done" to "done", with what was seen), and a new dated pitfall
+when something goes wrong.
