@@ -1,14 +1,14 @@
 # Rooting a Samsung Galaxy A20 (SM-A205W) with Magisk — a guide from one real run
 
-> **Status — 2026-12-07 22:27 EST:** Magisk's final setup is done and Magisk came back running after
-> its own restart (step 24). The first root command from the computer was **refused with no prompt**:
-> Magisk 31.1 no longer asks, you grant root ahead of time in its Superuser tab (P23). The owner is
-> turning on root for **Shell** in that list now (step 25). Step 25 (root check) is **not yet done**.
-> The personal device build (part G) has not started.
+> **Status — COMPLETE, 2026-12-07 22:27 EST.** Root is confirmed on Android 11:
+> `adb shell su -c id` answers `uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0`,
+> Magisk `31.1:MAGISK:R`, bootloader unlocked. Steps 1 to 25 are done, except two checks marked
+> "not done on our run" (the FRP screen after the second wipe, and a normal start without root).
+> The personal device build (part G) is a separate stage and has not started.
 
-This guide is written while the work happens. Every step marked **done** happened on our phone, with
-what we saw. Every step marked **not yet done** is what comes next, written from Magisk's official
-guide, and will be corrected with what really happens.
+This guide was written while the work happened, from the session that drove the phone. Every step
+marked **done** happened on our phone, with what we saw. Anything marked **not done on our run** comes
+from Magisk's official guide or from our team's expectation, and was not checked on the phone.
 
 ---
 
@@ -43,7 +43,7 @@ you do with root afterwards is your own business.
 | The **password of a Google account** signed in on the phone | after a wipe, Google may ask for a previous account (FRP, see P4) | the owner knew two of the three |
 | A **USB cable that stays plugged in** for hours | the phone is wiped and flashed over it | a direct port on the host, no hub |
 | **Wi-Fi** the phone can join | the setup after the unlock must reach the internet | — |
-| **Time** | our run so far: about 2 h 10 min from first look to a finished flash, including a 48-minute pause | — |
+| **Time** | our run: 5 h 15 min from first look (17:11) to confirmed root (22:27). About 2 h 50 min of that was waiting for the owner: a 48-minute pause, and 2 hours with the phone on a screen waiting for one press (P21) | — |
 
 Never take Magisk or firmware from a mirror site, a forum attachment or a file someone else patched.
 Magisk's own guide says to patch on the **same phone** you will flash, never another one, even of the
@@ -73,7 +73,7 @@ same model.
 | C. Patch the firmware with Magisk | 13–17 | no | done |
 | D. Flash the patched firmware | 18–19 | **wipe 2**, Android 9 → 11 | done |
 | E. Set up Android 11 | 20–22 | no | done |
-| F. Start with root and finish Magisk | 23–25 | no | in progress |
+| F. Start with root and finish Magisk | 23–25 | no | done |
 | G. Build the personal device on top | later | no | not yet started |
 
 The one rule that shapes everything after part D: **a normal start has no root.** Anything you build
@@ -512,7 +512,7 @@ Right after the flash, the phone **disappears from the computer's USB** (P17).
 4. In the recovery screen, photograph it first. **Volume** keys move the highlight, **Power** selects.
    **Do not select "Try again"**: it is highlighted when the screen opens, and it restarts the same
    loop. Press **Volume Down once** to highlight **Factory data reset**, then **Power**.
-   *(Our run: the owner's description of the next screens is not in yet. Moves 5 to 7 are what our
+   *(Our run: the owner's description of the next screens was not reported. Moves 5 to 7 are what our
    team told him to expect.)*
 5. A confirmation screen should ask to erase all user data. The highlight may start on **Cancel**.
    Move to **Factory data reset**, read the line, then **Power**.
@@ -555,7 +555,7 @@ adb shell getprop ro.boot.verifiedbootstate       # orange
 Ours answered exactly these values. Then reinstall the Magisk app, which the wipe removed:
 `adb install Magisk-v31.1.apk` (answered `Success`).
 
-### Part F — Start with root and finish Magisk (in progress)
+### Part F — Start with root and finish Magisk (done)
 
 #### Step 23 — First start with Magisk · done 22:10
 
@@ -589,7 +589,7 @@ power-off**, press the phone's recovery key combination; as soon as the phone vi
 splash screen, **release all buttons**. On the SM-A205W the combination is the one that reached the
 recovery menu in step 20 (it worked on our phone at 21:36): hold **Volume Up + Power**; at the logo
 with the vibration, **let go of every button**. Keeping Volume Up held is what opens the recovery menu
-instead. *Starting with Magisk this way: not yet done on our run.*
+instead. *Starting with Magisk this way: not done on our run (we used way 1).*
 
 #### Step 24 — Magisk's final setup · done 22:21
 
@@ -610,7 +610,7 @@ the phone's log showed `Magisk 31.1(31100) daemon started` and `boot-complete tr
 that Magisk does by itself went back through its recovery partition, so no button combination was
 needed.
 
-#### Step 25 — Grant root to the computer's shell, and check that root works · in progress
+#### Step 25 — Grant root to the computer's shell, and check that root works · done 22:27
 
 **What happened on our run:** the first root command from the computer, at 22:22:20, failed at once:
 
@@ -636,15 +636,21 @@ Superuser tab."* See P23.
 
 Before you do this, read P24: it gives root to every computer the phone trusts for USB debugging.
 
-**Check** (not yet done on our run):
+*Our run:* the owner turned on **Shell** (the other apps stayed off) at 22:27.
+
+**Check:**
 
 ```bash
-adb shell su -c id        # expected: uid=0(root) gid=0(root) …
+adb shell su -c id        # uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+adb shell su -c 'magisk -v'   # 31.1:MAGISK:R
 ```
 
-Then, to confirm P5 on your phone: power off, start **normally** (Power only), and run the same
-command. It must fail, because a normal start has no Magisk. Start again through the recovery
-partition (step 23) to get root back.
+Ours answered exactly these lines at 22:27. **Root works.**
+
+One more check we recommend, **not done on our run:** power off, start **normally** (Power only),
+and run `adb shell su -c id` again. It should fail, because a normal start has no Magisk (P5). Then
+start again through the recovery partition (step 23) to get root back. This tells you how your phone
+behaves after a power cut before you build anything on it.
 
 ### Part G — Build the personal device on top (not yet started)
 
@@ -691,7 +697,7 @@ path is open.
 Our phone had three Google accounts. After a wipe, Google can demand one of the accounts that was on
 the phone before, with no way to skip. Before you unlock, either know at least one password or
 remove all Google accounts from the phone. On our run, the setup after the **unlock** wipe did not
-ask for one. The setup after the **flash** wipe: not yet known (step 21).
+ask for one. The setup after the **flash** wipe: not reported (step 21).
 
 ### P5 — "Ramdisk: No" changes everything · 2026-12-07 17:16
 
@@ -818,10 +824,10 @@ and its software integrity can't be verified … PRESS POWER KEY TO CONTINUE" an
 a press. After the unlock wipe at step 9, the phone had needed no press at all, so nothing prepared
 us for this. A **short** press of Power continues. Holding Power can open the power-off menu.
 
-**Seen at every start so far (21:32):** during the boot loop (P22) this screen came back at each
-restart. So a phone left on its own after a power cut is likely to need two actions by a person before
-it has root again: Power on this screen, and the recovery button combination (P5). This will be
-checked again on a healthy start after the reset. It matters for anything built on the phone
+**Seen at every start we watched:** at each restart of the boot loop (P22), and again after the
+restart into the recovery partition at 22:09. So a phone left on its own after a power cut needs a
+person to press Power on this screen before it starts at all, and a start through the recovery
+partition (step 23) before it has root again (P5). This matters for anything built on the phone
 (part G).
 
 ### P22 — The first start after the flash loops, and no reset screen appears · 2026-12-07 21:32
@@ -859,9 +865,25 @@ Do not leave USB debugging on with root granted to Shell on a phone that leaves 
 
 ## 7. Lessons learned
 
-Not written yet. This section is filled in when root is confirmed working on Android 11.
-
----
+1. **Every check before an irreversible press held.** The "Device unlock mode" line on the Warning
+   screen, the greyed OEM unlocking row, matching sizes and MD5s, the clean flash log: each one was
+   read before moving on, and none of the irreversible steps had to be redone.
+2. **When the computer sees nothing, look at the phone.** The longest delay of the night (two hours)
+   was a screen waiting for one press of Power (P21). Our team's guess about that screen was wrong
+   (P17). A photo of the screen settled it.
+3. **Trust the guide and changelog of your exact Magisk version over older tutorials.** Two of our
+   expectations came from older material and were wrong: the menu labels (P14) and the root prompt,
+   which Magisk 31.1 removed (P23).
+4. **The failures were small and fixable without starting over.** A missing storage permission (P9)
+   and a boot loop that needed a factory reset by hand (P22). Neither needed a new flash. Both were
+   found by reading the phone's own log or screen, not by guessing.
+5. **Root on this phone has conditions.** Every start stops on PRESS POWER KEY TO CONTINUE, and root
+   exists only after a start through the recovery partition. Anything built on top must work
+   without root and must expect a person, or a computer running `adb reboot recovery`, after a power
+   cut.
+6. **Keep what you will need again.** The backup with its checksums, the original firmware (including
+   HOME_CSC for future updates, P20), the patched file, samloader and the Magisk APK, in folders
+   that last (P15).
 
 ## Sources
 
@@ -871,9 +893,9 @@ Not written yet. This section is filled in when root is confirmed working on And
 - Our own run on 2026-12-07: the commands run, their output, the flash log, and the owner's
   photographs of each phone screen, transcribed word for word.
 
-## How this guide is kept
+## How this guide was kept
 
-Written by the observer lane while the rooting lane drives the phone. The observer reads the rooting
-session's log and files and never touches the phone. Updates go into the status line at the top,
-the step that advanced (from "not yet done" to "done", with what was seen), and a new dated pitfall
-when something goes wrong.
+Written by an observer lane while a separate lane drove the phone. The observer read the driving
+session's log and files and never touched the phone. Each time the driving session moved, the status
+line, the step that advanced and any new pitfall were updated and committed. The guide was finished
+when root was confirmed at 22:27.
