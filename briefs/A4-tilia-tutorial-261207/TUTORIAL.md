@@ -1,10 +1,11 @@
 # Rooting a Samsung Galaxy A20 (SM-A205W) with Magisk — a guide from one real run
 
-> **Status — COMPLETE, 2026-12-07 22:27 EST.** Root is confirmed on Android 11:
+> **Status — COMPLETE.** Root confirmed on Android 11 at 2026-12-07 22:27 EST:
 > `adb shell su -c id` answers `uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0`,
 > Magisk `31.1:MAGISK:R`, bootloader unlocked. Steps 1 to 25 are done, except two checks marked
 > "not done on our run" (the FRP screen after the second wipe, and a normal start without root).
-> The personal device build (part G) is a separate stage and has not started.
+> Final chapter (section 8, living with the rooted phone) added at 23:05. The personal device build
+> (part G) started the same night as a separate stage and is not covered here.
 
 This guide was written while the work happened, from the session that drove the phone. Every step
 marked **done** happened on our phone, with what we saw. Anything marked **not done on our run** comes
@@ -74,7 +75,7 @@ same model.
 | D. Flash the patched firmware | 18–19 | **wipe 2**, Android 9 → 11 | done |
 | E. Set up Android 11 | 20–22 | no | done |
 | F. Start with root and finish Magisk | 23–25 | no | done |
-| G. Build the personal device on top | later | no | not yet started |
+| G. Build the personal device on top | later | no | separate stage, started 2026-12-07 night |
 
 The one rule that shapes everything after part D: **a normal start has no root.** Anything you build
 on top must work without root and use root only as an extra.
@@ -652,23 +653,24 @@ and run `adb shell su -c id` again. It should fail, because a normal start has n
 start again through the recovery partition (step 23) to get root back. This tells you how your phone
 behaves after a power cut before you build anything on it.
 
-### Part G — Build the personal device on top (not yet started)
+### Part G — Build the personal device on top (separate stage, started 2026-12-07 night)
 
-A separate stage. Our plan: a simple home screen with a few big buttons. One opens the owner's
-personal AI agent app, others run Termux commands or open tools, and the owner can change the
-buttons, the look and the behaviour himself. Root is used to replace the launcher and remove the
-apps the owner does not want.
+Not covered by this guide. It started the same night, in a separate session, with this guide as its
+history. Our plan: a simple home screen with a few big buttons. One opens the owner's personal AI
+agent app, others run Termux commands or open tools, and the owner can change the buttons, the look
+and the behaviour himself. Root is used to replace the launcher and remove the apps the owner does
+not want.
 
-Its constraints are already known from parts D to F: it must work after a normal start, without root
-(P5), and it must handle a restart, including the PRESS POWER KEY TO CONTINUE screen if that screen
-comes back at every start (P21). Not yet checked: whether the agent app exists for Android.
+Its constraints come from parts D to F: it must work after a normal start, without root (P5), and it
+must handle a restart, including the PRESS POWER KEY TO CONTINUE screen at every start (P21).
+Section 8 lists how the phone starts in each case.
 
 ---
 
 ## 6. Pitfalls
 
-`P` stands for pitfall. P1–P12 were recorded by the team that ran the phone; P13 onward were added
-by the observer from the same run. P20 is the only entry we have not lived: it comes from Magisk's
+`P` stands for pitfall. P1–P12 and P25–P26 were recorded by the team that ran the phone; P13–P24
+were added by the observer from the same run. P20 is the only entry we have not lived: it comes from Magisk's
 guide and concerns life after root. Each entry is dated with the time it was found.
 
 ### P1 — Back up before anything, and checksum it · 2026-12-07 17:25
@@ -861,6 +863,25 @@ authorizations** (standard Android name, not checked on this phone) removes all 
 Wireless debugging can stay off when you do not need it.
 Do not leave USB debugging on with root granted to Shell on a phone that leaves your hands.
 
+### P25 — The link to your helper can drop in the middle · 2026-12-07 22:08
+
+Our owner was guided screen by screen by helpers on another machine, through a private network
+(VPN). Between about 21:40 and 22:19 the link from one helper's machine stopped carrying any data,
+while the other machines on the network looked healthy. The cause was on that one machine; turning
+its VPN connection off and on again, and approving it again, fixed it. Meanwhile the owner did the
+Android 11 setup and USB debugging alone, and it went fine because those screens were the same as
+after the first wipe (steps 10 to 12). If someone guides you remotely, keep the next few steps
+written down next to the phone, and know which steps you can do without help.
+
+### P26 — The flash removes the Magisk app, and Magisk 31.1 does not bring it back · 2026-12-07 22:09
+
+The flash at step 19 wipes the phone, so the Magisk app you used to patch the firmware is gone.
+Magisk 31.1's changelog says it "no longer reinstalls the app automatically if it is missing", so
+older guides that expect the app (or a small stub of it) to come back are out of date. Reinstall it
+yourself after the setup and before the first start with Magisk: `adb install Magisk-v31.1.apk`
+(step 22). Without the app there is no "Requires additional setup" dialog (step 24) and no
+Superuser tab to grant root in (step 25). Keep the same APK file you used for patching (P15).
+
 ---
 
 ## 7. Lessons learned
@@ -885,6 +906,39 @@ Do not leave USB debugging on with root granted to Shell on a phone that leaves 
    HOME_CSC for future updates, P20), the patched file, samloader and the Magisk APK, in folders
    that last (P15).
 
+## 8. Living with the rooted phone
+
+Where our phone stands at the end: Android 11 (`A205WVLSCCWD1`, security patch 2023-05-01),
+bootloader unlocked, Knox tripped, Magisk 31.1 in the recovery partition, root granted to **Shell**
+only.
+
+**How the phone starts, from power-off:**
+
+| what you do | what you get |
+|---|---|
+| **Power** only | the warning screen → **Power once, short** → Android **without** root (P5, P21; not tested on our run) |
+| From a computer with USB debugging: `adb reboot recovery` | the warning screen → **Power once, short** → press nothing → Android **with** root (step 23) |
+| Hold **Volume Up + Power**, at the logo with the vibration **let go of every button** | Android **with** root (Magisk's guide; not done on our run) |
+| Hold **Volume Up + Power**, at the logo with the vibration let go of **Power only**, keep holding **Volume Up** | the real **Android Recovery** menu (step 20) |
+| Hold **Volume Up + Volume Down** with the cable plugged in | the Warning screen, then download mode (step 8) |
+
+**Check whether you have root right now:** `adb shell su -c id` answers `uid=0(root)`, or the
+Magisk app's home shows the installed version.
+
+**Things to keep doing:**
+
+1. **Grant root per app** in Magisk → Superuser → Grant Superuser. No prompt will ask (P23).
+2. **Keep the list of trusted computers short** while Shell has root (P24).
+3. **Android updates:** no more over-the-air updates. Download the new firmware, patch its AP in
+   Magisk, flash it with **HOME_CSC** (P20). Never flash a stock `boot`, `recovery` or `vbmeta`
+   alone.
+4. **Keep your files:** the backup with its checksums, the original firmware, the patched file,
+   samloader and the Magisk APK, in a folder that lasts (P15).
+5. **After a power cut** the phone waits on PRESS POWER KEY TO CONTINUE until someone presses
+   Power, and comes back without root unless it is started through the recovery partition. A phone
+   meant to run on its own needs a plan for this, for example staying plugged in and on, with a
+   computer ready to run `adb reboot recovery`.
+
 ## Sources
 
 - Magisk official installation guide, sections "Samsung Devices", "Patching Images" and "Magisk in
@@ -898,4 +952,5 @@ Do not leave USB debugging on with root granted to Shell on a phone that leaves 
 Written by an observer lane while a separate lane drove the phone. The observer read the driving
 session's log and files and never touched the phone. Each time the driving session moved, the status
 line, the step that advanced and any new pitfall were updated and committed. The guide was finished
-when root was confirmed at 22:27.
+when root was confirmed at 22:27. P25, P26 and section 8 were added at 23:05 from the closing
+note of the team that drove the phone.
