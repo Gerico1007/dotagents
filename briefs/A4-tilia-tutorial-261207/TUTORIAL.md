@@ -1,10 +1,10 @@
 # Rooting a Samsung Galaxy A20 (SM-A205W) with Magisk — a guide from one real run
 
-> **Status — 2026-12-07 22:21 EST:** Android 11 is set up and **Magisk is running**: the start through
-> the recovery partition (`adb reboot recovery`, Power once, then nothing) worked at 22:10 (step 23).
-> The Magisk app now shows "Requires additional setup" and the owner is about to tap **OK** (step 24).
-> Step 24 (Magisk's final setup and its restart) and step 25 (root check) are **not yet done**. The
-> personal device build (part G) has not started.
+> **Status — 2026-12-07 22:27 EST:** Magisk's final setup is done and Magisk came back running after
+> its own restart (step 24). The first root command from the computer was **refused with no prompt**:
+> Magisk 31.1 no longer asks, you grant root ahead of time in its Superuser tab (P23). The owner is
+> turning on root for **Shell** in that list now (step 25). Step 25 (root check) is **not yet done**.
+> The personal device build (part G) has not started.
 
 This guide is written while the work happens. Every step marked **done** happened on our phone, with
 what we saw. Every step marked **not yet done** is what comes next, written from Magisk's official
@@ -591,7 +591,7 @@ recovery menu in step 20 (it worked on our phone at 21:36): hold **Volume Up + P
 with the vibration, **let go of every button**. Keeping Volume Up held is what opens the recovery menu
 instead. *Starting with Magisk this way: not yet done on our run.*
 
-#### Step 24 — Magisk's final setup · in progress
+#### Step 24 — Magisk's final setup · done 22:21
 
 From Magisk's guide: once the phone has started with Magisk, open the Magisk app (reinstalled at
 step 22). It asks for additional setup. Ours, word for word (22:18):
@@ -604,11 +604,47 @@ Tap **OK**. Let it work and restart the phone by itself. If that restart
 lands in Android without root, start again through the recovery partition (step 23) to get root
 back (P5).
 
-#### Step 25 — Check that root works · not yet done
+*Our run:* the owner tapped OK; the phone restarted and was back on the home screen at 22:21. Magisk
+**was still running** after that restart: `magiskd` up, `/debug_ramdisk/su` recreated at 22:20, and
+the phone's log showed `Magisk 31.1(31100) daemon started` and `boot-complete triggered`. The restart
+that Magisk does by itself went back through its recovery partition, so no button combination was
+needed.
 
-Planned checks: the Magisk card shows an installed version; `adb shell su -c id` answers `uid=0(root)`
-after you allow the request on the phone. Then a normal start (without the combination), where
-the same command must fail — this confirms P5 on your phone.
+#### Step 25 — Grant root to the computer's shell, and check that root works · in progress
+
+**What happened on our run:** the first root command from the computer, at 22:22:20, failed at once:
+
+```bash
+adb shell /debug_ramdisk/su -c id
+# Permission denied            (exit code 13)
+```
+
+No "Superuser Request" appeared on the phone. The phone's log said `su: request rejected (2000)`
+(2000 is the user number of adb's shell). The reason is in Magisk 31.1's changelog: *"Remove
+reactive superuser request prompts; superuser access is now explicitly granted ahead of time in the
+Superuser tab."* See P23.
+
+**Do**, in the Magisk app:
+
+1. Open the **Superuser** tab (bottom bar). On a fresh install it says "No apps have asked for
+   Superuser permission yet."
+2. Tap the round **Grant Superuser** button at the bottom right. A list of apps opens, titled
+   **Grant Superuser**.
+3. Find the row **Shell**, marked `SharedUID`, `com.android.shell` (ours was the 4th row, under Drive,
+   Google TV and Photos). Tap it so its switch turns **on**. If a confirm or save button appears, tap
+   it.
+
+Before you do this, read P24: it gives root to every computer the phone trusts for USB debugging.
+
+**Check** (not yet done on our run):
+
+```bash
+adb shell su -c id        # expected: uid=0(root) gid=0(root) …
+```
+
+Then, to confirm P5 on your phone: power off, start **normally** (Power only), and run the same
+command. It must fail, because a normal start has no Magisk. Start again through the recovery
+partition (step 23) to get root back.
 
 ### Part G — Build the personal device on top (not yet started)
 
@@ -799,6 +835,25 @@ showed the question: "Can't load Android system. Your data may be corrupt", with
 highlighted. Try again restarts the loop. **Factory data reset** is the one to choose. Our team's reading is
 that the data wipe the CSC flash should cause did not run, so Android 11 restarts on the old
 Android 9 data. After the reset, Android 11 started within about 2 minutes (21:38:50).
+
+### P23 — Magisk 31.1 never asks: grant root ahead of time · 2026-12-07 22:22
+
+Most guides, and our own plan, say a "Superuser Request" pops up on the phone the first time something
+asks for root, and you tap Grant. Since Magisk 31.1 that prompt no longer exists. A root request from
+an app or from `adb shell` that was not granted beforehand is refused at once and silently: the
+computer gets `Permission denied` (exit code 13), the phone shows nothing, and the phone's log says
+`su: request rejected (2000)`. Grant root in advance: Magisk app → **Superuser** tab → **Grant
+Superuser** → turn on the app you want (for the computer's shell: **Shell**, `com.android.shell`).
+When a guide and the app disagree, the changelog of your Magisk version settles it.
+
+### P24 — Root for "Shell" means root for every trusted computer · 2026-12-07 22:25
+
+Granting root to **Shell** gives root to `adb shell`, and so to **every computer the phone accepts for
+USB debugging**, over the cable and over Wireless debugging if it is turned on. On our run only one
+computer was paired. Keep that list short: in Developer options, **Revoke USB debugging
+authorizations** (standard Android name, not checked on this phone) removes all of them, and
+Wireless debugging can stay off when you do not need it.
+Do not leave USB debugging on with root granted to Shell on a phone that leaves your hands.
 
 ---
 
