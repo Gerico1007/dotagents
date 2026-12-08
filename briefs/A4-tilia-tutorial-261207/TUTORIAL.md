@@ -1,11 +1,11 @@
 # Rooting a Samsung Galaxy A20 (SM-A205W) with Magisk — a guide from one real run
 
-> **Status — 2026-12-07 21:27 EST:** the flash of the patched firmware **succeeded** at 19:23 (step 19).
-> The phone then stopped on a warning screen that says **PRESS POWER KEY TO CONTINUE** and waited
-> there for two hours, until the owner came back at 21:24 (step 20, P21). The owner has been told to
-> press **Power once, short**. Steps 20 to 25 (first start of Android 11, its setup, USB debugging
-> again, first start with root, Magisk's final setup, root check) are **not yet done**.
-> The Muse device build (part G) has not started.
+> **Status — 2026-12-07 21:35 EST:** the flash **succeeded** at 19:23 (step 19), but the first start of
+> Android 11 **loops**: warning screen → Power → Samsung logo → short vibration → restart → warning
+> screen again (step 20, P22). It never reached a reset screen or the welcome screen. The owner is
+> leaving the phone on the warning screen while our team guides him into the phone's real recovery
+> menu to do the factory reset by hand. Steps 20 to 25 are **not yet done**. The personal device
+> build (part G) has not started.
 
 This guide is written while the work happens. Every step marked **done** happened on our phone, with
 what we saw. Every step marked **not yet done** is what comes next, written from Magisk's official
@@ -450,22 +450,55 @@ Right after the flash, the phone **disappears from the computer's USB** (P17).
 
 ### Part E — Set up Android 11 (in progress)
 
-#### Step 20 — First start after the flash: warning screens, then the factory reset if asked · in progress
+#### Step 20 — First start after the flash: warning screens, boot loop, factory reset by hand · in progress
 
 **What happened on our run:** the phone did **not** go on by itself. It stopped on a warning screen
 and waited there, from 19:23 to 21:24, for a press. That screen does not connect to the computer, so
-the computer saw nothing for two hours (P17, P21). The owner photographed two screens before
-touching anything:
+the computer saw nothing for two hours (P17, P21). The screens, in order:
 
-> This phone's bootloader is unlocked and its software integrity can't be verified …
-> PRESS POWER KEY TO CONTINUE
+1. The warning screen, which waits:
 
-and the Samsung Galaxy A20 start screen with a red warning:
+   > This phone's bootloader is unlocked and its software integrity can't be verified …
+   > PRESS POWER KEY TO CONTINUE
 
-> The phone is not running Samsung's official software. You may have problems with features or
-> security, and you won't be able to install software updates.
+2. After one short press of Power, the Samsung Galaxy A20 start screen with a red warning, which
+   stays for a long time:
 
-Both are expected after flashing a Magisk-patched firmware.
+   > The phone is not running Samsung's official software. You may have problems with features or
+   > security, and you won't be able to install software updates.
+
+Both are expected after flashing a Magisk-patched firmware. The computer still sees nothing on USB
+during the logo: Android opens USB only near the end of the start.
+
+3. **Then the loop (21:32).** On the logo screen the phone gave a **short vibration** and restarted by
+   itself, back to the PRESS POWER KEY TO CONTINUE screen. The owner saw the same two screens several
+   times. It never reached an erase screen, a reset screen or the Android 11 welcome screen. He then
+   stopped pressing Power and left the phone on the warning screen, plugged in (P22).
+
+**Our team's reading (not confirmed yet):** the data wipe that the CSC flash should trigger did not
+run, so Android 11 keeps trying to start on the data left by the Android 9 setup, and restarts.
+Magisk's guide expects a factory reset at this point ("agree to do a factory reset if asked"), but
+on our phone nothing asked. The reset has to be done by hand from the **real recovery menu**.
+
+**Getting into the real recovery menu on this phone** — the sequence our team gave, **not yet
+confirmed** on our phone (cable plugged in):
+
+1. Hold **Volume Down + Power** about 7 seconds, until the screen goes black.
+2. Right away, hold **Volume Up + Power**, and keep holding both through the warning screen and the
+   Samsung logo.
+3. When the logo appears with a **vibration**, let go of **Power only** and **keep holding Volume Up**
+   until a text menu on a black background appears, titled **Android Recovery**.
+
+Why it is not the usual combination: Magisk now lives in the recovery partition. Letting go of every
+button at the logo starts the system through Magisk instead; Magisk's guide says to keep holding
+Volume Up to reach the real recovery menu. If you let go too early, the loop starts again — harmless,
+start over at 1. If you land on the blue Downloading screen, you held Volume Up + Volume Down: leave
+it with Volume Down + Power for 7 seconds and start over.
+
+**In the recovery menu** (not yet done on our phone): the **Volume** keys move, **Power** selects.
+Photograph the whole screen first, including the small lines at the bottom. Then
+**Wipe data/factory reset** → confirm **Factory data reset** → wait for "Data wipe complete" →
+**Reboot system now**. We will confirm the exact labels from the photo.
 
 **Do:** press **Power once, short**. Holding it can open the power-off menu instead. Then press
 nothing and wait: the first start of Android 11 after the wipe is long. An erase or install screen
@@ -514,7 +547,14 @@ the same command must fail — this confirms P5 on your phone.
 
 ### Part G — Build the personal device on top (not yet started)
 
-A separate stage. Its constraint is already known: it must work after a normal start, without root.
+A separate stage. Our plan: a simple home screen with a few big buttons. One opens the owner's
+personal AI agent app, others run Termux commands or open tools, and the owner can change the
+buttons, the look and the behaviour himself. Root is used to replace the launcher and remove the
+apps the owner does not want.
+
+Its constraints are already known from parts D to F: it must work after a normal start, without root
+(P5), and it must handle a restart, including the PRESS POWER KEY TO CONTINUE screen if that screen
+comes back at every start (P21). Not yet checked: whether the agent app exists for Android.
 
 ---
 
@@ -677,10 +717,21 @@ and its software integrity can't be verified … PRESS POWER KEY TO CONTINUE" an
 a press. After the unlock wipe at step 9, the phone had needed no press at all, so nothing prepared
 us for this. A **short** press of Power continues. Holding Power can open the power-off menu.
 
-**Not yet known:** whether this screen comes back at every start from power-off. If it does, a phone
-left on its own after a power cut needs two presses by a person before it has root again: Power on
-this screen, and the recovery button combination (P5). This will be checked at the next restart and
-written here. It matters for anything built on the phone (part G).
+**Seen at every start so far (21:32):** during the boot loop (P22) this screen came back at each
+restart. So a phone left on its own after a power cut is likely to need two actions by a person before
+it has root again: Power on this screen, and the recovery button combination (P5). This will be
+checked again on a healthy start after the reset. It matters for anything built on the phone
+(part G).
+
+### P22 — The first start after the flash loops, and no reset screen appears · 2026-12-07 21:32
+
+Magisk's guide says the phone restarts after the flash and you "agree to do a factory reset if
+asked". On our phone nothing asked. The start looped: PRESS POWER KEY TO CONTINUE → Power → Samsung
+logo with the red warning → a short vibration → restart → the warning screen again. The owner saw it
+several times before stopping. Do not keep pressing Power in the hope it settles: stop, photograph,
+and go to the real recovery menu to do the factory reset by hand (step 20). Our team's reading is
+that the data wipe the CSC flash should cause did not run, so Android 11 restarts on the old
+Android 9 data. Not yet confirmed: this entry will say whether the manual reset fixed the loop.
 
 ---
 
