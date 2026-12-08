@@ -1,9 +1,10 @@
 # Rooting a Samsung Galaxy A20 (SM-A205W) with Magisk — a guide from one real run
 
-> **Status — 2026-12-07 19:26 EST:** the flash of the patched firmware **succeeded** at 19:23 (step 19).
-> The phone restarted on its own and is wiping itself or waiting on a screen. Steps 20 to 25
-> (factory-reset agreement, Android 11 setup, USB debugging again, first start with root, Magisk's
-> final setup, root check) are **not yet done**. They wait for the owner's hands.
+> **Status — 2026-12-07 21:27 EST:** the flash of the patched firmware **succeeded** at 19:23 (step 19).
+> The phone then stopped on a warning screen that says **PRESS POWER KEY TO CONTINUE** and waited
+> there for two hours, until the owner came back at 21:24 (step 20, P21). The owner has been told to
+> press **Power once, short**. Steps 20 to 25 (first start of Android 11, its setup, USB debugging
+> again, first start with root, Magisk's final setup, root check) are **not yet done**.
 > The Muse device build (part G) has not started.
 
 This guide is written while the work happens. Every step marked **done** happened on our phone, with
@@ -72,7 +73,7 @@ same model.
 | B. Unlock the bootloader | 7–12 | **wipe 1** | done |
 | C. Patch the firmware with Magisk | 13–17 | no | done |
 | D. Flash the patched firmware | 18–19 | **wipe 2**, Android 9 → 11 | done |
-| E. Set up Android 11 | 20–22 | no | not yet done |
+| E. Set up Android 11 | 20–22 | no | in progress |
 | F. Start with root and finish Magisk | 23–25 | no | not yet done |
 | G. Build the personal device on top | later | no | not yet started |
 
@@ -248,9 +249,10 @@ Do not rely on `adb reboot download` for this check (P3).
 3. Press **Volume Up once, short**. **This press erases the phone.**
 4. Press nothing else. Leave the cable plugged in.
 
-**See:** black screen, then the black Samsung logo screen. A notice that the bootloader is unlocked
-can show for a few seconds at every start from now on — that is normal. The first start after the
-wipe is slow: on our run, the welcome screen came about 3 minutes after the Samsung logo appeared.
+**See:** black screen, then the black Samsung logo screen. After this wipe, our phone went on to the
+welcome screen with **no** press needed. (After the flash at step 19 it was different: see step 20
+and P21.) The first start after the wipe is slow: on our run, the welcome screen came about
+3 minutes after the Samsung logo appeared.
 
 **Check:** the welcome screen appears (ours: "Let's go!", language English (Canada), a blue arrow
 button, Accessibility and Emergency call on the side). If the Samsung logo disappears and comes back
@@ -446,12 +448,35 @@ normal: the CSC file carries the partition table (`A20_CAN_SINGLE.pit`). The ski
 `meta-data/fota.zip` lines are normal: it is an update package that does not go on any partition.
 Right after the flash, the phone **disappears from the computer's USB** (P17).
 
-### Part E — Set up Android 11 (not yet done)
+### Part E — Set up Android 11 (in progress)
 
-#### Step 20 — Agree to the factory reset if asked · not yet done
+#### Step 20 — First start after the flash: warning screens, then the factory reset if asked · in progress
 
-Magisk's guide: the phone restarts by itself after the flash; **agree to a factory reset if a screen
-asks for one.** We will write here what our phone actually showed.
+**What happened on our run:** the phone did **not** go on by itself. It stopped on a warning screen
+and waited there, from 19:23 to 21:24, for a press. That screen does not connect to the computer, so
+the computer saw nothing for two hours (P17, P21). The owner photographed two screens before
+touching anything:
+
+> This phone's bootloader is unlocked and its software integrity can't be verified …
+> PRESS POWER KEY TO CONTINUE
+
+and the Samsung Galaxy A20 start screen with a red warning:
+
+> The phone is not running Samsung's official software. You may have problems with features or
+> security, and you won't be able to install software updates.
+
+Both are expected after flashing a Magisk-patched firmware.
+
+**Do:** press **Power once, short**. Holding it can open the power-off menu instead. Then press
+nothing and wait: the first start of Android 11 after the wipe is long. An erase or install screen
+and a long Samsung logo can come before the welcome screen.
+
+Magisk's guide adds: **agree to a factory reset if a screen asks for one.** If a recovery menu asks
+you to wipe data or do a factory data reset, the **Volume** keys move the highlight and **Power**
+confirms. Photograph any screen that asks for something before you answer it.
+
+**Check:** the Android 11 welcome screen appears, and `lsusb` on the computer shows the phone again
+(`04e8:6860`). Not yet reached on our run.
 
 #### Step 21 — Android 11 setup · not yet done
 
@@ -614,12 +639,16 @@ It goes straight to the blue Downloading screen. The unlock option lives on the 
 which you only reach with the buttons (step 8). After the unlock, `adb reboot download` is the easy
 way into download mode (step 18).
 
-### P17 — After the flash, the phone vanishes from the computer · 2026-12-07 19:23
+### P17 — After the flash, the phone vanishes from the computer · 2026-12-07 19:23, corrected 21:25
 
 Right after a successful flash, the computer saw no Samsung device at all on USB, and adb saw
-nothing. That is expected: the phone is erasing itself or waiting on a setup screen, and USB
-debugging is off after the wipe. Useful USB IDs on the host (`lsusb`): `04e8:6860` = Android is
-running (MTP mode); `04e8:685d` = download mode.
+nothing, for **two hours**. After the first wipe, Android had come back on USB within a few minutes.
+The flash log was clean. The cause was a screen waiting for a press (P21). At 19:39 our team guessed
+it was the factory-reset question. That guess was wrong, and only a look at the phone settled it. When
+the computer sees nothing after a flash, go and look at the phone before you worry, and photograph
+the screen before you press anything. To see when the phone left the USB, on Linux:
+`journalctl -k --since "19:20" | grep -i usb`. Useful USB IDs on the host (`lsusb`):
+`04e8:6860` = Android is running (MTP mode); `04e8:685d` = download mode.
 
 ### P18 — The patched file is smaller than the original AP · 2026-12-07 19:14
 
@@ -640,6 +669,18 @@ Once rooted, the phone cannot take Samsung's normal updates. To update Android: 
 firmware, patch its AP in Magisk again, and flash it with **HOME_CSC** (not CSC) so the data stays.
 Magisk's guide also says: **never** flash a stock `boot`, `recovery` or `vbmeta` back alone — that can
 leave the phone unable to start until a full firmware restore with a wipe.
+
+### P21 — After the flash, the phone waits on "PRESS POWER KEY TO CONTINUE" · 2026-12-07 21:24
+
+After flashing the Magisk-patched firmware, the phone stopped on "This phone's bootloader is unlocked
+and its software integrity can't be verified … PRESS POWER KEY TO CONTINUE" and waited two hours for
+a press. After the unlock wipe at step 9, the phone had needed no press at all, so nothing prepared
+us for this. A **short** press of Power continues. Holding Power can open the power-off menu.
+
+**Not yet known:** whether this screen comes back at every start from power-off. If it does, a phone
+left on its own after a power cut needs two presses by a person before it has root again: Power on
+this screen, and the recovery button combination (P5). This will be checked at the next restart and
+written here. It matters for anything built on the phone (part G).
 
 ---
 
