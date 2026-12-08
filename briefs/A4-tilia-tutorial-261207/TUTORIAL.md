@@ -1,10 +1,10 @@
 # Rooting a Samsung Galaxy A20 (SM-A205W) with Magisk — a guide from one real run
 
-> **Status — 2026-12-07 21:39 EST:** the flash **succeeded** at 19:23 (step 19). The first start of
-> Android 11 looped (P22). At 21:36 the owner reached the phone's real recovery menu, which shows
-> "Can't load Android system. Your data may be corrupt", and is about to choose **Factory data
-> reset** (step 20). Steps 20 to 25 are **not yet done**. The personal device build (part G) has not
-> started.
+> **Status — 2026-12-07 21:41 EST:** the flash **succeeded** at 19:23 (step 19). The first start of
+> Android 11 looped (P22) until the owner reached the real recovery menu at 21:36 to do the factory
+> reset by hand. At **21:38:50 Android 11 started**: the computer saw the phone again on USB as a
+> running Android. The owner is now on the setup screens (step 21). Steps 21 to 25 are **not yet
+> done**. The personal device build (part G) has not started.
 
 This guide is written while the work happens. Every step marked **done** happened on our phone, with
 what we saw. Every step marked **not yet done** is what comes next, written from Magisk's official
@@ -449,7 +449,7 @@ Right after the flash, the phone **disappears from the computer's USB** (P17).
 
 ### Part E — Set up Android 11 (in progress)
 
-#### Step 20 — First start after the flash: warning screen, boot loop, factory reset by hand · in progress
+#### Step 20 — First start after the flash: warning screen, boot loop, factory reset by hand · done 21:38
 
 **What happened on our run:**
 
@@ -512,7 +512,8 @@ Right after the flash, the phone **disappears from the computer's USB** (P17).
 4. In the recovery screen, photograph it first. **Volume** keys move the highlight, **Power** selects.
    **Do not select "Try again"**: it is highlighted when the screen opens, and it restarts the same
    loop. Press **Volume Down once** to highlight **Factory data reset**, then **Power**.
-   *(Our run, from here on: not yet done.)*
+   *(Our run: the owner's description of the next screens is not in yet. Moves 5 to 7 are what our
+   team told him to expect.)*
 5. A confirmation screen should ask to erase all user data. The highlight may start on **Cancel**.
    Move to **Factory data reset**, read the line, then **Power**.
 6. Wait for the erase to finish ("Data wipe complete" or similar). If a menu comes back instead of a
@@ -522,7 +523,9 @@ Right after the flash, the phone **disappears from the computer's USB** (P17).
    comes at step 23.
 
 **Check:** the Android 11 welcome screen appears, and `lsusb` on the computer shows the phone again
-(`04e8:6860`). Not yet reached on our run.
+(`04e8:6860`). On our run the computer saw the phone return at **21:38:50**, about 2 minutes after
+the recovery screen, as `SAMSUNG_Android` in MTP mode. After two hours of silence, that was the first
+sign the loop was over. adb still sees nothing at this point: USB debugging is off again (P11).
 
 #### Step 21 — Android 11 setup · not yet done
 
@@ -749,7 +752,7 @@ and go to the real recovery menu to do the factory reset by hand (step 20). Ther
 showed the question: "Can't load Android system. Your data may be corrupt", with **Try again**
 highlighted. Try again restarts the loop. **Factory data reset** is the one to choose. Our team's reading is
 that the data wipe the CSC flash should cause did not run, so Android 11 restarts on the old
-Android 9 data. Not yet confirmed: this entry will say whether the manual reset fixed the loop.
+Android 9 data. After the reset, Android 11 started within about 2 minutes (21:38:50).
 
 ---
 
