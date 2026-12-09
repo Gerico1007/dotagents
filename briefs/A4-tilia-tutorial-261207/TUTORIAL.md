@@ -1,11 +1,12 @@
 # Rooting a Samsung Galaxy A20 (SM-A205W) with Magisk — a guide from one real run
 
-> **Status — COMPLETE.** Root confirmed on Android 11 at 2026-12-07 22:27 EST:
+> **Status — rooting COMPLETE; part G in progress.** Root confirmed on Android 11 at 2026-12-07 22:27 EST:
 > `adb shell su -c id` answers `uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0`,
 > Magisk `31.1:MAGISK:R`, bootloader unlocked. Steps 1 to 25 are done, except two checks marked
 > "not done on our run" (the FRP screen after the second wipe, and a normal start without root).
-> Final chapter (section 8, living with the rooted phone) added at 23:05. The personal device build
-> (part G) started the same night as a separate stage and is not covered here.
+> **Part G** (building on top: Linux inside the phone, an editable home screen, a Muse gadget) is
+> documented from the building session up to **2026-12-09 00:52**: steps 26 to 31 done or partly
+> done, step 32 in progress.
 
 This guide was written while the work happened, from the session that drove the phone. Every step
 marked **done** happened on our phone, with what we saw. Anything marked **not done on our run** comes
@@ -75,7 +76,7 @@ same model.
 | D. Flash the patched firmware | 18–19 | **wipe 2**, Android 9 → 11 | done |
 | E. Set up Android 11 | 20–22 | no | done |
 | F. Start with root and finish Magisk | 23–25 | no | done |
-| G. Build the personal device on top | later | no | separate stage, started 2026-12-07 night |
+| G. Build on top of the root | 26–32 | no | in progress, documented to 2026-12-09 00:52 |
 
 The one rule that shapes everything after part D: **a normal start has no root.** Anything you build
 on top must work without root and use root only as an extra.
@@ -653,24 +654,163 @@ and run `adb shell su -c id` again. It should fail, because a normal start has n
 start again through the recovery partition (step 23) to get root back. This tells you how your phone
 behaves after a power cut before you build anything on it.
 
-### Part G — Build the personal device on top (separate stage, started 2026-12-07 night)
+### Part G — Build on top of the root (in progress, documented from the building session)
 
-Not covered by this guide. It started the same night, in a separate session, with this guide as its
-history. Our plan: a simple home screen with a few big buttons. One opens the owner's personal AI
-agent app, others run Termux commands or open tools, and the owner can change the buttons, the look
-and the behaviour himself. Root is used to replace the launcher and remove the apps the owner does
-not want.
+Part G started on 2026-12-07 at 23:03, in a separate session that drives the phone over adb from a
+Linux computer. This guide records what that session did and measured, up to 2026-12-09 00:52.
+The goal: a phone that runs a real Linux, shows a home screen the owner edits himself, and acts as a
+device for Meta's personal AI agent **Muse**, using Meta's open-source Muse Gadget SDK.
 
-Its constraints come from parts D to F: it must work after a normal start, without root (P5), and it
-must handle a restart, including the PRESS POWER KEY TO CONTINUE screen at every start (P21).
-Section 8 lists how the phone starts in each case.
+Everything in this part was done **without rebooting the phone** (P21): it stayed plugged in, in root
+mode, for more than 25 hours.
+
+#### Step 26 — Keep the phone awake and reachable · done
+
+**Do:** keep it plugged in, with **Developer options → Stay awake** on. Check from the computer:
+
+```bash
+adb shell settings get global stay_on_while_plugged_in   # 7 = stays awake on any charger
+adb shell dumpsys power | grep mStayOn                     # mStayOn=true
+```
+
+Do not reboot it from a script, and do not reboot it while nobody can press Power on the warning
+screen (P21). Ours stayed up from 2026-12-07 22:20 through the whole of part G.
+
+#### Step 27 — Install apps from F-Droid with adb · partly done, Termux blocked
+
+**Do:** download the APKs from F-Droid on the computer, keep their checksums, then
+`adb install -r -g <file>.apk` for each.
+
+**See (2026-12-07 23:06):** Termux:API 0.53.0, Termux:Widget 0.15.0 and Tailscale 1.104.7 installed.
+**Termux, Termux:Boot and Termux:Styling did not:** Google Play Protect showed "Unsafe app blocked …
+built for an older version of Android" on the phone, and `adb install` waited on that dialog until it
+was killed after 4 minutes (P27). As of 2026-12-09 these three are still not installed.
+
+**Check:** `adb shell pm list packages | grep -E 'termux|tailscale'`.
+
+#### Step 28 — A full Linux inside the phone, with root · done 2026-12-07 23:19
+
+This needs root, so it runs only after a start through the recovery partition (step 23).
+
+**Do**, from the computer:
+
+1. Download **Ubuntu Base** for arm64 (ours: `ubuntu-base-24.04.5-base-arm64.tar.gz`, 30 MB, from
+   `cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/`) and push it:
+   `adb push ubuntu-base-24.04.5-base-arm64.tar.gz /data/local/tmp/`
+2. Unpack it into a folder under `/data` with Magisk's own busybox (ours: `/data/muse/ubuntu`):
+
+   ```bash
+   adb shell su -c "mkdir -p /data/muse/ubuntu && cd /data/muse/ubuntu && \
+     /data/adb/magisk/busybox tar -xzf /data/local/tmp/ubuntu-base-24.04.5-base-arm64.tar.gz"
+   ```
+
+3. Give the Linux side a name server, a hosts file and Android's network groups (P29):
+
+   ```
+   /etc/resolv.conf                         nameserver 1.1.1.1 / nameserver 8.8.8.8
+   /etc/hosts                               127.0.0.1 localhost
+   /etc/apt/apt.conf.d/01-android-sandbox   APT::Sandbox::User "root";
+   groupadd -g 3003 aid_inet; groupadd -g 3004 aid_net_raw; groupadd -g 1003 aid_graphics
+   usermod -a -G aid_inet,aid_net_raw root
+   ```
+
+4. Enter it with a small script that mounts `proc`, `sys`, `dev`, `dev/pts`, a `dev/shm` tmpfs and
+   the shared storage (`/data/media/0`) into the folder, then runs `busybox chroot` with a clean
+   environment. Ours is 50 lines; it also has `--mount` and `--umount`. Run it as
+   `adb shell su -c /data/muse/bin/muse-linux`.
+5. Inside: `apt-get update && apt-get install git python3 python3-venv curl ca-certificates tmux …`.
+   For Node, unpack the official `node-v22.x-linux-arm64.tar.xz` into `/usr/local`, after checking
+   it against the `SHASUMS256.txt` published beside it.
+
+**See:** `uname -a` inside the Linux answered
+`Linux localhost 4.4.177-21984420 #1 SMP PREEMPT … aarch64 GNU/Linux`. Installed: git 2.43.0,
+Node 22.23.5, npm 10.9.9, Python 3.12.3, tmux 3.4, OpenSSL 3.0.13. The whole Linux took 1.0 GB.
+
+**Check:** `adb shell su -c "/data/muse/bin/muse-linux 'uname -m; node -v; python3 --version'"`
+answers `aarch64` and the versions. After a reboot the files stay, the mounts do not: the script
+remounts them each time it is run.
+
+#### Step 29 — A home screen the owner can edit · done 2026-12-07 23:27
+
+**Do:**
+
+1. A web page with big buttons, described by one JSON file: each button is
+   `{"label", "emoji", "color", "href"}`. A 40-line Node server with no dependencies serves it on
+   `http://127.0.0.1:8700`, inside the Linux of step 28.
+2. A small Android app (about 120 lines of Java) that only shows that page in a WebView, opens
+   `app:<package>` links as apps, reloads when you come back to it, and declares itself as a
+   **home** app (`category.HOME` in its manifest). It is built on the computer **without Gradle**:
+   `aapt2`, `javac`, `d8`, `zipalign`, `apksigner` from the Android SDK build-tools (P34). Result:
+   a 21 KB APK. `adb install -r muse-home.apk`.
+
+**See:** the app open on the phone with 12 big buttons, a clock, and a green dot on every local
+service that answers. Changing a button = editing the JSON file; no rebuild.
+
+**Not done, needs a person:** making it the default home (P32), and Chrome's first-run screen,
+which blocks every button that opens a web page in Chrome (P28).
+
+#### Step 30 — One command to bring everything back after a root start · done
+
+**Do:** one script, run as root from the computer, that mounts the Linux and starts each service in
+its own `tmux` session only if it is not already running:
+`adb shell su -c /data/muse/bin/muse-up` (and `… muse-up status` to list what runs).
+
+A Magisk boot script (`/data/adb/service.d/*.sh`, run late in a root-mode start) that would call it
+automatically was **written but not installed** (P33).
+
+#### Step 31 — Make the phone a Muse gadget with Meta's SDK · done 2026-12-08 20:21
+
+The SDK is `github.com/facebookincubator/muse-gadget-sdk`, Linux part in `linux/`. Read its
+`linux/README.md`, `linux/AGENTS.md` and `linux/install.sh` before running anything: the installer
+wants root, a non-root account for the agent's commands, apt packages including BlueZ, a pinned
+`uv` and a venv in `/opt/musegadget`, a systemd/OpenRC/dinit service, and a Bluetooth LE adapter for
+pairing.
+
+**Do:**
+
+1. Inside the Linux of step 28, as root:
+   `bash install.sh --from . --run-as muse --no-pair --yes` (ours ended with exit 0). The account
+   that runs the agent's commands (ours: `muse`, uid 8100) must be in group 3003 to have network
+   (P29), and must not be root: the installer refuses root.
+2. There is no init system in the chroot (P31). Run `musegadget run --run-as muse` in a loop that
+   restarts it after 5 seconds and stops on exit code 78, inside a `tmux` session.
+3. **Pairing cannot happen on the phone** (P30). Pair from another Linux machine that has Bluetooth
+   LE, wearing the phone's identity, as the SDK documents for boards without a radio
+   (`linux/docs/raspberry-pi-2-headless.md`):
+   - On that machine, BlueZ needs `ExchangeMTU = 256` under `[GATT]` in
+     `/etc/bluetooth/main.conf` (keep a copy of the original), then restart Bluetooth.
+   - Copy the phone's `identity.json` to that machine, run `musegadget pair` there (a 10-minute
+     window), and add the device in the Muse app (Settings → Devices → Add Device). The phone running
+     the Muse app must be within about 10 m of **that machine**, not of the gadget.
+   - Copy `identity.json`, `pairing.json` and `sdk_token` into the gadget's
+     `/var/lib/musegadget/` (mode 0600, owner root), start the loop, and wait for the log line
+     `registered with the Muse`. Then delete the pairing from the helper machine.
+4. The SDK token is created by the owner at gadgets.muse.ai (Account → SDK tokens). Ours never went
+   through a chat, a command line or a log: a helper script read it at a hidden prompt and sent it to
+   the phone through adb's standard input into `su`.
+
+**See:** `registered with the Muse` at 2026-12-08 20:21:11. The connection dropped and was
+re-established on its own at 20:52:51, without restarting the process. By 21:49 the agent had run 19
+commands on the phone, all as `muse`, all exit 0, with 0 restarts and 0 errors in the log.
+
+**Check:** `musegadget info` → `paired: yes`; `musegadget doctor` → pairing, token, API and root
+certificates OK. Its "Service FAIL" line only means it looked for systemd (P31). A good end-to-end
+test is to ask the agent to run `uname -m` on the gadget: the phone answers `aarch64`, an ordinary PC
+would answer `x86_64`.
+
+#### Step 32 — Keep the agent's account away from your keys · in progress 2026-12-09 00:52
+
+After a git clone with private SSH keys was set up in the same account the agent's commands run as,
+the building session pointed out that one command from the agent could read those keys (P35). The
+owner approved moving the keys and the clone to a separate account that the agent does not run as.
+That move was under way at 00:52. This entry will say how it ended.
 
 ---
 
 ## 6. Pitfalls
 
 `P` stands for pitfall. P1–P12 and P25–P26 were recorded by the team that ran the phone; P13–P24
-were added by the observer from the same run. P20 is the only entry we have not lived: it comes from Magisk's
+were added by the observer from the same run; P27–P35 come from the session that built part G. P20 is the only entry we have not lived: it comes from Magisk's
 guide and concerns life after root. Each entry is dated with the time it was found.
 
 ### P1 — Back up before anything, and checksum it · 2026-12-07 17:25
@@ -881,6 +1021,82 @@ older guides that expect the app (or a small stub of it) to come back are out of
 yourself after the setup and before the first start with Magisk: `adb install Magisk-v31.1.apk`
 (step 22). Without the app there is no "Requires additional setup" dialog (step 24) and no
 Superuser tab to grant root in (step 25). Keep the same APK file you used for patching (P15).
+
+### P27 — Play Protect blocks Termux, and `adb install` just hangs · 2026-12-07 23:06
+
+Termux, Termux:Boot and Termux:Styling (from F-Droid) target an older Android (SDK 28). On Android 11
+with Google Play, installing them by `adb install` makes **Play Protect** show "Unsafe app blocked …
+built for an older version of Android" **on the phone**, and the computer's `adb install` waits on
+that dialog with no message until it is killed. Other F-Droid apps (Termux:API, Termux:Widget,
+Tailscale) installed normally. The two ways through both belong to the person who owns the phone:
+install it on the phone and tap **Install anyway** under **More details**, or turn off Play
+Protect's check of adb installs. In our run, the building session's own safety layer refused to
+switch that check off or to tap through the dialog on the owner's behalf, and it was right to: that
+is the owner's choice. When an install from the computer hangs, look at the phone's screen.
+
+### P28 — Chrome's first-run screen blocks every web link · 2026-12-07 23:24
+
+After a wipe, Chrome opens on its welcome screen and asks a person to accept Google's terms. Until
+someone does, any button or link that opens a page in Chrome stops there. A home screen shown in its
+own WebView (step 29) does not need Chrome. Open Chrome once yourself after the setup.
+
+### P29 — Inside a chroot, Linux users need Android's network group · 2026-12-07 23:19
+
+Android lets a process open network sockets only if it belongs to the group **inet (3003)** (and
+raw sockets with **net_raw (3004)**). A Linux userland inside the phone does not know these groups.
+We created them (`aid_inet`, `aid_net_raw`, plus `aid_graphics` 1003), added root to them, put the
+agent's account in `aid_inet`, and told apt to download as root (`APT::Sandbox::User "root"`)
+because apt's own download user is not in 3003. With that in place, apt, git and the agent's
+account all reached the network (measured). Without it, expect "permission denied" on sockets for
+every non-root user.
+
+### P30 — The phone's kernel has no Linux Bluetooth · 2026-12-08 18:01
+
+The A20's kernel (4.4.177) is built without Linux Bluetooth support: no `/sys/class/bluetooth`, no
+BLUETOOTH in `/proc/net/protocols`, no HCI device, and as root inside the Linux
+`socket(AF_BLUETOOTH, SOCK_RAW, BTPROTO_HCI)` fails with `[Errno 97] Address family not supported by
+protocol`. The radio belongs to Android's own Bluetooth stack. **Root does not change this.** So
+nothing in the Linux side can use Bluetooth LE: the Muse gadget pairing had to be done on another
+Linux machine and moved to the phone (step 31).
+
+### P31 — No init system in a chroot · 2026-12-08 17:57
+
+A chroot has no systemd, OpenRC or dinit running. Installers that want a service (the Muse Gadget
+SDK's included) install the unit file and do not start it. Run the program yourself in a loop
+inside `tmux`, and restart that loop after every root start (step 30). Health checks that look for
+systemd will report the service as failed while it is running fine; read the program's own log.
+
+### P32 — Two home apps: Android asks, and only a person can answer · 2026-12-07 23:29
+
+Installing a second home app (step 29) does not make it the default. Android shows its chooser
+(One UI Home or the new app) the next time someone presses Home, and choosing **Always** needs a
+finger on the phone. Until then the phone keeps its old home, and the new one is an icon in the app
+drawer.
+
+### P33 — Do not arm a boot script you have never run, with nobody at the phone · 2026-12-07 23:24
+
+A Magisk boot script (`/data/adb/service.d/`) runs at every root-mode start. On this phone every
+start already waits for a person on PRESS POWER KEY TO CONTINUE (P21). If a new boot script goes
+wrong, the phone may not come back where the computer can reach it, and nobody is there to recover
+it. We wrote the script and left it out of `service.d` until a time when someone can watch the first
+start.
+
+### P34 — Building an APK without Gradle: use recent build-tools · 2026-12-07 23:26
+
+`d8` from Android SDK build-tools **34.0.0** crashed on our classes ("Compilation failed with an
+internal error", `NullPointerException` inside R8 8.2.2) when they were compiled by a recent `javac`.
+The same build with build-tools **36.1.0** worked at once and gave a 21 KB APK. If `d8` fails with an
+internal error, try a newer build-tools before changing your code.
+
+### P35 — The agent's account could read the private keys · 2026-12-08 23:15
+
+A git clone with two private SSH keys was set up in the same Linux account that the Muse agent's
+commands run as. File permissions (`-rw------- muse:muse`) protected the keys from other accounts
+but not from the agent: one command could have read them. Also, both were account-wide GitHub keys,
+not keys for a single repository. "The keys never leave the phone" was true only because everyone
+agreed to it. Keep credentials in an account the agent does not run as, and prefer keys limited to
+one repository (GitHub "deploy keys"). The move to a separate account was approved and under way on
+2026-12-09 (step 32).
 
 ---
 
