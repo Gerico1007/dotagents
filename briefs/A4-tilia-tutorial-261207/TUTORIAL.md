@@ -5,8 +5,8 @@
 > Magisk `31.1:MAGISK:R`, bootloader unlocked. Steps 1 to 25 are done, except two checks marked
 > "not done on our run" (the FRP screen after the second wipe, and a normal start without root).
 > **Part G** (building on top: Linux inside the phone, an editable home screen, a Muse gadget) is
-> documented from the building session up to **2026-12-09 00:52**: steps 26 to 31 done or partly
-> done, step 32 in progress.
+> documented from the building session up to **2026-12-09 00:55**: steps 26 to 32 done, except
+> Termux (blocked by Play Protect, P27) and the default home choice (P32), which wait for a person.
 
 This guide was written while the work happened, from the session that drove the phone. Every step
 marked **done** happened on our phone, with what we saw. Anything marked **not done on our run** comes
@@ -76,7 +76,7 @@ same model.
 | D. Flash the patched firmware | 18–19 | **wipe 2**, Android 9 → 11 | done |
 | E. Set up Android 11 | 20–22 | no | done |
 | F. Start with root and finish Magisk | 23–25 | no | done |
-| G. Build on top of the root | 26–32 | no | in progress, documented to 2026-12-09 00:52 |
+| G. Build on top of the root | 26–32 | no | in progress, documented to 2026-12-09 00:55 |
 
 The one rule that shapes everything after part D: **a normal start has no root.** Anything you build
 on top must work without root and use root only as an extra.
@@ -657,7 +657,7 @@ behaves after a power cut before you build anything on it.
 ### Part G — Build on top of the root (in progress, documented from the building session)
 
 Part G started on 2026-12-07 at 23:03, in a separate session that drives the phone over adb from a
-Linux computer. This guide records what that session did and measured, up to 2026-12-09 00:52.
+Linux computer. This guide records what that session did and measured, up to 2026-12-09 00:55.
 The goal: a phone that runs a real Linux, shows a home screen the owner edits himself, and acts as a
 device for Meta's personal AI agent **Muse**, using Meta's open-source Muse Gadget SDK.
 
@@ -798,12 +798,38 @@ certificates OK. Its "Service FAIL" line only means it looked for systemd (P31).
 test is to ask the agent to run `uname -m` on the gadget: the phone answers `aarch64`, an ordinary PC
 would answer `x86_64`.
 
-#### Step 32 — Keep the agent's account away from your keys · in progress 2026-12-09 00:52
+#### Step 32 — Keep the agent's account away from your keys · done 2026-12-09 00:52
 
-After a git clone with private SSH keys was set up in the same account the agent's commands run as,
-the building session pointed out that one command from the agent could read those keys (P35). The
-owner approved moving the keys and the clone to a separate account that the agent does not run as.
-That move was under way at 00:52. This entry will say how it ended.
+**Why:** a git clone with private SSH keys had been set up in the same Linux account the Muse
+agent's commands run as, so one command from the agent could have read those keys (P35). The owner
+approved moving them.
+
+**Do**, as root inside the Linux:
+
+1. Create a separate account that the agent does not run as, with its home closed to others and
+   Android's network group (P29):
+   `useradd -u 8101 -U -m -s /bin/bash -G aid_inet <name> && chmod 0700 /home/<name>`
+2. Move the key pair and the clone into it, `chown` them to the new account, key mode 600.
+3. Use the system's own `ssh` (`/usr/bin/ssh` from Ubuntu's `openssh-client`, owned by root), not an
+   `ssh` program kept in the agent's account: a program the agent can write could be replaced.
+4. Fetch github.com's host key and compare it with the fingerprint GitHub publishes before trusting
+   it (`ssh-keyscan -t ed25519 github.com | ssh-keygen -lf -` →
+   `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`).
+5. Before the new account uses the moved clone, check what the agent's account could have left in
+   it: `.git/hooks` (anything not `*.sample`), `git config --list --local`, and `filter=` lines in
+   `.gitattributes`. Ours had none. Then point `core.sshCommand` at `/usr/bin/ssh` and the new key.
+
+**Check:**
+
+```bash
+ssh -T git@github.com        # as the new account: "Hi <account>! You've successfully authenticated"
+git fetch && git status -sb   # ## main...origin/main
+ls /home/<name>               # as the agent's account: "Permission denied"
+```
+
+Ours gave exactly these three answers at 00:52, and the change was committed to the device's own
+repository. **Still open:** the keys that remain are account-wide GitHub keys, not keys for one
+repository (P35).
 
 ---
 
@@ -1095,8 +1121,8 @@ commands run as. File permissions (`-rw------- muse:muse`) protected the keys fr
 but not from the agent: one command could have read them. Also, both were account-wide GitHub keys,
 not keys for a single repository. "The keys never leave the phone" was true only because everyone
 agreed to it. Keep credentials in an account the agent does not run as, and prefer keys limited to
-one repository (GitHub "deploy keys"). The move to a separate account was approved and under way on
-2026-12-09 (step 32).
+one repository (GitHub "deploy keys"). Fixed for one of the two keys on 2026-12-09 00:52 by moving it
+and its clone to a separate account (step 32). The account-wide scope of both keys is still open.
 
 ---
 
