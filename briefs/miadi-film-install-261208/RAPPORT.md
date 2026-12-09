@@ -90,7 +90,26 @@ All present: `xvfb-run`, `Xvfb`, `import`, `xdotool`, `wmctrl`, `pactl`, `dbus-r
 
 ## Blockers
 
-None.
+None for the install.
+
+## Smoke test, 2026-12-09
+
+A synthetic 6 s video (3 s red, 3 s blue, one tone throughout) in the session scratchpad, no episode touched.
+
+| step | result |
+|---|---|
+| `scenes_to_kdenlive.py` (default 6 s pause) | 2 scenes, 1 black, 12.0 s timeline |
+| `verify_timeline.py` (melt render) | `12.010 s, 1 blacks of [6.0] s, 1 silences of 5 s or more, ok`, exit 0 |
+| `kdenlive_check.sh` from this account's shell | Kdenlive segfault, `NOT SAVED`, exit 1 |
+| `kdenlive_check.sh` with `env -u QT_XCB_GL_INTEGRATION -u QT_DEBUG_PLUGINS` | saved, 3 tracks, 3 named clips, exit 0. Screenshot shows both scenes, the black, its guide and the empty "Music (later)" track |
+
+### Found
+
+- F1. **Kdenlive crashes when started from a shell where conda base is active.** `/opt/anaconda3/etc/conda/activate.d/qt-main_activate.sh` exports `QT_XCB_GL_INTEGRATION=none`. Kdenlive inherits it, gets no OpenGL (`Cannot create platform OpenGL context, neither GLX nor EGL are enabled`) and segfaults. Xvfb itself has GLX (llvmpipe, Mesa 25.2.8). This hits `kdenlive_check.sh` and `/in-the-program`, which both start Kdenlive from the agent's shell. Workaround now: start Claude for film work with `env -u QT_XCB_GL_INTEGRATION claude`. Lasting fix belongs in the kit: the plugin scripts unset the variable before starting Kdenlive.
+- F2. **`verify_timeline.py` fails every pause under 5 s.** Its `silencedetect` uses a fixed `d=5`, so a 2 s pause reports `sound under the black` even when the black is correct. `scenes_to_kdenlive.py --pause` accepts any value. The default 6 s pause is unaffected.
+- F3. **`kdenlive_check.sh` reports `0 guides` on Kdenlive 23.08.** It counts `kdenlive:docproperties.guides`. Kdenlive 23.08 moves them to `kdenlive:sequenceproperties.guides` on save, where the guide is present. Reading error only.
+
+F1 to F3 are issue candidates for jgwill/miadi-orchestration-kit. Not opened: this mission excludes publishing.
 
 ## Notes, not blockers
 
