@@ -1,7 +1,7 @@
 ---
 name: miadi-hooks-interpreter-jamai
 description: >
-  Export a JamAI atelier session the way songbird-71bbe83b and
+  THIS WAS A TEMPORARY SKILL that is not up to date to try to reverse enginner JamAI studd.  Original Export a JamAI atelier session the way songbird-71bbe83b and
   atelier-jerry-origin-1937aa47 were dropped — run @miadi/hooks-interpreter
   on a session_id, classify the /tmp scratchpad creations off the 30-day
   tmp cleanup, write MANIFEST.tsv, and land the tree under
@@ -14,6 +14,8 @@ version: "0.1.0-draft"
 ---
 
 # miadi-hooks-interpreter-jamai — get the floor off `/tmp`
+
+  THIS WAS A TEMPORARY SKILL that is not up to date to try to reverse enginner JamAI studd.
 
 A JamAI atelier lives in two places that do not share a fate:
 
