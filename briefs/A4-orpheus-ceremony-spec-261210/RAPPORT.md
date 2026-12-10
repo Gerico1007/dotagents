@@ -40,7 +40,7 @@ H1 le terme pour une définition de persona (côté Iggy). H2 la clé du side ch
 
 ## PDE
 
-Douze ambiguïtés relevées par la décomposition, toutes réglées par les faits : la PR va vers jgwill (convention du fork), la spec est en anglais comme le kit, les chemins d'assembly-teams et du watcher ont été lus, les types de cérémonie sont ceux du code, le terme de persona est un nom provisoire, le relais par tmux est sourcé dans l'archive de Sugi, la propriété du bloc 250 à 259 est citée des deux côtés, l'archive de Sugi existait à 11 h 50. `miaco` 0.20.14 n'a pas `settle`, donc ces réglages sont écrits ici.
+Douze ambiguïtés relevées par la décomposition, toutes réglées par les faits : la PR va vers jgwill (convention du fork), la spec est en anglais comme le kit, les chemins d'assembly-teams et du watcher ont été lus, les types de cérémonie sont ceux du code, le terme de persona est un nom provisoire, le relais par tmux est sourcé dans l'archive de Sugi, la réservation du bloc 250 à 259 est citée dans les mots de William (carte F19), l'archive de Sugi existait à 11 h 50. `miaco` 0.20.14 n'a pas `settle`, donc ces réglages sont écrits ici.
 
 ## JamAI
 
