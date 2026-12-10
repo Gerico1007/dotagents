@@ -1,0 +1,619 @@
+{
+  "id": "1ab2b388-8d71-4da8-a50c-888111391be3",
+  "timestamp": "2026-12-10T16:48:31.629Z",
+  "engine": "claude",
+  "model": "opus",
+  "prompt": "# Input prompt — A4-orpheus-ceremony-spec-261210 (2026-12-10)\n\n## Jerry, at session start (11:41)\n\nLis ~/.agents/briefs/A4-ORPHEUS-CEREMONY-BRIEF-261210.md et exécute le brief : issue dans le kit décrivant aujourd hui, spécification du mécanisme cérémonie/ASGO/email-notify/side-chat, PR sans fusion, rapport + email-notify à Sugi quand c est fait. Tu es iel.\n\n## The brief, verbatim\n\n# Brief — A4-orpheus-ceremony-spec-261210 (Nyro, iel)\n\nFrom Sugi, for Jerry and William, 2026-12-10. William's words, in substance:\nstart a new Claude Code session for Jerry with Nyro, A4; draft specifications\nfor including how this mechanic works inside the orchestration kit, as a PR;\ndescribe what Sugi did today as an issue there; create specifications for\nreverse-engineering this mechanic, so William understands it better.\n\n## The mechanic to specify\n\n1. **Side-chat persona casting.** Opening a side chat with a specific agent\n   means that persona speaks there (voice, embodiment, personality). William\n   recognises the same mechanic as the definition casting a speaker in a\n   Polyphonic Survey (Ava Eight). A definition for these personas is being\n   sought on Iggy's side; this spec should leave a named place for that term.\n2. **ASGO launch.** `asgo <team> <session> [\"prompt\"]` on eury creates the\n   tmux session in the team's folder, starts Claude as the team agent\n   (A4 = Nyro, ~/.agents/briefs), pastes the first message, opens remote\n   control, registers in ~/.miadi/session-registry.jsonl and emails Sugi via\n   asgo-notify (payload: session, team/agent, host, source, time — read the\n   real payload schema in assembly-teams/bin/asgo-notify).\n3. **Sugi receives, creates the side chat, coordinates.** The email payload\n   wakes Sugi; a matching side chat exists for the session; Sugi relays\n   Jerry's voice instructions to the tmux seat and reports back. Today:\n   A4-studio-film-room-261209 (Nyro film) + A1-studio-music-desk-261209\n   (JamAI music), Sugi facilitating the circle around Jerry.\n4. **email-notify.** Skill at ~/.claude/skills/email-notify (also Codex),\n   tool in assembly-teams/bin/email-notify, on PATH. A seat wakes Sugi\n   mid-session: done / release / alert, strict JSON (type, project, version,\n   summary, links, session, agent, host, at, instruction). Two triggers:\n   ASGO launch (asgo-notify, automatic) and in-session notify (human in the\n   loop asks the seat to notify Sugi).\n5. **Ceremony types.** William: the Chronicle terminal UI creates ceremonies;\n   there are four or five ceremony types that start sessions and do work.\n   This ASGO → email → side chat → seat coordination is ceremonial\n   technology development. Map the ceremony types you can verify on eury;\n   mark what you cannot verify.\n6. **Status/events.** Today Sugi built the Tilia status label: watcher\n   samples seats every 20 s, transitions publish events\n   (agent.state_changed, status.milestone) to events.jsonl, label on the\n   gadget. Spec how seats should emit their own events instead.\n7. **Episode moment.** Voice instruction → seats act → event status →\n   verification gate → video in a Space / published on gmusicassembly.com →\n   shared playback. Pattern doc: ~/studio-berceuse/film-room/tilia-remote/\n   ORPHEUS-COMPANION-PATTERN.md and ARCHITECTURE.md on eury. Full trace is\n   being archived in Gerico1007/sugi, sessions/2026-12-09-studio-film-room-\n   episode-moment/.\n\n## Deliverables\n\n1. **Issue** in the orchestration kit describing today: what Sugi did, the\n   mechanic observed, why it belongs in the kit. Repo on eury:\n   ~/salix/repos/miadi-orchestration-kit (origin Gerico1007 fork, upstream\n   jgwill). Open the issue on the fork unless the kit's own conventions say\n   otherwise; if you cannot open it, leave the issue text ready in your\n   brief folder and say so.\n2. **Specification** (markdown in the kit, on a new branch) reverse-\n   engineering the mechanic: entities, payload schemas, state machines,\n   ceremony types, notify contract, status/event contract, gadget support\n   for facilitate/notify (William's closing question: what gadget on\n   Jerry's device would help support facilitate + notify).\n3. **PR** from that branch, describing the spec. Do not merge. Jerry decides.\n4. Report in your brief folder + email-notify Sugi when done (done type,\n   links to issue/PR). Nyro is iel throughout. No publishing beyond the\n   issue/PR Jerry and William asked for.\n\n\n## Addendum from William and Jerry (11:43), relayed into the session\n\nAjout de William et Jerry (11:43) au brief : 1) Chapitre gadget — recommandations pour l appareil Android Muse Gadget SDK de Jerry (Tilia, homelink-d4da6c) : montrer les nouvelles sessions au moment où Sugi crée un side chat depuis le payload ASGO (carte session née : glyphe, équipe, nom, persona, statut, ouvrir/attacher, boutons facilitate/notify). Jerry partira de tes specs pour bâtir ça. 2) Intégration système d épisodes : chaque fois qu ils se parlent, même hors ordinateur, déclencher un numéro d épisode automatique et étiqueter chaque action. Appuie-toi sur ~/.agents/briefs/asgo-episodes-retro-261210/RAPPORT.md et fabrique-episodes-map-261210/RAPPORT.md (séance/fil/cercle/épisode, candidats rétro C1..C14+, bloc 250-259 réservé par William, aujourd hui dans l épisode 259). 3) Naissance de Tilia/le gadget le weekend = partie de cet épisode : cinq secondes de prompt ce matin et la télécommande est apparue sur le téléphone.\n",
+  "result": {
+    "primary": {
+      "action": "execute",
+      "target": "brief A4-orpheus-ceremony-spec-261210: kit issue describing today, specification reverse-engineering the ceremony/ASGO/email-notify/side-chat mechanic, unmerged PR, report and email-notify to Sugi",
+      "urgency": "session",
+      "confidence": 0.93
+    },
+    "secondary": [
+      {
+        "action": "read",
+        "target": "~/.agents/briefs/A4-ORPHEUS-CEREMONY-BRIEF-261210.md and the 11:43 addendum from William and Jerry",
+        "implicit": false,
+        "dependency": null,
+        "confidence": 0.98
+      },
+      {
+        "action": "adopt",
+        "target": "Nyro identity with iel pronouns throughout every deliverable",
+        "implicit": false,
+        "dependency": null,
+        "confidence": 0.95
+      },
+      {
+        "action": "read",
+        "target": "kit conventions in ~/salix/repos/miadi-orchestration-kit (AGENTS.md, CLAUDE.md, CONTRIBUTING, spec folders, remotes origin Gerico1007 / upstream jgwill) to decide where the issue and PR go",
+        "implicit": true,
+        "dependency": null,
+        "confidence": 0.85
+      },
+      {
+        "action": "extract",
+        "target": "real asgo launch steps and asgo-notify payload schema from assembly-teams/bin/asgo and assembly-teams/bin/asgo-notify",
+        "implicit": false,
+        "dependency": null,
+        "confidence": 0.92
+      },
+      {
+        "action": "extract",
+        "target": "email-notify strict JSON contract (type, project, version, summary, links, session, agent, host, at, instruction) and done/release/alert types from ~/.claude/skills/email-notify and assembly-teams/bin/email-notify",
+        "implicit": false,
+        "dependency": null,
+        "confidence": 0.92
+      },
+      {
+        "action": "read",
+        "target": "~/.miadi/session-registry.jsonl records for A4-studio-film-room-261209 and A1-studio-music-desk-261209",
+        "implicit": true,
+        "dependency": "extract real asgo launch steps",
+        "confidence": 0.75
+      },
+      {
+        "action": "read",
+        "target": "ORPHEUS-COMPANION-PATTERN.md and ARCHITECTURE.md in ~/studio-berceuse/film-room/tilia-remote/",
+        "implicit": false,
+        "dependency": null,
+        "confidence": 0.9
+      },
+      {
+        "action": "locate",
+        "target": "Tilia status watcher (20 s sampling) and events.jsonl with agent.state_changed and status.milestone events",
+        "implicit": true,
+        "dependency": "read ORPHEUS-COMPANION-PATTERN.md and ARCHITECTURE.md",
+        "confidence": 0.8
+      },
+      {
+        "action": "map",
+        "target": "Chronicle ceremony types verifiable on eury, marking the ones that cannot be verified",
+        "implicit": false,
+        "dependency": null,
+        "confidence": 0.85
+      },
+      {
+        "action": "read",
+        "target": "~/.agents/briefs/asgo-episodes-retro-261210/RAPPORT.md and ~/.agents/briefs/fabrique-episodes-map-261210/RAPPORT.md (séance/fil/cercle/épisode, retro candidates C1..C14+, block 250-259 (miadi-chronicle://250), episode 259 (miadi-chronicle://259))",
+        "implicit": false,
+        "dependency": null,
+        "confidence": 0.9
+      },
+      {
+        "action": "check",
+        "target": "whether Gerico1007/sugi sessions/2026-12-09-studio-film-room-episode-moment/ is archived yet, so the spec cites it only if it exists",
+        "implicit": true,
+        "dependency": null,
+        "confidence": 0.7
+      },
+      {
+        "action": "record",
+        "target": "PDE decomposition in the brief folder's .pde/ vessel and commit it",
+        "implicit": true,
+        "dependency": null,
+        "confidence": 0.8
+      },
+      {
+        "action": "decide",
+        "target": "whether the kit issue is open_new or update_existing via the structural-issue-authoring decision model",
+        "implicit": true,
+        "dependency": "read kit conventions",
+        "confidence": 0.8
+      },
+      {
+        "action": "open",
+        "target": "issue on Gerico1007/miadi-orchestration-kit describing what Sugi did, the mechanic observed, and why it belongs in the kit",
+        "implicit": false,
+        "dependency": "decide whether the kit issue is open_new or update_existing",
+        "confidence": 0.9
+      },
+      {
+        "action": "write",
+        "target": "ISSUE.md in the brief folder as a fallback if the issue cannot be opened, and say so",
+        "implicit": false,
+        "dependency": "open issue on Gerico1007/miadi-orchestration-kit",
+        "confidence": 0.85
+      },
+      {
+        "action": "create",
+        "target": "new branch in miadi-orchestration-kit for the specification",
+        "implicit": false,
+        "dependency": "read kit conventions",
+        "confidence": 0.95
+      },
+      {
+        "action": "write",
+        "target": "specification markdown: entities, payload schemas, state machines, ceremony types, notify contract, status/event contract",
+        "implicit": false,
+        "dependency": "create new branch",
+        "confidence": 0.93
+      },
+      {
+        "action": "name",
+        "target": "a placeholder slot in the spec for the persona definition term being sought on Iggy's side (side-chat casting = Polyphonic Survey speaker casting, Ava Eight)",
+        "implicit": false,
+        "dependency": "write specification markdown",
+        "confidence": 0.85
+      },
+      {
+        "action": "specify",
+        "target": "seats emitting their own status events instead of the 20 s watcher sampling",
+        "implicit": false,
+        "dependency": "locate Tilia status watcher",
+        "confidence": 0.88
+      },
+      {
+        "action": "write",
+        "target": "gadget chapter: Muse Gadget SDK recommendations for Tilia homelink-d4da6c, session-born card (glyph, team, name, persona, status, open/attach, facilitate and notify buttons) shown when Sugi creates a side chat from the ASGO payload",
+        "implicit": false,
+        "dependency": "write specification markdown",
+        "confidence": 0.92
+      },
+      {
+        "action": "write",
+        "target": "episode-integration chapter: automatic episode number for each conversation including off-computer, label every action, episode 259, Tilia's weekend birth from a five-second prompt as part of the episode",
+        "implicit": false,
+        "dependency": "read asgo-episodes-retro and fabrique-episodes-map reports",
+        "confidence": 0.88
+      },
+      {
+        "action": "describe",
+        "target": "the episode moment chain: voice instruction → seats act → event status → verification gate → video in a Space / gmusicassembly.com → shared playback",
+        "implicit": false,
+        "dependency": "write specification markdown",
+        "confidence": 0.85
+      },
+      {
+        "action": "verify",
+        "target": "every schema, path and command in the spec against the real code on eury, marking unverified claims",
+        "implicit": true,
+        "dependency": "write specification markdown",
+        "confidence": 0.8
+      },
+      {
+        "action": "commit and push",
+        "target": "only the spec files on the new branch (git commit -- <paths>, no Co-Authored-By trailer)",
+        "implicit": true,
+        "dependency": "verify every schema",
+        "confidence": 0.85
+      },
+      {
+        "action": "open",
+        "target": "PR from the spec branch describing the spec and referencing the issue as owner/repo#number, not merged",
+        "implicit": false,
+        "dependency": "commit and push spec files",
+        "confidence": 0.92
+      },
+      {
+        "action": "write",
+        "target": "report in the brief folder with issue and PR links and the verified/unverified ledger",
+        "implicit": false,
+        "dependency": "open PR",
+        "confidence": 0.92
+      },
+      {
+        "action": "send",
+        "target": "email-notify done to Sugi with links to the issue and PR",
+        "implicit": false,
+        "dependency": "write report",
+        "confidence": 0.93
+      },
+      {
+        "action": "refrain",
+        "target": "from any publishing beyond the issue and PR, and from merging",
+        "implicit": false,
+        "dependency": null,
+        "confidence": 0.95
+      }
+    ],
+    "context": {
+      "files_needed": [
+        "/home/gmusic/.agents/briefs/A4-ORPHEUS-CEREMONY-BRIEF-261210.md",
+        "/home/gmusic/salix/repos/miadi-orchestration-kit/ (AGENTS.md, CLAUDE.md, CONTRIBUTING, existing spec/rispec folders)",
+        "assembly-teams/bin/asgo",
+        "assembly-teams/bin/asgo-notify",
+        "assembly-teams/bin/email-notify",
+        "/home/gmusic/.claude/skills/email-notify/SKILL.md",
+        "/home/gmusic/.miadi/session-registry.jsonl",
+        "/home/gmusic/studio-berceuse/film-room/tilia-remote/ORPHEUS-COMPANION-PATTERN.md",
+        "/home/gmusic/studio-berceuse/film-room/tilia-remote/ARCHITECTURE.md",
+        "events.jsonl (Tilia status watcher, path not given)",
+        "Tilia status watcher source (path not given)",
+        "/home/gmusic/.agents/briefs/asgo-episodes-retro-261210/RAPPORT.md",
+        "/home/gmusic/.agents/briefs/fabrique-episodes-map-261210/RAPPORT.md",
+        "Gerico1007/sugi sessions/2026-12-09-studio-film-room-episode-moment/ (may not exist yet)",
+        "Chronicle terminal UI ceremony definitions on eury (location not given)"
+      ],
+      "tools_required": [
+        "Bash",
+        "git",
+        "gh (Gerico1007)",
+        "email-notify",
+        "tmux (read-only inspection)",
+        "Read/Write/Edit",
+        "skill: structural-issue-authoring",
+        "skill: pde-vessel-ceremony",
+        "skill: rise-framework",
+        "skill: email-notify",
+        "skill: stateloom-design (optional, for state machines)"
+      ],
+      "assumptions": [
+        "asgo <team> <session> [\"prompt\"] on eury creates the tmux session in the team folder, starts Claude as the team agent, pastes the first message, opens remote control, registers in ~/.miadi/session-registry.jsonl and emails Sugi via asgo-notify",
+        "A4 = Nyro with folder ~/.agents/briefs",
+        "Side-chat persona casting is the same mechanic as casting a speaker in a Polyphonic Survey (William's recognition)",
+        "The Chronicle terminal UI has four or five ceremony types that start sessions and do work",
+        "The kit is at ~/salix/repos/miadi-orchestration-kit with origin Gerico1007 fork and upstream jgwill",
+        "email-notify is on PATH and the skill exists for Claude and Codex",
+        "Sugi's Tilia watcher samples seats every 20 s and publishes agent.state_changed and status.milestone to events.jsonl",
+        "Sugi's full trace is being archived in Gerico1007/sugi",
+        "Today belongs to episode 259 within block 250-259",
+        "The block 250-259 is reserved by William (the account's CLAUDE.md says Jerry's)",
+        "Tilia runs the Muse Gadget SDK as homelink-d4da6c",
+        "Jerry will build the gadget from this spec",
+        "Five seconds of prompt this morning made the remote appear on the phone"
+      ]
+    },
+    "outputs": {
+      "artifacts": [
+        "Specification markdown in miadi-orchestration-kit on a new branch (path set by kit conventions)",
+        "/home/gmusic/.agents/briefs/A4-orpheus-ceremony-spec-261210/.pde/ (decomposition vessel)",
+        "/home/gmusic/.agents/briefs/A4-orpheus-ceremony-spec-261210/ISSUE.md (issue text, required as fallback)",
+        "/home/gmusic/.agents/briefs/A4-orpheus-ceremony-spec-261210/RAPPORT.md (report)",
+        "/home/gmusic/.agents/briefs/A4-orpheus-ceremony-spec-261210/PR-BODY.md"
+      ],
+      "updates": [
+        "miadi-orchestration-kit new branch (spec files only)"
+      ],
+      "communications": [
+        "GitHub issue on Gerico1007/miadi-orchestration-kit describing today's mechanic",
+        "Pull request from the spec branch, unmerged",
+        "email-notify done message to Sugi with issue and PR links"
+      ]
+    },
+    "directions": {
+      "east": [
+        {
+          "text": "Help William understand the ceremony/ASGO/email-notify/side-chat mechanic by reverse-engineering it into a spec",
+          "confidence": 0.9,
+          "implicit": false
+        },
+        {
+          "text": "Nyro speaks as iel throughout",
+          "confidence": 0.95,
+          "implicit": false
+        },
+        {
+          "text": "Deliverables are an issue, a spec on a branch, an unmerged PR, a report and an email-notify, nothing published beyond that",
+          "confidence": 0.95,
+          "implicit": false
+        },
+        {
+          "text": "The spec is the base Jerry will build the Tilia gadget from",
+          "confidence": 0.85,
+          "implicit": false
+        },
+        {
+          "text": "Leave a named slot for the persona definition term from Iggy's side",
+          "confidence": 0.85,
+          "implicit": false
+        },
+        {
+          "text": "Record the decomposition in the brief folder's .pde/ vessel before acting outward",
+          "confidence": 0.75,
+          "implicit": true
+        }
+      ],
+      "south": [
+        {
+          "text": "Read asgo and asgo-notify for the real launch steps and payload schema",
+          "confidence": 0.92,
+          "implicit": false
+        },
+        {
+          "text": "Read the email-notify skill and tool for the strict JSON contract and two triggers",
+          "confidence": 0.92,
+          "implicit": false
+        },
+        {
+          "text": "Read ORPHEUS-COMPANION-PATTERN.md and ARCHITECTURE.md on eury",
+          "confidence": 0.9,
+          "implicit": false
+        },
+        {
+          "text": "Locate the Tilia watcher and events.jsonl event shapes",
+          "confidence": 0.8,
+          "implicit": true
+        },
+        {
+          "text": "Map the ceremony types verifiable on eury",
+          "confidence": 0.85,
+          "implicit": false
+        },
+        {
+          "text": "Read the asgo-episodes-retro and fabrique-episodes-map reports for the episode model",
+          "confidence": 0.9,
+          "implicit": false
+        },
+        {
+          "text": "Read the kit's own conventions for issue and spec placement",
+          "confidence": 0.8,
+          "implicit": true
+        },
+        {
+          "text": "Check whether the Sugi archive folder exists yet",
+          "confidence": 0.7,
+          "implicit": true
+        }
+      ],
+      "west": [
+        {
+          "text": "Mark every ceremony type and claim that cannot be verified on eury",
+          "confidence": 0.88,
+          "implicit": false
+        },
+        {
+          "text": "Check each payload schema in the spec against the real script source",
+          "confidence": 0.82,
+          "implicit": true
+        },
+        {
+          "text": "Run the structural-issue-authoring decision model before opening the issue",
+          "confidence": 0.8,
+          "implicit": true
+        },
+        {
+          "text": "Confirm the PR stays open and unmerged",
+          "confidence": 0.93,
+          "implicit": false
+        },
+        {
+          "text": "Validate the email-notify payload as strict JSON before sending",
+          "confidence": 0.8,
+          "implicit": true
+        },
+        {
+          "text": "Inspect git status before each commit and commit only edited paths",
+          "confidence": 0.85,
+          "implicit": true
+        }
+      ],
+      "north": [
+        {
+          "text": "Open the issue on the fork, or leave ISSUE.md in the brief folder and say so",
+          "confidence": 0.9,
+          "implicit": false
+        },
+        {
+          "text": "Write the spec with entities, schemas, state machines, ceremony types, notify contract, status/event contract",
+          "confidence": 0.93,
+          "implicit": false
+        },
+        {
+          "text": "Write the gadget chapter for the Tilia session-born card",
+          "confidence": 0.9,
+          "implicit": false
+        },
+        {
+          "text": "Write the episode-integration chapter including automatic numbering and action labelling",
+          "confidence": 0.88,
+          "implicit": false
+        },
+        {
+          "text": "Push the branch and open the PR without merging",
+          "confidence": 0.92,
+          "implicit": false
+        },
+        {
+          "text": "Write the report and send email-notify done to Sugi with links",
+          "confidence": 0.93,
+          "implicit": false
+        }
+      ]
+    },
+    "actionStack": [
+      {
+        "text": "Read the brief A4-ORPHEUS-CEREMONY-BRIEF-261210.md and the 11:43 addendum",
+        "direction": "east",
+        "dependency": null,
+        "completed": false
+      },
+      {
+        "text": "Record the PDE decomposition in the brief folder's .pde/ vessel",
+        "direction": "east",
+        "dependency": "Read the brief A4-ORPHEUS-CEREMONY-BRIEF-261210.md and the 11:43 addendum",
+        "completed": false
+      },
+      {
+        "text": "Read the kit's conventions and remotes in ~/salix/repos/miadi-orchestration-kit",
+        "direction": "south",
+        "dependency": "Read the brief A4-ORPHEUS-CEREMONY-BRIEF-261210.md and the 11:43 addendum",
+        "completed": false
+      },
+      {
+        "text": "Read asgo and asgo-notify in assembly-teams/bin for the launch steps and payload schema",
+        "direction": "south",
+        "dependency": "Read the brief A4-ORPHEUS-CEREMONY-BRIEF-261210.md and the 11:43 addendum",
+        "completed": false
+      },
+      {
+        "text": "Read the email-notify skill and assembly-teams/bin/email-notify for the strict JSON contract",
+        "direction": "south",
+        "dependency": "Read the brief A4-ORPHEUS-CEREMONY-BRIEF-261210.md and the 11:43 addendum",
+        "completed": false
+      },
+      {
+        "text": "Read the session-registry.jsonl records for A4-studio-film-room-261209 and A1-studio-music-desk-261209",
+        "direction": "south",
+        "dependency": "Read asgo and asgo-notify in assembly-teams/bin for the launch steps and payload schema",
+        "completed": false
+      },
+      {
+        "text": "Read ORPHEUS-COMPANION-PATTERN.md and ARCHITECTURE.md in ~/studio-berceuse/film-room/tilia-remote/",
+        "direction": "south",
+        "dependency": "Read the brief A4-ORPHEUS-CEREMONY-BRIEF-261210.md and the 11:43 addendum",
+        "completed": false
+      },
+      {
+        "text": "Locate the Tilia status watcher and events.jsonl event shapes",
+        "direction": "south",
+        "dependency": "Read ORPHEUS-COMPANION-PATTERN.md and ARCHITECTURE.md in ~/studio-berceuse/film-room/tilia-remote/",
+        "completed": false
+      },
+      {
+        "text": "Map the ceremony types verifiable on eury and mark the unverified ones",
+        "direction": "south",
+        "dependency": "Read the kit's conventions and remotes in ~/salix/repos/miadi-orchestration-kit",
+        "completed": false
+      },
+      {
+        "text": "Read the asgo-episodes-retro-261210 and fabrique-episodes-map-261210 reports",
+        "direction": "south",
+        "dependency": "Read the brief A4-ORPHEUS-CEREMONY-BRIEF-261210.md and the 11:43 addendum",
+        "completed": false
+      },
+      {
+        "text": "Check whether Gerico1007/sugi sessions/2026-12-09-studio-film-room-episode-moment/ exists",
+        "direction": "south",
+        "dependency": "Read the brief A4-ORPHEUS-CEREMONY-BRIEF-261210.md and the 11:43 addendum",
+        "completed": false
+      },
+      {
+        "text": "Run the structural-issue-authoring decision model for the kit issue",
+        "direction": "west",
+        "dependency": "Read the kit's conventions and remotes in ~/salix/repos/miadi-orchestration-kit",
+        "completed": false
+      },
+      {
+        "text": "Draft the issue text in ISSUE.md describing what Sugi did, the mechanic and why it belongs in the kit",
+        "direction": "north",
+        "dependency": "Run the structural-issue-authoring decision model for the kit issue",
+        "completed": false
+      },
+      {
+        "text": "Open the issue on Gerico1007/miadi-orchestration-kit or keep ISSUE.md as the fallback",
+        "direction": "north",
+        "dependency": "Draft the issue text in ISSUE.md describing what Sugi did, the mechanic and why it belongs in the kit",
+        "completed": false
+      },
+      {
+        "text": "Create a new branch in the kit for the specification",
+        "direction": "north",
+        "dependency": "Read the kit's conventions and remotes in ~/salix/repos/miadi-orchestration-kit",
+        "completed": false
+      },
+      {
+        "text": "Write the specification core: entities, payload schemas, state machines, persona-casting slot, ceremony types, notify contract, seat-emitted event contract",
+        "direction": "north",
+        "dependency": "Create a new branch in the kit for the specification",
+        "completed": false
+      },
+      {
+        "text": "Write the gadget chapter for the Tilia homelink-d4da6c session-born card with facilitate and notify buttons",
+        "direction": "north",
+        "dependency": "Write the specification core: entities, payload schemas, state machines, persona-casting slot, ceremony types, notify contract, seat-emitted event contract",
+        "completed": false
+      },
+      {
+        "text": "Write the episode-integration chapter: automatic episode number, action labelling, episode 259, Tilia's weekend birth",
+        "direction": "north",
+        "dependency": "Write the specification core: entities, payload schemas, state machines, persona-casting slot, ceremony types, notify contract, seat-emitted event contract",
+        "completed": false
+      },
+      {
+        "text": "Verify every schema, path and command in the spec against eury and mark unverified claims",
+        "direction": "west",
+        "dependency": "Write the episode-integration chapter: automatic episode number, action labelling, episode 259, Tilia's weekend birth",
+        "completed": false
+      },
+      {
+        "text": "Commit only the spec files and push the branch",
+        "direction": "north",
+        "dependency": "Verify every schema, path and command in the spec against eury and mark unverified claims",
+        "completed": false
+      },
+      {
+        "text": "Open the PR from the spec branch referencing the issue, without merging",
+        "direction": "north",
+        "dependency": "Commit only the spec files and push the branch",
+        "completed": false
+      },
+      {
+        "text": "Write RAPPORT.md in the brief folder with issue and PR links",
+        "direction": "north",
+        "dependency": "Open the PR from the spec branch referencing the issue, without merging",
+        "completed": false
+      },
+      {
+        "text": "Commit the brief folder files (.pde/, ISSUE.md, RAPPORT.md) by path",
+        "direction": "north",
+        "dependency": "Write RAPPORT.md in the brief folder with issue and PR links",
+        "completed": false
+      },
+      {
+        "text": "Send email-notify done to Sugi with links to the issue and PR",
+        "direction": "north",
+        "dependency": "Commit the brief folder files (.pde/, ISSUE.md, RAPPORT.md) by path",
+        "completed": false
+      }
+    ],
+    "ambiguities": [
+      {
+        "text": "PR base: the Gerico1007 fork's main or upstream jgwill/miadi-orchestration-kit",
+        "suggestion": "Open the PR inside the Gerico1007 fork, matching where the issue goes, unless the kit's conventions name upstream"
+      },
+      {
+        "text": "Language of the spec and issue: the brief is in English, the addendum and Jerry's instruction are in French",
+        "suggestion": "Follow the kit's existing spec language and keep French domain terms (séance, fil, cercle, épisode) as written"
+      },
+      {
+        "text": "Location of the assembly-teams repo and of events.jsonl and the Tilia watcher are not given",
+        "suggestion": "Resolve with which asgo-notify / which email-notify and a search under ~/studio-berceuse and ~/salix/repos"
+      },
+      {
+        "text": "'Four or five ceremony types' in the Chronicle terminal UI are named by nobody",
+        "suggestion": "List only types found in code or config on eury and mark the rest as unverified"
+      },
+      {
+        "text": "The persona definition term is still being sought on Iggy's side",
+        "suggestion": "Use a clearly marked placeholder name in the spec and say who will fill it"
+      },
+      {
+        "text": "'opens remote control' in the asgo launch is not defined",
+        "suggestion": "Read asgo to see which remote-control mechanism it calls and name it in the spec"
+      },
+      {
+        "text": "How Sugi relays Jerry's voice instructions to the tmux seat is not described",
+        "suggestion": "Read the Orpheus pattern and architecture docs and mark the relay path as unverified if they do not show it"
+      },
+      {
+        "text": "What the gadget's facilitate button does is not defined",
+        "suggestion": "Specify it as a request that wakes Sugi to coordinate the session, and mark it as a proposal for Jerry"
+      },
+      {
+        "text": "Automatic episode number 'even off-computer': trigger and number source are unspecified, and block 250-259 ends at 259",
+        "suggestion": "Specify the trigger options (voice capture, gadget, side chat) and the number source (Chronicle mint vs local counter) as open questions, and flag the exhausted block"
+      },
+      {
+        "text": "Block 250-259 is said to be reserved by William, while this account's CLAUDE.md says episodes 250-259 are Jerry's",
+        "suggestion": "Quote both statements in the spec and leave the ownership to William and Jerry"
+      },
+      {
+        "text": "The Gerico1007/sugi archive is 'being archived' and may not exist when the spec is written",
+        "suggestion": "Cite the path as pending if the folder is absent"
+      },
+      {
+        "text": "Ceremony types should be mapped 'on eury', but the Chronicle UI may live on another host",
+        "suggestion": "Map only what eury holds and say which host would hold the rest"
+      }
+    ]
+  },
+  "options": {
+    "extractImplicit": true,
+    "mapDependencies": true
+  },
+  "folder_name": "2612101148--1ab2b388-8d71-4da8-a50c-888111391be3",
+  "pde_dir": "/home/gmusic/.agents/briefs/A4-orpheus-ceremony-spec-261210/.pde/2612101148--1ab2b388-8d71-4da8-a50c-888111391be3"
+}
