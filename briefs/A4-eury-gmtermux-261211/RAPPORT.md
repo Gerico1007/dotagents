@@ -5,11 +5,13 @@ Séance : `miadi-tmux://gmusic@eury:A4-eury-gmtermux-261211`.
 
 | phase | état |
 |---|---|
-| 1. Analyse comparative | **faite le 2026-12-11**, ce document |
-| 2. Test réel sur Larix | à faire. Ce qu'elle doit traiter est nommé en F2, F3, F4, F6 |
-| 3. Tranches d'intégration | à faire |
-| 4. Choix du stockage à l'installation | ancré dès maintenant sur r2-media 0.1.0 réel (§4.3) |
-| 5. Branche et proposition de PR | à faire |
+| 1. Analyse comparative | faite le 2026-12-11, §1 à §8 |
+| 2. Test réel sur Larix | faite le 2026-12-11 : studio 33 sur 33, salle des épisodes 18 sur 18, par SSH et par Tailscale (§9) |
+| 3. Tranches d'intégration | faite : T1 à T8, dont trois livrées (§10) |
+| 4. Choix du stockage à l'installation | conçu sur r2-media 0.1.0 réel, chiffré sur Larix (§4.3, §11) |
+| 5. Branche et proposition de PR | **jgwill/eury#24**, brouillon, 4 commits, rien fusionné (§12) |
+
+Sur le mot de Gérico dans le fil-pilote à 16 h 58 : push des briefs, puis phases 2 à 5, PR seulement.
 
 ## En clair (à écouter d'abord)
 
@@ -227,12 +229,12 @@ Le studio enregistre dans le navigateur (`components/RecorderBar.tsx`, `MediaRec
 route serveur ne démarre ni n'arrête une prise. L'exigence « déclencher facilement par SSH » est
 remplie par gmtermux (L2), pas par eury.
 
-### F2. Une étagère en lien symbolique est invisible
+### F2. Une étagère en lien symbolique est invisible, mais Larix n'en a pas besoin
 `apps/studio/lib/studio.ts:34-35` garde les dossiers où `Dirent.isDirectory()` est vrai, ce qui
-est faux pour un lien symbolique. Sur Larix les compositions sont dans
-`~/compositions-<agent>`. Un dossier racine fait de liens vers elles ne montrerait aucune
-étagère. La phase 2 doit utiliser une copie de test, et un correctif de deux lignes (suivre un
-lien vers un dossier) est un candidat de contribution.
+est faux pour un lien symbolique. La phase 2 a montré que Larix n'est pas touché :
+`~/compositions-<agent>` sont des liens vers `~/studio/larix/<agent>/`, de vrais dossiers, déjà
+dans la forme `<racine>/<étagère>/<slug>` qu'attend le studio. `MIADI_STUDIO_DIR=~/studio/larix`
+suffit.
 
 ### F3. Le guide d'eury remplace le home
 `docs/termux-device/README.md` étape 3 déplace le `.git` d'eury dans `~`. Sur Larix cela
@@ -263,7 +265,8 @@ lien distant à cet endroit précis au lieu de dire « absent ». La phase 4 nom
 
 ### F9. Larix, mesuré
 `main` à `cdc1fdf`, remote `miadisabelle/gmtermux` (pas `Gerico1007`), 86 entrées modifiées.
-Disque : 13 Go libres, 89 % utilisés. Mémoire : 2,7 Go disponibles sur 7,4. Node 26.2.0. Aucun
+Disque : 13 Go libres, 89 % utilisés avant le test, 12 Go et 90 % après (le test occupe 1 Go,
+§9.6). Mémoire : 2,7 Go disponibles sur 7,4. Node 26.2.0. Aucun
 `tide`. `~/node_modules` : 239 paquets, dont dépendent les portails.
 
 ### F10. eury a un guide d'installation, pour Ilex
@@ -299,7 +302,172 @@ r2-media) avant d'offrir R2 pour la voix ? Recommandation : offrir R2 dès la ph
 rendus publiés et les images, garder la voix brute en local tant que les liens signés n'existent
 pas.
 
-## Voix du rapport d'étape (deux timbres)
+## 9. Phase 2 : le test sur Larix, route par route
+
+### 9.1 Ce qui a été posé
+
+| quoi | où |
+|---|---|
+| sauvegarde avant tout | `/data/data/com.termux/files/eury-test/backup-261211/` : `studio-larix.tgz` (157 Mo, `~/studio/larix`) et `state-before.txt` (home, studio, tmux, codes des 8 portails, mémoire, disque) |
+| clone séparé | `/data/data/com.termux/files/repos/jgwill/eury`, hors du home, branche `gerico/gmtermux-integration-261211` |
+| copie du studio | `eury-test/studio` (159 Mo, 26 compositions) et `eury-test/recordings/<étagère>` (deux prises par étagère) |
+| Chronicle de test | `eury-test/chronicle` : épisodes 250, 252, 253 et 256 copiés, avec son propre git et une origine locale |
+| réglages | `eury-test/studio.env`, `eury-test/episodes.env`, `eury-test/secrets.env` (jeton d'essai aléatoire, mode 600). Rien d'écrit dans `~/.config` |
+| roue, Miadi, compagnon | dirigés vers `http://127.0.0.1:9` (injoignable) : aucune requête n'a quitté le téléphone |
+
+### 9.2 Studio (`apps/studio`)
+
+Le script `test/studio-routes.mjs` crée sa propre composition, y fait chaque écriture et la
+supprime. Résultats bruts sur Larix : `eury-test/routes-ssh-loopback.jsonl` (avant) et
+`routes-ssh-loopback-2.jsonl` (après). Côté eury : `…/scratchpad/routes-tailnet.jsonl`.
+
+| famille | routes | `main` par SSH | branche par SSH | branche par Tailscale (HTTPS 3345) |
+|---|---|---|---|---|
+| pages : liste, filtre par étagère, composition | 3 | marche | marche | marche |
+| accès, manifeste, épisodes d'une composition | 5 | marche | marche | marche |
+| média par plage d'octets | 2 | marche | marche | marche, **sans jeton** (F16) |
+| portier : création sans jeton | 1 | 401, voulu | 401 | 401 |
+| créer, éditer, supprimer une composition (avec et sans confirmation) | 4 | marche | marche | marche |
+| importer une prise, importer un MIDI | 2 | **casse : 500 EACCES** (F11) | marche | marche |
+| attacher un clip, lire, tempo, analyse Nyro, transcription Groq, retirer le texte, découper, retirer les clips | 8 | non testable (pas de prise) | marche | marche |
+| image : ajouter, retirer | 2 | marche | marche | marche |
+| MIDI attaché, prise Songbird absente refusée | 2 | non testable / marche | marche | marche |
+| épisodes : choix, relier (essai à blanc) | 2 | marche | marche | marche |
+| liste des prises | 1 | marche | marche | marche |
+| total | **33** | **21 sur 23 testées** | **33 sur 33** | **33 sur 33** |
+
+### 9.3 Salle des épisodes (`apps/episodes`)
+
+`test/episodes-routes.mjs`, sur la Chronicle de test : **18 sur 18** par SSH (3341) et par
+Tailscale (HTTPS 3346).
+
+| marche | absent sur Larix, et refusé proprement |
+|---|---|
+| étagère, page d'épisode, page « nouvel épisode », accès, fichiers d'un épisode, cérémonies, portier (401 sans jeton), réponse vide refusée (422), nouvel épisode à blanc (200), marque de dessin refusée sans dessin | compagnon Mia : pas de phone-capture du kit sur Larix (502). `tide` : pas installé (400). Ouverture de cérémonie : validée, refusée sans cercle réel (400) |
+
+Mes trois premiers écarts venaient du script (chemin du compagnon, référence manquante au
+`mint`, paramètre `file` des dessins). Corrigés dans le script, pas dans eury.
+
+### 9.4 Le déclenchement par SSH et par Tailscale
+
+- **Par SSH :** chaque route s'appelle par `ssh -p 8022 larix … 'curl …127.0.0.1:3344/…'`. C'est
+  ainsi que le test entier a tourné. Le jeton se lit dans le fichier de secrets, jamais sur la
+  ligne de commande.
+- **Par Tailscale :** `https://larix.ferret-harmonic.ts.net:3345/` (studio) et `:3346`
+  (épisodes), avec le certificat du Pixel Recorder. Les écritures demandent le jeton (Q1).
+- **Ce qui manque :** enregistrer avec le micro du téléphone sans page ouverte (F1, T5).
+
+### 9.5 Constats nouveaux
+
+#### F11. Android refuse les liens physiques
+`storeUpload` et `cutClip` (`apps/studio/lib/takes.ts`) nommaient le fichier par
+`fs.linkSync`. Sur Larix : `link EACCES` dans le stockage de Termux et sur `/sdcard`,
+`copyFile COPYFILE_EXCL` accepté, et une seconde copie exclusive refusée `EEXIST`. Corrigé
+(`fad24c3`). Ilex est aussi un Android : l'import du studio y casse probablement de la même
+façon.
+
+#### F12. Les scripts perdaient leur réglage dans tmux
+Une fenêtre tmux part de l'environnement du serveur tmux. `EURY_STUDIO_CONFIG` atteignait
+`status` mais pas l'app. Au premier lancement, `status` annonçait le studio de test et l'app
+lisait les **vraies** compositions. Je l'ai vu en lecture seule, arrêté aussitôt, et
+`git status` de `~/studio` est resté propre. Corrigé (`45c1bea`), prouvé sur le serveur tmux
+principal de Larix.
+
+#### F13. Un réglage des prises gagnait une accolade
+`${MIADI_EURY_STUDIO_RECORDINGS:-/sdcard/Recordings-{shelf}}` se ferme à la première `}`.
+Corrigé dans le même commit.
+
+#### F14. La salle des épisodes veut les ports de gmtermux
+Son front prend 3768 et 3767 par défaut, tenus par le portail Episodes de gmtermux. Le script
+n'a pas le garde-fou du studio. Le test a pris 3346 et `EURY_FRONT_HTTP_PORT=0`. Noté dans la
+PR, pas corrigé (T6).
+
+#### F15. Larix et eury n'ont pas la même adresse R2
+Le `gbravo/r2.env` de Larix donne l'adresse `r2.dev` du bucket (réservée aux essais, 429 sous
+charge). Celui d'eury donne `media.gmusicassembly.com`. Même bucket `gmtermux`.
+
+#### F16. Par le front HTTPS, les médias se lisent sans jeton
+Le studio lié à la boucle locale sert les médias à qui passe par le front (206 mesuré par
+Tailscale). C'est le choix d'A12 de Guillaume, noté dans la PR.
+
+#### F17. Larix avait déjà un réglage eury
+`~/.config/eury/studio.env`, daté du 6 décembre, pointe `MIADI_STUDIO_DIR` vers
+`~/studio/larix`, le vrai studio. Quiconque lance `ensure-eury-studio.sh` sur Larix sans autre
+réglage écrit dans les vraies compositions.
+
+### 9.6 Ce qui reste sur Larix
+
+| quoi | état | pour l'arrêter ou l'enlever |
+|---|---|---|
+| studio de test, branche avec la couleur | **ouvert**, session tmux `eury-test-studio`, HTTPS 3345 | `tmux kill-session -t eury-test-studio` |
+| salle des épisodes de test | arrêtée | |
+| dossier de test | `/data/data/com.termux/files/eury-test`, 332 Mo | `rm -r` du dossier, la sauvegarde en premier si on la garde |
+| clone eury | `/data/data/com.termux/files/repos/jgwill/eury`, 659 Mo avec `node_modules` | `rm -r` du dossier |
+| portails gmtermux | les 8 à 200 avant et après, home `cdc1fdf` avec les mêmes 86 entrées, `~/studio` propre | |
+
+## 10. Phase 3 : les tranches
+
+Une tranche est petite, se défait seule, et ne marche pas sur le plan de Guillaume (§8).
+
+| code | tranche | risque | état |
+|---|---|---|---|
+| T1 | le studio range une prise sur Android (F11) | faible : la copie exclusive refuse un nom pris comme le lien | **dans la PR**, `fad24c3` |
+| T2 | les scripts gardent leur réglage, accolade corrigée (F12, F13) | faible | **dans la PR**, `45c1bea` |
+| T3 | la couleur et l'emblème de chaque agent (L1) | faible : un module, deux pages | **dans la PR**, `897c979` |
+| T4 | le choix du stockage, tranches S1 à S5 (§11) | moyen : écrit dans R2 | conception dans la PR, `c62099a`. Le code attend Q3 |
+| T5 | enregistrer par une route serveur (L2) | moyen : touche au studio de Guillaume | attend Q2 |
+| T6 | garde-fou de ports dans `ensure-eury-episodes.sh` (F14) | faible | noté dans la PR |
+| T7 | les portails hors compositions : presse-papiers, Workspace, Ritual Console (L3) | élevé : de vraies apps | restent dans gmtermux tant qu'eury n'en a pas besoin |
+| T8 | un guide « eury à côté de gmtermux », sans l'étape 3 (F3, F17) | faible | à écrire après la PR |
+
+### La couleur (T3)
+
+Ce qui prend la couleur : les pastilles d'étagère, une bordure gauche et le nom de l'étagère sur
+chaque carte de la liste, l'en-tête de la page de composition. Le reste garde la palette
+Chronicle : titres, boutons, formulaires. Captures : `images/studio-liste-couleur.png`,
+`images/studio-composition-couleur.png`. L'ambre de JamAI (`#f59e0b`) est proche de l'or de la
+palette (`#d4a843`) : la bordure le distingue, le titre non.
+
+## 11. Phase 4 : le stockage à l'installation
+
+La conception complète est dans la PR : `rispecs/gmtermux-migration/storage-choice.md`. En bref :
+
+- **Le choix :** `EURY_STUDIO_STORAGE=local` (par défaut) ou `r2`, dans
+  `~/.config/eury/studio.env`. Les clés R2 restent dans le fichier de r2-media, jamais dans
+  eury.
+- **Ce qui part :** images et vidéos par défaut. La voix seulement si on l'ajoute
+  (`EURY_STUDIO_R2_KINDS`), parce que r2-media 0.1.0 ne fait que des liens publics.
+- **Ce qui reste toujours local :** `composition.json`, les transcriptions, les analyses, MIDI
+  et ABC, le dossier des prises, le jeton, les clés.
+- **Le lien :** une ligne par média dans `r2-media.jsonl`, à côté du manifeste, au format de
+  r2-media. Le schéma de `@miadi/musical-composition` ne change pas.
+- **Jouer un média parti :** le studio garde le fichier local d'abord. S'il manque et que le
+  registre le nomme, il donne le lien public.
+- **Migrer :** `bin/eury-media plan | push | verify | offload | restore`. `restore` relit le
+  lien public et vérifie le sha256, ce qui contourne l'absence de `get` dans r2-media.
+- **Chiffré sur Larix** avec le vrai paquet (`test/eury-media-plan.mjs`, aucun appel réseau) :
+  72 médias, 157,2 Mo, dont 69 prises de voix (42,1 Mo), 2 vidéos (113,2 Mo), 1 image.
+
+Ce qui manque à r2-media pour eury : `get` (G1), liens signés (G2), le format du registre exporté
+(G3), l'envoi en plusieurs parties (G4).
+
+## 12. Phase 5 : la proposition
+
+- Branche `gerico/gmtermux-integration-261211` poussée sur jgwill/eury (jamais `main`).
+- **jgwill/eury#24**, en brouillon : <https://github.com/jgwill/eury/pull/24>. Quatre commits,
+  une raison chacun, corps en cinq sections. Rien fusionné.
+- Pas d'issue dans jgwill/eury. Le modèle de décision répondait `open_new`, la séance a répondu
+  `none` : c'est le dépôt de Guillaume, et la PR autorisée est la seule chose qui l'atteint.
+  Inscrit sous `isd-20261211221737563`.
+
+## Questions pour Gérico, état
+
+Q1 (le jeton sur le tailnet), Q2 (l'enregistrement par SSH) et Q3 (R2 public pour des voix)
+restent ouvertes, avec les recommandations ci-dessus. Q2 décide T5, Q3 décide le code de T4.
+
+## Voix des rapports d'étape (deux timbres)
+
+### Phase 1
 
 Timbre 1 :
 « Gérico, ici Nyro. J'ai lu les deux maisons. gmtermux, c'est ta maison sur Larix : un portail
@@ -311,5 +479,19 @@ Timbre 2 :
 « La couleur revient facilement : cinq teintes et cinq emblèmes à rendre au studio. Le vrai
 choix, c'est l'enregistrement par SSH, qu'eury ne fait pas encore. Pour le stockage, j'ai
 installé le vrai paquet r2-media : il envoie et vérifie, mais il ne sait pas encore rapatrier un
-fichier ni faire de lien privé. Prochaine étape : le test sur Larix, dans un clone à part, sans
-toucher aux portails. »
+fichier ni faire de lien privé. »
+
+### Phases 2 à 5
+
+Timbre 1 :
+« Gérico, le test sur Larix est fini. Tes huit portails n'ont pas bougé. Le studio d'eury
+passe toutes ses routes, par SSH comme par Tailscale, mais il a fallu réparer deux choses :
+Android refusait de ranger une prise, et les scripts pouvaient viser tes vraies compositions.
+Je l'ai vu à temps, rien n'a été écrit dedans. »
+
+Timbre 2 :
+« Les couleurs sont revenues : vert pour Aureon, violet pour Nyro, ambre pour JamAI. Tu peux les
+voir sur ton téléphone, le studio de test est ouvert sur le port trois mille trois cent
+quarante-cinq. Tout est proposé à Guillaume dans une demande en brouillon, la vingt-quatre.
+Rien n'est fusionné. Deux choix restent ouverts : l'enregistrement par SSH, et les liens publics
+pour ta voix. »
