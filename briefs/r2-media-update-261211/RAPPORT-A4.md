@@ -8,7 +8,7 @@ Mission : `BRIEF-A4.md` dans ce dossier. Session : miadi-tmux://gmusic@eury:A4-r
 |---|---|
 | 1. `contentTypeFor` étiquette les fichiers web, tests | fait, 56 tests sur 56 |
 | 2. version 0.1.1, README, commit, push | fait, `ca8f3c3` et `c5b3241` sur `nyro-assembly/r2-media` |
-| 3. publier 0.1.1 sur npm | **attend l'approbation Iroko de Gérico** (lien plus bas, A1) |
+| 3. publier 0.1.1 sur npm | **attend l'approbation Iroko de Gérico** : le premier lien a expiré au bout de 5 minutes sans approbation (F5, A1) |
 | 4. page d'accueil, objet racine `index.html` | fait : `https://media.gmusicassembly.com/index.html` répond 200 `text/html`. `/` répond encore 404 (F1, A2) |
 | 5. guide DeepDiver servi en `text/html` | fait, même lien qu'avant |
 | 6. vérification en ligne | page et guide vérifiés. L'installation propre de 0.1.1 attend A1 |
@@ -114,8 +114,10 @@ https://www.npmjs.com/auth/cli/fa185263-8b95-4be6-b72c-1aa3aa090503
 Press ENTER to open in the browser...
 ```
 
-Une veille tourne dans cette session Claude. Quand `+ r2-media@0.1.1` paraît, j'installe 0.1.1
-dans un dossier vide, je vérifie que la commande répond, et je complète ce rapport.
+Ce lien a expiré sans approbation : npm a interrogé le registre de 21:43:25 à 21:48:26 UTC (réponses
+202), puis le registre a répondu 404 et npm s'est arrêté (`E404 … /-/v1/done?authId=…`). Rien n'a
+été publié : `npm view r2-media dist-tags` donne toujours `latest: 0.1.0`. La session tmux reste
+ouverte dans le dossier du dépôt, prête pour la prochaine tentative (A1).
 
 ## Liens
 
@@ -161,6 +163,11 @@ mériterait une ligne : quand un fichier est préparé en partie, commiter l'ind
 On ne les trouve nulle part sur eury. La page les mentionne et renvoie au cahier, comme le demande
 le brief. Les héberger avec r2-media et les montrer dans la page serait une étape à part.
 
+### F5 : un lien d'approbation npm vit environ 5 minutes
+
+Un lien relayé plus tard par un autre fil arrive mort. Le lien doit être produit au moment où Gérico
+a la clé Iroko en main, et approuvé dans les 5 minutes.
+
 ## Garde-fous
 
 - Aucun secret affiché : seuls les noms des variables de `r2.env` ont été lus.
@@ -173,11 +180,16 @@ le brief. Les héberger avec r2-media et les montrer dans la page serait une ét
 
 ### A1 : approuver la publication de r2-media 0.1.1
 
-Ouvrir https://www.npmjs.com/auth/cli/fa185263-8b95-4be6-b72c-1aa3aa090503, connecté en
-`nyroassembly`, et valider avec la clé Iroko. Le lien est à relayer dans le fil
-miadi-tmux://gmusic@eury:A4-r2-media-package-261210. npm attend dans
-miadi-tmux://gmusic@eury:npm-publish-r2-0-1-1. Si le lien a expiré, taper `npm publish` dans cette
-session en donne un nouveau.
+Le premier lien (`…/auth/cli/fa185263-…`) a expiré (F5). Quand Gérico est prêt, avec la clé Iroko :
+
+1. dans miadi-tmux://gmusic@eury:npm-publish-r2-0-1-1 (déjà dans le dépôt), taper `npm publish` ;
+2. ouvrir le lien `https://www.npmjs.com/auth/cli/…` qu'il affiche, connecté en `nyroassembly`, et
+   valider avec Iroko dans les 5 minutes ;
+3. npm termine seul par `+ r2-media@0.1.1`.
+
+Le fil miadi-tmux://gmusic@eury:A4-r2-media-package-261210 peut faire l'étape 1 et relayer le lien
+en direct. Ensuite, la vérification de l'étape 6 :
+`cd "$(mktemp -d)" && npm init -y >/dev/null && npm install r2-media@0.1.1 && npx r2-media help`.
 
 ### A2 : faire répondre `https://media.gmusicassembly.com/` avec la page
 
