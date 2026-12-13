@@ -1,0 +1,12 @@
+X:1
+T:L2 tempo en ligne, deux voix
+M:4/4
+L:1/4
+Q:1/4=77
+K:Em
+V:1
+%%MIDI program 73
+V:2
+%%MIDI program 49
+[V:1] E F G A | B4 | [Q:1/4=70] e4 |]
+[V:2] E,4 | B,4 | [Q:1/4=70] E,4 |]
