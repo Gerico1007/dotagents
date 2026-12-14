@@ -46,3 +46,12 @@ Paging is still required for any trace past 100 observations.
 
 The landing path for step 1 is the Factory session miadi-tmux://mia@eury:coord-gmusic-2612141228,
 which William opened for jobs in jgwill/Miadi. It still waits on Gérico's word.
+
+## Who decides what, after reading William's steer to Salix (Hermes store, 2026-12-14)
+
+William asked the Salix seat for the **decision on the approach**: the `/u/<user>/<agent>/` layout,
+prompts linked to their traces, skills synced, embodiment, datasets. Salix's skill
+`miadi-factory-portable-agent-context` 0.1.0 already states it. A4 does not make a second decision.
+The draft spec now cites that skill as kin and writes its layout down as **S7**. A session's origin
+prompt becomes `prompts/<session>`, and that one revision satisfies C6 and AC3. When Salix's
+decision changes, A4 changes S7 to match. Iggy is asked to confirm the layout as Q9.

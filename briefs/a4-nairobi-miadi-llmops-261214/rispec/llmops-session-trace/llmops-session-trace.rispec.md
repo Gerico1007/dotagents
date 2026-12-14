@@ -79,6 +79,17 @@ that holds the keys and writes the whole session. The tension resolves through S
   the trace id, so Muse and eury fill one trace without coordinating. The origin prompt is cited
   by sha256 and stays verbatim on eury. Prototype: `tools/asgo-statements.py`.
 
+- **S7 The agent's namespace** (Iggy's proposal, as William gave it to the Salix seat; already
+  written by Salix as the skill `miadi-factory-portable-agent-context` 0.1.0). Beneath
+  `/u/<tenant>/<agent>/` the Factory keeps `skills/<slug>`, `prompts/<slug>` and
+  `embodiment/{SOUL,AGENTS,IDENTITY}.md`, each as an immutable revision with a Factory reference.
+  `MEMORY.md` is never synced, searched, bundled, traced or put in a dataset by default. A session's
+  origin prompt is `prompts/<session>` (Langfuse already accepts `/` in prompt names). Its root
+  observation links that exact revision, which satisfies C6 and AC3. A second run of the same prompt
+  is a new trace with `replayOf` pointing at the first. Factory references are the primary keys,
+  never the provider's ids. Datasets start with evaluation. Training export needs examples cleared
+  one by one.
+
 ## E — Exportation
 
 | piece | lands in |
@@ -113,4 +124,5 @@ projection of the seat events of jgwill/miadi-orchestration-kit#221, or the reve
 | we rely on | `@miadi/tracing-langfuse`, `@miadi/llmops`, `rispecs/langfuse-events` | change S1 there first, publish, then bump here |
 | source of evidence | jgwill/miadi-orchestration-kit#221, `04-seat-events.spec.md` | seat and facilitator events are the evidence; `assembly.session-trace.v1` and this Langfuse trace are read-only projections of them, never a replacement event store (answers N1, pointed out by Salix 590) |
 | walks beside | `rispecs/iggy-agent-session-access` | an agent's factory identity is how the door knows who sends |
+| decides with | the Salix 590 seat and its skill `~gmusic/.hermes/skills/miadi/llmops/miadi-factory-portable-agent-context` | William asked Salix for the decision on the approach. This spec writes that decision down and does not make a second one |
 | grounded by | `foundations/tracing-provider-vocabulary` | use its classes: a trace is a record, a prompt an instrument, a score an assessment |

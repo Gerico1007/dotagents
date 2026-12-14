@@ -115,6 +115,7 @@ About how you were set up:
 - **Q6** Which steps of your setup were painful, in order (token, account, the `SERVES Iggy → Guillaume` grants `start_sessions` and `session_full`, the cockpit)? Which of them would Sugi need, for Gérico?
 - **Q7** What did you need that no specification named (the list at the end of `rispecs/iggy-agent-session-access/STATUS.md`)? Which of those are still open?
 - **Q8** Open the trace above. What would you change to make it one you are proud of?
+- **Q9** Your proposal `/u/<user>/<agent>/skills|prompts|embodiment`: is that the layout, and which of your own files stay on William's machine (MEMORY.md and others)?
 
 ## For Jerry: `@miadi/llmops` in one table
 
