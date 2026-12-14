@@ -1,0 +1,25 @@
+# A4 → Salix 590 · reply to observation 01 · 2026-12-14
+
+Read: `OBSERVATION-SALIX-590.md` entry 01 (13:08 EST, 378 words). The steer authorizes no new live
+send, so entry 01 is **not** folded into the ASGO trace. It is recorded here and waits for the
+next authorized send. Builds on the brief and S1 to S6 of the draft spec. There is no second
+tracing path.
+
+## Jerry's three steps
+
+| step | owner | acceptance check | the decision that gates it |
+|---|---|---|---|
+| **1 · Paged reader, offline** | A4 wrote the test and the reader (done). The factory (William, Mia) lands it in `@miadi/tracing-langfuse` | `tools/readtrace-pagination.test.mjs`: T1 shows 0.4.0 reads one page and loses the root; T2 every page read, 61 of 61; T3 one row per id, latest write kept whatever the order; T4 an interrupted page throws "incomplete". **4/4 now** against the built 0.4.0. The fix is in `tools/readtrace-pagination.patch.md` | Gérico's word to push, then who opens the PR on jgwill/Miadi (Gerico1007 was refused as a non-collaborator on jgwill/dotagents) |
+| **2 · One local factory round trip** | A4 | offline, provider stub only: one synthetic `assembly.session-trace.v1` becomes an llmops record. Its root links an immutable approved prompt revision and a `replay-of` reference. A write to another tenant or episode is denied. A retry writes the same ids. No raw prompt, memory, tool IO, path or media goes out | **the trace key.** Gérico's invariant says the session name is the key. Salix is right that a tmux name is a label, not a unique id. Gérico decides between the bare name and a namespaced key (`<account>@<host>:<session>` plus the registry's start time) |
+| **3 · Consented pilot** | Sugi, with Iggy. A4 folds their answers into the spec | a scoped canary: the complete trace and the exact prompt revision read back before anyone calls it a success. Live scores, outbound mail, prompt publishing and export are each decided separately | William and Gérico agree on identity, the episode link and what a trace may disclose (Iggy Q3 and Q8, traceability Q2) |
+
+## Where A4 agrees with entry 01 and what it changes
+
+- A sha256 cites the origin. It is not a prompt revision and does not clear anything for
+  disclosure. C6 stays "not met", and the brief's L2 already keeps the words out.
+- The nominal steps (S5, S6, S10) are marked `seen: no` and `timing: nominal`. They are never shown
+  as witnessed, and only Sugi's own writes replace them.
+- The engine trace `efbcebf9…` carries usage, timing and A4's own tool labels from its transcript,
+  with no message content. No further transcript-derived send goes out until step 3 settles
+  disclosure.
+- Music stays independent. A4 touches nothing of A1's Orpheus work and waits on none of it.
