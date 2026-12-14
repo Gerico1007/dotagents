@@ -29,7 +29,7 @@ Instruction from William (Nairobi) on Jerry's seat. Reads alone, without the con
 | F6 | The factory writer (`LangfuseWriter.writeTrace`) sends OTLP to `/api/public/otel/v1/traces` with ingestion version 4. Its observations carry a name, metadata and timing only: **no input, no output, no model, no token usage**. A trace of an agent's real work needs more than the writer gives today. |
 | F7 | The factory route `/api/chronicle/episodes/{ref}/tracing` keeps a trace or prompt **reference** in `episode.yaml`, never a key. No factory endpoint **writes** a trace for an agent: each sender holds the keys on its own seat. |
 | F8 | The Mighty Eagle checkout on eury is 52 commits behind `jgwill/Miadi` main. In `packages/llmops`, `packages/tracing` and `packages/tracing-langfuse`, one commit differs (`a92673df`, `missions.ts`, jgwill/Miadi#1274). Reading llmops does not need a pull. |
-| F9 | Langfuse lists one row per write of an observation. `LangfuseWriter.readTrace` reads one page of 100 rows and keeps the last row of each id. This trace, sent twice, has 178 rows for 95 observations: the factory reader returned 56 of them, without the root. A trace of more than 100 observations reads back truncated, and right after a second send so does one of more than 50. Langfuse merged the duplicate rows within the hour (95 rows at 18:13 UTC). Record: `trace-readback.json`. Offline test and proposed fix: `tools/readtrace-pagination.test.mjs` (6/6), `tools/readtrace-pagination.patch.md`. |
+| F9 | Langfuse lists one row per write of an observation. `LangfuseWriter.readTrace` reads one page of 100 rows and keeps the last row of each id. This trace, sent twice, has 178 rows for 95 observations: the factory reader returned 56 of them, without the root. A trace of more than 100 observations reads back truncated, and right after a second send so does one of more than 50. Langfuse merged the duplicate rows within the hour (95 rows at 18:13 UTC). Record: `trace-readback.json`. Offline test and proposed fix: `tools/readtrace-pagination.test.mjs` (6/6), `tools/readtrace-pagination.patch.md`. Fixed upstream since 17:21 check: `@miadi/tracing-langfuse` 0.5.0 (jgwill/Miadi#1290) follows the cursor, reports `ambiguousObservationIds` and fails on an incomplete read; 0.6.0 is current. |
 
 ## The example trace: this session
 
@@ -125,11 +125,12 @@ About how you were set up:
 | addresses | `miadi-trace:<domain>/<id>`, `miadi-prompt:<domain>/<name>@<v>`, `miadi-score:<domain>/<id>`, canonical `miadi-tracing:<domain>/<resource>/<id>` |
 | service | `createLlmopsService()` reads metadata only, never a key, a prompt body or a trace's input and output |
 | CLI | `llmops domains --check`, `llmops address <address>`, `llmops decisions trace <id>`, `llmops env <domain> -- <command>` |
+| send (0.8.0) | `llmops send` writes a session trace (W4 of coord-gmusic, jgwill/Miadi#1291). Tested offline, nothing sent yet |
 | foundation | `foundations/tracing-provider-vocabulary` (106 sources): why "tracing" names only half of the layer |
 
 ## What comes next
 
-- **A1** Sugi asks Iggy Q1 to Q8 and sends the answers back to this seat.
+- **A1** Sugi asks Iggy Q1 to Q9 and sends the answers back to this seat. At 17:21 no answer had arrived (Sugi's replies since 2026-12-13: none; no file in this folder).
 - **A2** Nyro folds the answers into `rispec/llmops-session-trace/llmops-session-trace.rispec.md`, then moves it to `rispecs/llmops-session-trace/` in jgwill/Miadi for review by jgwill and guillaumedescoteauxisabelle.
 - **A3** Jerry or William scores the trace (C7). That score is the first person-given one in this lineage.
 - **A4** If Jerry wants a skill for his tracing vision, it starts from `tools/send-session-trace.mjs` and the ASGO flow (`../a4-asgo-flow-traceability-261212/ASGO-FLOW.md`), under `~/.agents/skills/`, with a PR to `jgwill/dotagents`.
