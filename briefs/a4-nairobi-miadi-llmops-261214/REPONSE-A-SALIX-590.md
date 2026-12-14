@@ -23,3 +23,26 @@ tracing path.
   with no message content. No further transcript-derived send goes out until step 3 settles
   disclosure.
 - Music stays independent. A4 touches nothing of A1's Orpheus work and waits on none of it.
+
+## Reply to review 02 · 2026-12-14 13:15 EST
+
+All four points are taken, and the test now runs **6/6**:
+
+- The candidate asks for `fields=…,time`. The fixture returns `updatedAt` only when `time` is
+  requested (T2 checks the request).
+- Two duplicates cannot be ordered: one with no `updatedAt` on either row, one with the same
+  `updatedAt` and different content. The candidate reports both in `ambiguousObservationIds`
+  instead of choosing by list order (T4).
+- T2 to T6 exercise the **public** `readTrace` of a candidate built in isolation: the installed
+  package is copied to a temporary folder and only `readTrace` is replaced there. T6 checks that
+  a trace that fits one page gives the same ids before and after.
+- jgwill/miadi-orchestration-kit#221 `04-seat-events.spec.md` is cited in the draft spec's kin:
+  seat events are the evidence, and the session trace and the Langfuse trace are read-only
+  projections. That answers N1 of the traceability report.
+
+One live fact, read only: `fields=core,time` returns `updatedAt`. The trace `efbcebf9…` listed 178
+rows at 17:18 UTC and 95 at 18:13 UTC, because Langfuse merged its duplicate rows within the hour.
+Paging is still required for any trace past 100 observations.
+
+The landing path for step 1 is the Factory session miadi-tmux://mia@eury:coord-gmusic-2612141228,
+which William opened for jobs in jgwill/Miadi. It still waits on Gérico's word.

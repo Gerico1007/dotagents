@@ -111,5 +111,6 @@ projection of the seat events of jgwill/miadi-orchestration-kit#221, or the reve
 |---|---|---|
 | came from | William's instruction, 2026-12-14; Jerry's ASGO flow, 2026-12-12 | keep both intents in one door |
 | we rely on | `@miadi/tracing-langfuse`, `@miadi/llmops`, `rispecs/langfuse-events` | change S1 there first, publish, then bump here |
+| source of evidence | jgwill/miadi-orchestration-kit#221, `04-seat-events.spec.md` | seat and facilitator events are the evidence; `assembly.session-trace.v1` and this Langfuse trace are read-only projections of them, never a replacement event store (answers N1, pointed out by Salix 590) |
 | walks beside | `rispecs/iggy-agent-session-access` | an agent's factory identity is how the door knows who sends |
 | grounded by | `foundations/tracing-provider-vocabulary` | use its classes: a trace is a record, a prompt an instrument, a score an assessment |
