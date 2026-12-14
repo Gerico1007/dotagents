@@ -1,0 +1,93 @@
+{
+  "traceId": "efbcebf9d44dd7b2693a69ddc2181f0b",
+  "sessionId": "767895f7-d65a-441b-851f-98bd09f345d7",
+  "name": "a4-nairobi-miadi-llmops | Sugi's Langfuse keys and the llmops door",
+  "expectProject": "Ceremony",
+  "service": "claude-code",
+  "tags": [
+    "a4-nairobi-miadi-llmops",
+    "example-trace",
+    "claude-code",
+    "nyro",
+    "llmops"
+  ],
+  "metadata": {
+    "tmux": "miadi-tmux://gmusic@eury:a4-nairobi-miadi-llmops",
+    "agent": "nyro",
+    "runtime": "claude-code",
+    "model": "claude-opus-5-5",
+    "instructedBy": "William (Nairobi), on Jerry's seat",
+    "brief": "Gerico1007/dotagents briefs/a4-nairobi-miadi-llmops-261214",
+    "follows": "miadi-tracing:ceremony/trace/fdfdd7257eff49768d60558a67d6a349"
+  },
+  "start": "2026-12-14T17:06:18.597Z",
+  "end": "2026-12-14T17:14:26.000Z",
+  "input": "William (Nairobi), on Jerry's seat: tell Sugi about the Langfuse keys he and Jerry discussed, so Sugi tests and makes an example trace we are proud of. Learn from the factory's implementation in @miadi/llmops so we can build our own endpoint that traces this way. List what Sugi should ask Iggy about the daily experiment and about her painful setup. Inform Jerry about @miadi/llmops. RISE specs welcome. Read the two Episode 590 prerequisite sessions.",
+  "output": "Sugi has a brief with eight verified facts, the questions Q1 to Q8 for Iggy and a page on @miadi/llmops for Jerry. This session is the example trace, scored 5 of 8 on the criteria in the brief. A draft RISE spec names a factory door that holds the keys and writes an agent's whole session.",
+  "phases": [
+    {
+      "key": "receive",
+      "name": "01 Receive William's instruction",
+      "start": "2026-12-14T17:06:18.597Z",
+      "end": "2026-12-14T17:06:36.000Z",
+      "input": "William's message: mail Sugi about the Langfuse keys, learn from llmops, questions for Iggy, inform Jerry, RISE specs welcome.",
+      "output": "Loaded talking-with-nairobi (how to answer William) and email-notify (Sugi's channel)."
+    },
+    {
+      "key": "map",
+      "name": "02 Read the keys and the predecessor sessions",
+      "start": "2026-12-14T17:06:36.000Z",
+      "end": "2026-12-14T17:07:28.000Z",
+      "input": "The key file's names (values never shown), the two episode-590 prerequisite tmux sessions, the Episode 590 receipts, the ASGO traceability brief.",
+      "output": "The key file holds four Langfuse names for Langfuse Cloud. Both prerequisite sessions are Salix seats: one delivered the miadi-review-musical-composition skill and a verified Episode 590 trace, the other committed four review skills to Gerico1007/dotagents."
+    },
+    {
+      "key": "reach",
+      "name": "03 Check what Sugi's keys reach",
+      "start": "2026-12-14T17:07:28.000Z",
+      "end": "2026-12-14T17:07:46.000Z",
+      "input": "Read-only calls with Sugi's keys: projects, prompts, the Episode 590 trace.",
+      "output": "The keys reach org WinterSolstice, project Ceremony, where Salix's Episode 590 trace lives. GET /api/public/traces answers 410: Langfuse Cloud removed it on 2026-11-16. GET /api/public/v2/observations reads the Episode 590 trace."
+    },
+    {
+      "key": "factory",
+      "name": "04 Learn the factory implementation",
+      "start": "2026-12-14T17:07:46.000Z",
+      "end": "2026-12-14T17:10:05.000Z",
+      "input": "@miadi/tracing-langfuse, @miadi/llmops, the episode tracing route, the langfuse-events rispec, the tracing-provider-vocabulary foundation, the upstream difference.",
+      "output": "tracing-langfuse 0.4.0 reads through v2 observations and writes OTLP ingestion v4, but its observations carry name, metadata and timing only. The episode route records a reference, never a key. No factory endpoint writes a trace for an agent. One upstream commit differs in these packages."
+    },
+    {
+      "key": "llmops",
+      "name": "05 Run llmops on Sugi's keys",
+      "start": "2026-12-14T17:10:05.000Z",
+      "end": "2026-12-14T17:10:29.000Z",
+      "input": "llmops domains --check and llmops address, with Sugi's key names prefixed CEREMONY_ in a temporary file.",
+      "output": "llmops reached project Ceremony and resolved miadi-trace:ceremony/fdfdd7257eff49768d60558a67d6a349 to its canonical address. The temporary file was deleted."
+    },
+    {
+      "key": "trace-this",
+      "name": "06 William: trace this very discussion",
+      "start": "2026-12-14T17:10:12.024Z",
+      "end": "2026-12-14T17:12:30.000Z",
+      "input": "In a way, you could create a trace about this very discussion and instruction from me here and the rest. Session a4-nairobi-miadi-llmops, session ID 767895f7-d65a-441b-851f-98bd09f345d7.",
+      "output": "Chose this session as the example trace: real timing and per-call usage from the Claude Code record, a deterministic trace id so a re-send updates it, in project Ceremony."
+    },
+    {
+      "key": "write",
+      "name": "07 Write the brief, the draft spec and the sender",
+      "start": "2026-12-14T17:12:30.000Z",
+      "end": "2026-12-14T17:14:26.000Z",
+      "input": "What the mapping verified, William's intent, Jerry's ASGO flow.",
+      "output": "BRIEF-POUR-SUGI.md (facts F1 to F8, criteria C1 to C8, questions Q1 to Q8, llmops for Jerry), rispec llmops-session-trace 0.1.0 (S1 to S5, AC1 to AC5) and tools/send-session-trace.mjs."
+    }
+  ],
+  "scores": [
+    {
+      "name": "proud-criteria-met",
+      "value": 5,
+      "dataType": "NUMERIC",
+      "comment": "Given by the agent against C1 to C8 of the brief. Met: real timing, generations with model and usage, reviewed phase input and output, tool calls, session and tmux binding. Not met: pinned prompt version, a person's score, an episode holding the address."
+    }
+  ]
+}

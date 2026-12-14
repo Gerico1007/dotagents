@@ -1,0 +1,1 @@
+{"readBy":"@miadi/tracing-langfuse LangfuseWriter.readTrace","traceId":"efbcebf9d44dd7b2693a69ddc2181f0b","observations":83,"byType":{"TOOL":38,"GENERATION":37,"SPAN":7,"AGENT":1},"root":"a4-nairobi-miadi-llmops | Sugi's Langfuse keys and the llmops door","sessionId":"767895f7-d65a-441b-851f-98bd09f345d7","scores":[{"name":"proud-criteria-met","value":5}]}
