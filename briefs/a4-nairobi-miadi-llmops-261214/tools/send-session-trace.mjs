@@ -46,12 +46,16 @@ const shared = [
   ...(st.userId ? [s("user.id", st.userId)] : []),
 ]
 
+// A phase may name a `parent` phase (the ASGO steps hold the work phases), a `type`, its own
+// `metadata`, and `holds: false` when no model or tool call belongs under it.
 const phases = st.phases.map((p) => ({ ...p, spanId: id16(`phase:${p.key}`), t0: Date.parse(p.start), t1: Date.parse(p.end) }))
 const parentAt = (iso) => {
   const t = Date.parse(iso)
-  const holding = phases.filter((p) => p.t0 <= t && t <= p.t1).sort((a, b) => b.t0 - a.t0)
+  const holding = phases.filter((p) => p.holds !== false && p.t0 <= t && t <= p.t1).sort((a, b) => b.t0 - a.t0)
   return holding[0]?.spanId ?? ROOT
 }
+const meta = (o, where) => Object.entries(o ?? {}).filter(([, v]) => v !== null && v !== undefined)
+  .map(([k, v]) => s(`langfuse.observation.metadata.${k}`, reviewed(String(v), `${where}.${k}`)))
 
 const spans = []
 const span = ({ spanId, parentSpanId, name, start, end, attributes }) =>
@@ -63,10 +67,17 @@ span({ spanId: ROOT, name: st.name, start: st.start, end: st.end, attributes: [
   s("langfuse.observation.input", reviewed(st.input, "root input")),
   s("langfuse.observation.output", reviewed(st.output, "root output")),
 ] })
-for (const p of phases) span({ spanId: p.spanId, parentSpanId: ROOT, name: reviewed(p.name, p.key), start: p.start, end: p.end, attributes: [
-  s("langfuse.observation.type", "span"),
+for (const p of phases) span({ spanId: p.spanId, parentSpanId: p.parent ? id16(`phase:${p.parent}`) : ROOT, name: reviewed(p.name, p.key), start: p.start, end: p.end, attributes: [
+  s("langfuse.observation.type", p.type ?? "span"),
   s("langfuse.observation.input", reviewed(p.input, `${p.key} input`)),
   s("langfuse.observation.output", reviewed(p.output, `${p.key} output`)),
+  ...meta(p.metadata, p.key),
+] })
+for (const ev of st.events ?? []) span({ spanId: id16(`event:${ev.key}`), parentSpanId: ev.parent ? id16(`phase:${ev.parent}`) : parentAt(ev.at), name: reviewed(ev.name, ev.key), start: ev.at, end: ev.at, attributes: [
+  s("langfuse.observation.type", "event"),
+  s("langfuse.observation.input", reviewed(ev.input, `${ev.key} input`)),
+  ...(ev.output ? [s("langfuse.observation.output", reviewed(ev.output, `${ev.key} output`))] : []),
+  ...meta(ev.metadata, ev.key),
 ] })
 
 // Model calls: one generation per message id, from the entry that asked to the last block of the answer.
@@ -86,18 +97,41 @@ for (const e of entries) {
     for (const b of content) if (b.type === "tool_result" && toolStarts.has(b.tool_use_id)) toolStarts.get(b.tool_use_id).end = e.timestamp
   }
 }
-for (const [mid, c] of calls) {
-  const u = c.usage ?? {}
-  const usage = { input: u.input_tokens ?? 0, output: u.output_tokens ?? 0, cache_read_input_tokens: u.cache_read_input_tokens ?? 0, cache_creation_input_tokens: u.cache_creation_input_tokens ?? 0 }
-  span({ spanId: id16(`gen:${mid}`), parentSpanId: parentAt(c.end), name: `${c.model} call ${String(c.n).padStart(2, "0")}`, start: c.start, end: c.end, attributes: [
-    s("langfuse.observation.type", "generation"),
-    s("langfuse.observation.model.name", c.model),
-    s("gen_ai.request.model", c.model),
-    s("langfuse.observation.usage_details", JSON.stringify(usage)),
-    n("gen_ai.usage.input_tokens", usage.input), n("gen_ai.usage.output_tokens", usage.output),
-  ] })
+const usageOf = (u = {}) => ({ input: u.input_tokens ?? 0, output: u.output_tokens ?? 0, cache_read_input_tokens: u.cache_read_input_tokens ?? 0, cache_creation_input_tokens: u.cache_creation_input_tokens ?? 0 })
+const generation = (spanId, parentSpanId, name, start, end, model, usage, extra = []) => span({ spanId, parentSpanId, name, start, end, attributes: [
+  s("langfuse.observation.type", "generation"),
+  s("langfuse.observation.model.name", model),
+  s("gen_ai.request.model", model),
+  s("langfuse.observation.usage_details", JSON.stringify(usage)),
+  n("gen_ai.usage.input_tokens", usage.input), n("gen_ai.usage.output_tokens", usage.output),
+  ...extra,
+] })
+const perPhase = st.aggregate === "phase"
+if (perPhase) {
+  // One generation per phase: the phase's calls summed, its tool calls counted. The engine trace
+  // keeps every call; this keeps the flow trace inside the factory reader's page of 100 rows.
+  const groups = new Map()
+  for (const c of calls.values()) {
+    const key = `${parentAt(c.end)}|${c.model}`
+    const g = groups.get(key) ?? { parent: parentAt(c.end), model: c.model, start: c.start, end: c.end, calls: 0, usage: usageOf(), tools: {} }
+    const u = usageOf(c.usage)
+    for (const k of Object.keys(g.usage)) g.usage[k] += u[k]
+    g.calls += 1; if (c.start < g.start) g.start = c.start; if (c.end > g.end) g.end = c.end
+    groups.set(key, g)
+  }
+  for (const t of toolStarts.values()) {
+    const g = [...groups.values()].find((x) => x.parent === parentAt(t.start))
+    if (g) g.tools[t.tool] = (g.tools[t.tool] ?? 0) + 1
+  }
+  for (const [key, g] of groups) generation(id16(`gen-group:${key}`), g.parent, `${g.model} · ${g.calls} calls`, g.start, g.end, g.model, g.usage, [
+    n("langfuse.observation.metadata.modelCalls", g.calls),
+    s("langfuse.observation.metadata.toolCalls", Object.entries(g.tools).map(([k, v]) => `${k}×${v}`).join(", ") || "none"),
+  ])
+} else {
+  for (const [mid, c] of calls) generation(id16(`gen:${mid}`), parentAt(c.end), `${c.model} call ${String(c.n).padStart(2, "0")}`, c.start, c.end, c.model, usageOf(c.usage))
 }
 for (const [tid, t] of toolStarts) {
+  if (perPhase) break
   if (!t.end || FORBIDDEN.test(t.label)) continue
   span({ spanId: id16(`tool:${tid}`), parentSpanId: parentAt(t.start), name: t.label, start: t.start, end: t.end, attributes: [
     s("langfuse.observation.type", "tool"),

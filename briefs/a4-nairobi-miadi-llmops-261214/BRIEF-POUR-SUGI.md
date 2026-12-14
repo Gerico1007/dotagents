@@ -56,6 +56,50 @@ What makes a trace one we are proud of, and where this one stands:
 
 The trace carries the score `proud-criteria-met` (5 of 8, given by the agent).
 
+## The ASGO trace: Gérico's 11 steps, one span each (steering of 2026-12-14 12:15)
+
+`miadi-tracing://ceremony/trace/9064aaaae97919bf5562b10f2f3c98c2`
+([Langfuse](https://cloud.langfuse.com/project/cmkgk10zy009tad077uc42ixf/traces/9064aaaae97919bf5562b10f2f3c98c2)),
+Langfuse session `a4-nairobi-miadi-llmops`. Built by `tools/asgo-statements.py` from
+`asgo-trace a4-nairobi-miadi-llmops` (`assembly.session-trace.v1`), sent by
+`tools/send-session-trace.mjs`, read back through the factory's `LangfuseWriter.readTrace`.
+
+The session name is the key: the trace id is the first 32 hex characters of
+sha256(`a4-nairobi-miadi-llmops`), and the Langfuse session id is the name itself. Under the
+session, S1 to S11 are spans. Each carries `who`, `where`, `seen` and the identifiers that bind
+the layers (origin and primer sha256, registry line, Claude session id, Remote Control link, brief
+sha256). The work phases sit under S7, and the three relays into the seat are events in S7.
+
+| step | seen from eury | what the span holds |
+|---|---|---|
+| S1 Ask | partly | the origin's sha256; the words stay in the primer on eury |
+| S2 Mission | yes | primer path, 2252 bytes, sha256 `2eacc85be72d` |
+| S3 Launch | yes | asgo → claude, registry line 149, Claude session id, Remote Control link |
+| S4 Bell | yes | registered 17:06:08 UTC, mail sent 17:06:09 UTC |
+| S5 Hear and verify | no | nominal time, `heldBy` Muse |
+| S6 Side chat opens | no | nominal time, `heldBy` Muse |
+| S7 Work | yes | phases 01 to 10, one generation per phase, relays as events |
+| S8 Follow-up checks | partly | the steering file Sugi dropped at 17:16 UTC |
+| S9 Report and page | report yes, page held | brief sha256; no page without Gérico's word |
+| S10 Archive | no | nominal time |
+| S11 Close | yes | seat alive, held open for Iggy's answers |
+
+Where Langfuse needs something other than `assembly.session-trace.v1`:
+
+- **L1** Langfuse wants a 32-hex trace id, so the name is hashed. Muse can compute the same id and
+  the same span ids (`sha256(<trace id>:phase:S6)`, first 16), so **Sugi can write her half (S1's
+  chat ids, S5, S6, S8, S10) into this same trace without coordinating with eury**. Langfuse keeps
+  the last row of each id, so her span replaces the nominal one.
+- **L2** The origin prompt is not copied verbatim into Langfuse: it holds host paths, and the
+  Ceremony project takes reviewed text only. The span cites it by sha256. The words stay on eury.
+- **L3** Every span needs a time. The steps eury cannot see carry `timing: nominal` and `seen: no`
+  until the brain sends them.
+- **L4** Model calls are summed into one generation per phase, with tool calls counted, so the
+  factory reader's page of 100 rows holds the whole trace (F9). The engine trace `efbcebf9…`
+  keeps every call.
+- **L5** This session's primer has no "Origin prompt" section (P4 of the traceability report not
+  applied), so `asgo-trace` reports `origin_prompt.present: false` and the primer stands for it.
+
 ## Questions for Sugi to ask Iggy
 
 About the daily experiment:
@@ -85,6 +129,8 @@ About how you were set up:
 ## What comes next
 
 - **A1** Sugi asks Iggy Q1 to Q8 and sends the answers back to this seat.
-- **A2** Nyro folds the answers into `RISPEC-llmops-session-trace.md`, then moves it to `rispecs/llmops-session-trace/` in jgwill/Miadi for review by jgwill and guillaumedescoteauxisabelle.
+- **A2** Nyro folds the answers into `rispec/llmops-session-trace/llmops-session-trace.rispec.md`, then moves it to `rispecs/llmops-session-trace/` in jgwill/Miadi for review by jgwill and guillaumedescoteauxisabelle.
 - **A3** Jerry or William scores the trace (C7). That score is the first person-given one in this lineage.
 - **A4** If Jerry wants a skill for his tracing vision, it starts from `tools/send-session-trace.mjs` and the ASGO flow (`../a4-asgo-flow-traceability-261212/ASGO-FLOW.md`), under `~/.agents/skills/`, with a PR to `jgwill/dotagents`.
+- **A5** Sugi writes her half of the ASGO trace (S1's chat ids, S5, S6, S8, S10) into
+  `9064aaaae97919bf5562b10f2f3c98c2` with the span ids of L1.

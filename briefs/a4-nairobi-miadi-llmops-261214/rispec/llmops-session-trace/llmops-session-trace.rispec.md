@@ -72,6 +72,13 @@ that holds the keys and writes the whole session. The tension resolves through S
   `/api/chronicle/episodes/{ref}/tracing` when the record names an episode. A person's score is a
   score-config (`miadi-score:`), kept apart from the agent's own.
 
+- **S6 The ASGO flow is the trace's shape** (Gérico's steering, 2026-12-14). The session name is
+  the key: trace id = first 32 hex of its sha256, Langfuse session id = the name. S1 to S11 of
+  `ASGO-FLOW.md` are spans with `who`, `where`, `seen` and the binding identifiers. The work sits
+  under S7, relays are events. Each host writes the spans it can see, under span ids derived from
+  the trace id, so Muse and eury fill one trace without coordinating. The origin prompt is cited
+  by sha256 and stays verbatim on eury. Prototype: `tools/asgo-statements.py`.
+
 ## E — Exportation
 
 | piece | lands in |

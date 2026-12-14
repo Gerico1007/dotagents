@@ -1,0 +1,1 @@
+{"readBy":"@miadi/tracing-langfuse LangfuseWriter.readTrace","traceId":"9064aaaae97919bf5562b10f2f3c98c2","observations":36,"byType":{"SPAN":21,"GENERATION":11,"EVENT":3,"AGENT":1},"root":"a4-nairobi-miadi-llmops | ASGO flow S1 to S11","sessionId":"a4-nairobi-miadi-llmops","scores":[{"name":"asgo-steps-seen-from-eury","value":6}]}
