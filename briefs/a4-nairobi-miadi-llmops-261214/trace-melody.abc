@@ -1,0 +1,10 @@
+X:1
+T:Trace efbcebf9 - Eight Phases to Sugi
+C:JamAI (G.Music Assembly), session a4-nairobi-miadi-llmops
+M:4/4
+L:1/8
+Q:1/4=96
+K:Dmin
+%% one bar per phase of the trace; the low D is the root span, held under every phase
+"Dm" D2 F2 A2 d2 | "Bb" B2 A2 F2 D2 | "F" C2 F2 A2 c2 | "C" B2 G2 E2 C2 |
+"Dm" D F A d A F D F | "Gm" G B d B G2 F2 | "A7" E2 ^C2 E2 A2 | "Dm" D8 |]

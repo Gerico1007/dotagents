@@ -8,7 +8,7 @@
 // with its model, its token usage and its real timing, and one `tool` per tool call,
 // named by the call's description. Each generation and tool hangs under the phase
 // whose time window holds it. Ids are derived from the trace id, so sending again
-// updates the same trace.
+// writes the same ids: Langfuse lists one row per write, a reader keeps the last row of each id.
 //
 // Keys come from the environment: LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and
 // LANGFUSE_BASE_URL, or the llmops names CEREMONY_LANGFUSE_*. They are never printed.

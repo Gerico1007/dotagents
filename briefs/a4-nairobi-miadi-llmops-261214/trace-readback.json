@@ -1,1 +1,36 @@
-{"readBy":"@miadi/tracing-langfuse LangfuseWriter.readTrace","traceId":"efbcebf9d44dd7b2693a69ddc2181f0b","observations":83,"byType":{"TOOL":38,"GENERATION":37,"SPAN":7,"AGENT":1},"root":"a4-nairobi-miadi-llmops | Sugi's Langfuse keys and the llmops door","sessionId":"767895f7-d65a-441b-851f-98bd09f345d7","scores":[{"name":"proud-criteria-met","value":5}]}
+{
+  "readAt": "2026-12-14T17:18:18Z",
+  "sends": 2,
+  "factoryReader": {
+    "readBy": "@miadi/tracing-langfuse LangfuseWriter.readTrace",
+    "traceId": "efbcebf9d44dd7b2693a69ddc2181f0b",
+    "observations": 56,
+    "byType": {
+      "GENERATION": 26,
+      "TOOL": 26,
+      "SPAN": 4
+    },
+    "sessionId": "767895f7-d65a-441b-851f-98bd09f345d7",
+    "scores": [
+      {
+        "name": "proud-criteria-met",
+        "value": 5
+      }
+    ],
+    "note": "one page of 100 rows; Langfuse lists one row per write, so two sends of 95 observations give 178 rows and the page holds 56 ids, root missing"
+  },
+  "directV2": {
+    "rows": 178,
+    "uniqueIds": 95,
+    "byTypeUnique": {
+      "AGENT": 1,
+      "GENERATION": 43,
+      "SPAN": 8,
+      "TOOL": 43
+    },
+    "root": [
+      "a4-nairobi-miadi-llmops | Sugi's Langfuse keys and the llmops door"
+    ],
+    "query": "GET /api/public/v2/observations?traceId=…&limit=1000&fromStartTime=2026-12-14T00:00:00Z"
+  }
+}

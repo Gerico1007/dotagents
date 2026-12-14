@@ -21,7 +21,7 @@
     "follows": "miadi-tracing:ceremony/trace/fdfdd7257eff49768d60558a67d6a349"
   },
   "start": "2026-12-14T17:06:18.597Z",
-  "end": "2026-12-14T17:14:26.000Z",
+  "end": "2026-12-14T17:15:40.000Z",
   "input": "William (Nairobi), on Jerry's seat: tell Sugi about the Langfuse keys he and Jerry discussed, so Sugi tests and makes an example trace we are proud of. Learn from the factory's implementation in @miadi/llmops so we can build our own endpoint that traces this way. List what Sugi should ask Iggy about the daily experiment and about her painful setup. Inform Jerry about @miadi/llmops. RISE specs welcome. Read the two Episode 590 prerequisite sessions.",
   "output": "Sugi has a brief with eight verified facts, the questions Q1 to Q8 for Iggy and a page on @miadi/llmops for Jerry. This session is the example trace, scored 5 of 8 on the criteria in the brief. A draft RISE spec names a factory door that holds the keys and writes an agent's whole session.",
   "phases": [
@@ -80,6 +80,14 @@
       "end": "2026-12-14T17:14:26.000Z",
       "input": "What the mapping verified, William's intent, Jerry's ASGO flow.",
       "output": "BRIEF-POUR-SUGI.md (facts F1 to F8, criteria C1 to C8, questions Q1 to Q8, llmops for Jerry), rispec llmops-session-trace 0.1.0 (S1 to S5, AC1 to AC5) and tools/send-session-trace.mjs."
+    },
+    {
+      "key": "mail",
+      "name": "08 Commit, push and mail Sugi",
+      "start": "2026-12-14T17:14:26.000Z",
+      "end": "2026-12-14T17:15:40.000Z",
+      "input": "The brief folder, committed alone on Gerico1007/dotagents ops/gmusic-gaia-sync; email-notify done to Sugi with one instruction.",
+      "output": "Commit fcc076f pushed. Sugi notified, Message-ID 179726853067.2400178.395157135163334041@eury: ask Iggy Q1 to Q8, send the answers back to this tmux session, show Gerico the llmops table. The trace is sent again with this phase; its ids do not change."
     }
   ],
   "scores": [

@@ -29,6 +29,7 @@ Instruction from William (Nairobi) on Jerry's seat. Reads alone, without the con
 | F6 | The factory writer (`LangfuseWriter.writeTrace`) sends OTLP to `/api/public/otel/v1/traces` with ingestion version 4. Its observations carry a name, metadata and timing only: **no input, no output, no model, no token usage**. A trace of an agent's real work needs more than the writer gives today. |
 | F7 | The factory route `/api/chronicle/episodes/{ref}/tracing` keeps a trace or prompt **reference** in `episode.yaml`, never a key. No factory endpoint **writes** a trace for an agent: each sender holds the keys on its own seat. |
 | F8 | The Mighty Eagle checkout on eury is 52 commits behind `jgwill/Miadi` main. In `packages/llmops`, `packages/tracing` and `packages/tracing-langfuse`, one commit differs (`a92673df`, `missions.ts`, jgwill/Miadi#1274). Reading llmops does not need a pull. |
+| F9 | Langfuse lists one row per write of an observation. `LangfuseWriter.readTrace` reads one page of 100 rows and keeps the last row of each id. This trace, sent twice, has 178 rows for 95 observations: the factory reader returned 56 of them, without the root. A trace of more than 100 observations, or of more than 50 sent twice, reads back truncated. Record: `trace-readback.json`. |
 
 ## The example trace: this session
 
@@ -36,7 +37,9 @@ Instruction from William (Nairobi) on Jerry's seat. Reads alone, without the con
 ([Langfuse](https://cloud.langfuse.com/project/cmkgk10zy009tad077uc42ixf/traces/efbcebf9d44dd7b2693a69ddc2181f0b)),
 session `767895f7-d65a-441b-851f-98bd09f345d7`.
 Sent by `tools/send-session-trace.mjs` from this session's Claude Code record and
-`trace-statements.json`. Sending it again updates the same trace.
+`trace-statements.json`: 95 observations (the session, 8 phases, 43 model calls, 43 tool calls).
+It was sent twice, the second time with the mail to Sugi. Each send writes the same ids, and a
+reader keeps the last row of each id (F9).
 
 What makes a trace one we are proud of, and where this one stands:
 

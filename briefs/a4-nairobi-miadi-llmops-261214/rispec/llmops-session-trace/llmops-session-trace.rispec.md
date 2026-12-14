@@ -32,7 +32,7 @@ the trace and scores it, and that score stays with it.
 
 | # | what exists | what it does | what it does not do |
 |---|---|---|---|
-| R1 | `@miadi/tracing-langfuse` 0.4.0, `LangfuseWriter.writeTrace` | sends one trace of several observations over OTLP (`/api/public/otel/v1/traces`, ingestion v4), writes scores, reads back through `/api/public/v2/observations` | an observation carries name, metadata and timing only: no input, output, type, model or usage |
+| R1 | `@miadi/tracing-langfuse` 0.4.0, `LangfuseWriter.writeTrace` | sends one trace of several observations over OTLP (`/api/public/otel/v1/traces`, ingestion v4), writes scores, reads back through `/api/public/v2/observations` | an observation carries name, metadata and timing only: no input, output, type, model or usage. `readTrace` reads one page of 100 rows, and Langfuse lists one row per write: the trace of this session, sent twice (178 rows, 95 ids), read back as 56 observations without its root |
 | R2 | `@miadi/llmops` 0.7.1 | vocabulary, address grammar, `sendDecisionTrace` (jgwill/Miadi#1147), keys per domain `<DOMAIN>_LANGFUSE_*` | no adapter for an agent's session record |
 | R3 | `/api/chronicle/episodes/{ref}/tracing` | GET lists, POST records a trace or prompt reference in `episode.yaml`, never a key | does not write a trace |
 | R4 | Salix's `send-ceremony-spans.mjs` (Episode 590) | raw OTLP, reviewed statements only, refuses host paths and media file names, checks the project before writing | spans of 1 ms, no model call, keys on the seat |
@@ -41,8 +41,8 @@ the trace and scores it, and that score stays with it.
 | R7 | Langfuse Cloud | removed `GET /api/public/traces` on 2026-11-16 (410) | any reader on that endpoint is broken |
 
 Beloved qualities to keep: R1's metadata-only read contract, R3's rule that an episode holds an
-address and never a key, R4's refusal of unreviewed text, R5's ids derived from the trace id so a
-re-send updates the same trace.
+address and never a key, R4's refusal of unreviewed text, R5's ids derived from the trace id, so a
+re-send writes the same observations again instead of new ones.
 
 ## Structural tension
 
@@ -56,6 +56,8 @@ that holds the keys and writes the whole session. The tension resolves through S
   `event`), `parent` (another observation's key), `input`, `output`, `model`, `usage`
   (`input`, `output`, `cache_read_input_tokens`, `cache_creation_input_tokens`) and `prompt`
   (a `miadi-prompt:` address). Each new field is optional, so a record written today stays valid.
+  `readTrace` follows the cursor until every row of the trace is read, then keeps the last row of
+  each id.
 - **S2 The door.** A factory route takes `{ domain, record }` from an agent that presents its own
   factory identity (as Iggy does since jgwill/Miadi#1204), writes it through `LangfuseWriter`, reads
   it back and answers `{ address, observations, scores }`. The factory holds `<DOMAIN>_LANGFUSE_*`.
@@ -87,6 +89,8 @@ that holds the keys and writes the whole session. The tension resolves through S
 - **AC3** The root observation links a prompt version, and Langfuse shows the link.
 - **AC4** An episode's `GET .../tracing` lists the address after the write.
 - **AC5** Iggy and Sugi each send one trace of a day's work through the door.
+- **AC6** The trace of this session reads back through `readTrace` as 95 observations, root
+  included, after being sent twice.
 
 ## Open questions
 
